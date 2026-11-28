@@ -2,6 +2,7 @@
 ideas = {
 	fop_form_of_government = {
 		law = yes
+
 		fop_form_of_government_absolute_monarchy = {
 			available = { always = no }
 
@@ -32,6 +33,16 @@ ideas = {
 			}
 			cancel_if_invalid = no
 		}
+		fop_form_of_government_theocratic_monarchy = {
+			available = { always = no }
+
+			removal_cost = -1
+			ledger = civilian
+			modifier = {
+				###
+			}
+			cancel_if_invalid = no
+		}
 		fop_form_of_government_theocratic_republic = {
 			available = { always = no }
 
@@ -43,6 +54,7 @@ ideas = {
 			cancel_if_invalid = no
 		}
 		fop_form_of_government_presidential_republic = {
+			default = yes
 			available = { always = no }
 
 			removal_cost = -1
@@ -72,7 +84,47 @@ ideas = {
 			}
 			cancel_if_invalid = no
 		}
+		fop_form_of_government_directorial_republic = {
+			available = { always = no }
+
+			removal_cost = -1
+			ledger = civilian
+			modifier = {
+				###
+			}
+			cancel_if_invalid = no
+		}
+		fop_form_of_government_soviet_republic = {
+			available = { always = no }
+
+			removal_cost = -1
+			ledger = civilian
+			modifier = {
+				###
+			}
+			cancel_if_invalid = no
+		}
 		fop_form_of_government_provisional_government = {
+			available = { always = no }
+
+			removal_cost = -1
+			ledger = civilian
+			modifier = {
+				###
+			}
+			cancel_if_invalid = no
+		}
+		fop_form_of_government_military_administration = {
+			available = { always = no }
+
+			removal_cost = -1
+			ledger = civilian
+			modifier = {
+				###
+			}
+			cancel_if_invalid = no
+		}
+		fop_form_of_government_warlord_state = {
 			available = { always = no }
 
 			removal_cost = -1
@@ -92,29 +144,83 @@ ideas = {
 			}
 			cancel_if_invalid = no
 		}
+		fop_form_of_government_no_government = {
+			available = { always = no }
+
+			removal_cost = -1
+			ledger = civilian
+			modifier = {
+				###
+			}
+			cancel_if_invalid = no
+		}
 	}
 	fop_economic_system = {
 		law = yes
+
 		fop_economic_system_corporatism = {
 			available = { always = no }
 
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				stability_factor = 0.07
-				political_power_factor = -0.15
-				local_resources_factor = 0.15
-				consumer_goods_factor = -0.1
-				research_speed_factor = 0.10
-				industrial_capacity_factory = 0.10
-				production_speed_infrastructure_factor = 0.25
-				production_speed_industrial_complex_factor = -0.15
-				production_speed_arms_factory_factor = -0.15
-				production_speed_air_base_factor = 0.25
-				production_speed_supply_node_factor = 0.25
-				production_speed_naval_base_factor = 0.25
-				production_speed_anti_air_building_factor = 0.25
-				production_speed_radar_station_factor = 0.25
+				stability_factor = 0.05
+				political_power_factor = 0.05
+				local_resources_factor = 0.10
+				consumer_goods_factor = -0.025
+				research_speed_factor = 0.025
+				industrial_capacity_factory = 0.075
+				production_factory_max_efficiency_factor = 0.05
+				production_speed_infrastructure_factor = 0.10
+				production_speed_industrial_complex_factor = 0.05
+				production_speed_arms_factory_factor = 0.05
+				production_speed_air_base_factor = 0.10
+				production_speed_naval_base_factor = 0.10
+				conversion_cost_civ_to_mil_factor = -0.10
+				min_export = 0.05
+			}
+			cancel_if_invalid = no
+		}
+		fop_economic_system_state_syndicalism = {
+			available = { always = no }
+
+			removal_cost = -1
+			ledger = civilian
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.10
+				local_resources_factor = 0.05
+				consumer_goods_factor = 0.025
+				research_speed_factor = 0.025
+				industrial_capacity_factory = 0.15
+				production_factory_efficiency_gain_factor = 0.10
+				production_speed_infrastructure_factor = 0.10
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_arms_factory_factor = 0.15
+				production_speed_air_base_factor = 0.10
+				production_speed_anti_air_building_factor = 0.10
+				conversion_cost_civ_to_mil_factor = -0.15
+				min_export = -0.10
+			}
+			cancel_if_invalid = no
+		}
+		fop_economic_system_state_capitalism = {
+			available = { always = no }
+
+			removal_cost = -1
+			ledger = civilian
+			modifier = {
+				political_power_factor = 0.05
+				local_resources_factor = 0.10
+				consumer_goods_factor = -0.05
+				research_speed_factor = 0.05
+				industrial_capacity_factory = 0.05
+				cic_construction_boost_factor = 0.05
+				production_speed_infrastructure_factor = 0.15
+				production_speed_supply_node_factor = 0.15
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_arms_factory_factor = 0.05
+				trade_opinion_factor = 0.10
 				min_export = 0.05
 			}
 			cancel_if_invalid = no
@@ -126,20 +232,43 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				political_power_factor = -0.1
-				local_resources_factor = 0.1
-				consumer_goods_factor = -0.075
-				research_speed_factor = 0.075
-				industrial_capacity_factory = -0.075
-				production_speed_infrastructure_factor = 0.2
-				production_speed_industrial_complex_factor = -0.1
-				production_speed_arms_factory_factor = -0.1
-				production_speed_air_base_factor = 0.2
-				production_speed_supply_node_factor = 0.2
-				production_speed_naval_base_factor = 0.2
-				production_speed_anti_air_building_factor = 0.2
-				production_speed_radar_station_factor = 0.2
+				political_power_factor = -0.10
+				local_resources_factor = 0.15
+				consumer_goods_factor = -0.10
+				research_speed_factor = 0.10
+				industrial_capacity_factory = -0.05
+				cic_construction_boost_factor = 0.10
+				production_factory_efficiency_gain_factor = 0.05
+				production_speed_infrastructure_factor = 0.20
+				production_speed_supply_node_factor = 0.15
+				production_speed_industrial_complex_factor = -0.10
+				production_speed_arms_factory_factor = -0.15
+				trade_opinion_factor = 0.15
 				min_export = 0.15
+			}
+			cancel_if_invalid = no
+		}
+		fop_economic_system_laissez_faire = {
+			available = { always = no }
+
+			removal_cost = -1
+			ledger = civilian
+			modifier = {
+				stability_factor = -0.05
+				political_power_factor = -0.20
+				political_advisor_cost_factor = 0.25
+				local_resources_factor = 0.20
+				consumer_goods_factor = -0.15
+				research_speed_factor = 0.15
+				industrial_capacity_factory = -0.10
+				cic_construction_boost_factor = 0.15
+				production_factory_efficiency_gain_factor = 0.10
+				production_speed_infrastructure_factor = 0.25
+				production_speed_supply_node_factor = 0.20
+				production_speed_industrial_complex_factor = -0.15
+				production_speed_arms_factory_factor = -0.25
+				trade_opinion_factor = 0.25
+				min_export = 0.25
 			}
 			cancel_if_invalid = no
 		}
@@ -149,20 +278,79 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
+				stability_factor = 0.05
 				political_power_factor = 0.05
+				consumer_goods_factor = 0.025
+				research_speed_factor = 0.025
+				industrial_capacity_factory = 0.025
+				industry_repair_factor = 0.10
+				production_speed_infrastructure_factor = 0.05
+				production_speed_industrial_complex_factor = 0.05
+				production_speed_arms_factory_factor = 0.05
+				min_export = -0.05
+			}
+			cancel_if_invalid = no
+		}
+
+		fop_economic_system_mutualism = {
+			available = { always = no }
+
+			removal_cost = -1
+			ledger = civilian
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = -0.20
+				local_resources_factor = 0.10
+				consumer_goods_factor = -0.05
+				research_speed_factor = 0.075
+				industrial_capacity_factory = 0.05
+				industry_free_repair_factor = 0.15
+				production_speed_infrastructure_factor = 0.05
+				production_speed_industrial_complex_factor = -0.05
+				production_speed_arms_factory_factor = -0.15
+				min_export = 0.05
+			}
+			cancel_if_invalid = no
+		}
+		fop_economic_system_people_syndicalism = {
+			available = { always = no }
+
+			removal_cost = -1
+			ledger = civilian
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = -0.15
+				local_resources_factor = 0.05
+				consumer_goods_factor = -0.025
+				research_speed_factor = 0.05
+				industrial_capacity_factory = 0.125
+				production_factory_max_efficiency_factor = 0.10
+				production_speed_infrastructure_factor = 0.10
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_arms_factory_factor = -0.05
+				min_export = -0.05
+			}
+			cancel_if_invalid = no
+		}
+
+		fop_economic_system_people_socialism = {
+			available = { always = no }
+
+			removal_cost = -1
+			ledger = civilian
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = 0.05
+				monthly_population = 0.10
 				local_resources_factor = -0.05
 				consumer_goods_factor = 0.05
-				research_speed_factor = -0.05
+				research_speed_factor = 0.025
 				industrial_capacity_factory = 0.05
-				production_speed_infrastructure_factor = -0.05
-				production_speed_industrial_complex_factor = 0.15
-				production_speed_arms_factory_factor = 0.15
-				production_speed_air_base_factor = -0.05
-				production_speed_supply_node_factor = -0.05
-				production_speed_naval_base_factor = -0.05
-				production_speed_anti_air_building_factor = -0.05
-				production_speed_radar_station_factor = -0.05
-				min_export = -0.1
+				production_factory_max_efficiency_factor = 0.05
+				production_speed_infrastructure_factor = 0.10
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_arms_factory_factor = 0.05
+				min_export = -0.10
 			}
 			cancel_if_invalid = no
 		}
@@ -172,44 +360,112 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				stability_factor = 0.10
+				stability_factor = 0.05
 				political_power_factor = 0.15
 				local_resources_factor = -0.15
 				consumer_goods_factor = 0.10
 				research_speed_factor = -0.10
 				industrial_capacity_factory = 0.15
+				production_factory_max_efficiency_factor = 0.10
+				production_factory_efficiency_gain_factor = -0.10
 				production_speed_infrastructure_factor = -0.15
 				production_speed_industrial_complex_factor = 0.25
 				production_speed_arms_factory_factor = 0.25
-				production_speed_air_base_factor = -0.15
-				production_speed_supply_node_factor = -0.15
-				production_speed_naval_base_factor = -0.15
-				production_speed_anti_air_building_factor = -0.15
-				production_speed_radar_station_factor = -0.15
+				production_speed_air_base_factor = 0.15
+				production_speed_naval_base_factor = 0.15
+				production_speed_anti_air_building_factor = 0.15
+				production_speed_radar_station_factor = 0.15
+				conversion_cost_civ_to_mil_factor = -0.20
 				min_export = -0.20
 			}
 			cancel_if_invalid = no
 		}
-		fop_economic_system_people_socialism = {
+		fop_economic_system_war_communism = {
 			available = { always = no }
 
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				political_power_factor = -0.05
+				stability_factor = -0.15
+				political_power_factor = 0.20
+				local_resources_factor = -0.10
+				consumer_goods_factor = 0.15
+				research_speed_factor = -0.15
+				industrial_capacity_factory = 0.25
+				production_factory_start_efficiency_factor = 0.10
+				production_factory_efficiency_gain_factor = -0.15
+				production_speed_infrastructure_factor = -0.20
+				production_speed_industrial_complex_factor = 0.15
+				production_speed_arms_factory_factor = 0.35
+				production_speed_bunker_factor = 0.20
+				production_speed_anti_air_building_factor = 0.20
+				conversion_cost_civ_to_mil_factor = -0.35
+				min_export = -0.35
+			}
+			cancel_if_invalid = no
+		}
+		fop_economic_system_agrarian = {
+			available = { always = no }
+
+			removal_cost = -1
+			ledger = civilian
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = 0.05
+				monthly_population = 0.15
 				local_resources_factor = 0.05
 				consumer_goods_factor = -0.05
-				research_speed_factor = 0.05
+				research_speed_factor = -0.15
+				industrial_capacity_factory = -0.15
+				production_factory_max_efficiency_factor = -0.15
+				production_speed_infrastructure_factor = -0.15
+				production_speed_industrial_complex_factor = -0.25
+				production_speed_arms_factory_factor = -0.25
+				min_export = 0.10
+			}
+			cancel_if_invalid = no
+		}
+		fop_economic_system_shadow_economy = {
+			available = { always = no }
+
+			removal_cost = -1
+			ledger = civilian
+			modifier = {
+				stability_factor = -0.10
+				political_power_factor = -0.10
+				local_resources_factor = 0.10
+				consumer_goods_factor = -0.05
+				research_speed_factor = -0.15
 				industrial_capacity_factory = -0.05
-				production_speed_infrastructure_factor = 0.15
-				production_speed_industrial_complex_factor = -0.05
-				production_speed_arms_factory_factor = -0.05
-				production_speed_air_base_factor = 0.15
-				production_speed_supply_node_factor = 0.15
-				production_speed_naval_base_factor = 0.15
-				production_speed_anti_air_building_factor = 0.15
-				production_speed_radar_station_factor = 0.15
-				min_export = 0.1
+				industry_repair_factor = -0.15
+				production_lack_of_resource_penalty_factor = -0.20
+				production_speed_infrastructure_factor = -0.20
+				production_speed_industrial_complex_factor = -0.20
+				production_speed_arms_factory_factor = -0.10
+				trade_opinion_factor = -0.25
+				min_export = 0.20
+			}
+			cancel_if_invalid = no
+		}
+		fop_economic_system_collapsed = {
+			available = { always = no }
+
+			removal_cost = -1
+			ledger = civilian
+			modifier = {
+				stability_factor = -0.25
+				political_power_factor = -0.25
+				local_resources_factor = -0.25
+				consumer_goods_factor = 0.20
+				research_speed_factor = -0.25
+				industrial_capacity_factory = -0.30
+				production_factory_max_efficiency_factor = -0.25
+				industry_repair_factor = -0.30
+				production_speed_infrastructure_factor = -0.35
+				production_speed_industrial_complex_factor = -0.35
+				production_speed_arms_factory_factor = -0.35
+				trade_opinion_factor = -0.50
+				min_export = -0.25
 			}
 			cancel_if_invalid = no
 		}
