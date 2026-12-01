@@ -1,0 +1,21 @@
+name: Contributor Terms Check
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+jobs:
+  check-terms:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Contributor Terms Checkbox
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if grep -Fq -- "- [x] Read the FoP Contributor Terms in \`LICENSE\` before contributing — by contributing, I accept the terms." <<< "$PR_BODY"; then
+            echo "Terms accepted."
+            exit 0
+          else
+            echo "::error::You must read LICENSE and check the Contributor Terms box before this PR can be merged."
+            exit 1
+          fi
