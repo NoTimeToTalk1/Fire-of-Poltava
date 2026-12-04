@@ -51,7 +51,7 @@ FOP_crimea_negotiations = {
             }
             add_to_variable = {
                 var = FOP_crimea_russia_awareness_var
-                value = -5
+                value = -10
             }
         }
         ai_will_do = {
@@ -87,7 +87,7 @@ FOP_crimea_negotiations = {
             }
             add_to_variable = {
                 var = FOP_crimea_russia_awareness_var
-                value = -10
+                value = -5
             }
         }
         remove_effect = {
@@ -217,8 +217,36 @@ FOP_crimea_negotiations = {
                         FOP_crimea_negotiations_var > 7
                     }
                 }
-                set_country_flag = fop_crimea_negotiations_round_two
+            clr_country_flag = fop_crimea_negotiations_round_two
+            set_country_flag = fop_crimea_ratification
             }
+		}
+	}
+    fop_ratify_the_negotiations = {
+        activation = {
+			has_country_flag = fop_crimea_ratification
+		}
+		available = {
+            OR = {
+                NOT = {
+                    has_country_flag = fop_crimea_ratification
+                }
+                has_war = yes
+            }
+		}
+		cancel_trigger = {
+            OR = {
+                NOT = {
+                    has_country_flag = fop_crimea_ratification
+                }
+                has_war = yes
+            }
+		}
+        days_mission_timeout = 30
+        is_good = no
+        complete_effect = {
+            clr_country_flag = fop_crimea_operation_preparation
+            clr_country_flag = fop_crimea_ratification
             if = {
                 limit = {
                     has_country_flag = FOP_negotiations_limiting_military
@@ -246,9 +274,56 @@ FOP_crimea_negotiations = {
                 }
                 #add idea
             }
-            clr_country_flag = fop_crimea_negotiations_round_two
-		}
-	}
+            if = {
+                limit = {
+                    has_country_flag = FOP_negotiations_crimea_1991_status
+                }
+                UKR = {
+                    puppet = CRI
+                    set_autonomy = {
+                        target = CRI
+                        autonomous_state = autonomy_autonomous_republic
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    has_country_flag = FOP_negotiations_crimea_wide_autonomy
+                }
+                UKR = {
+                    puppet = CRI
+                    set_autonomy = {
+                        target = CRI
+                        autonomous_state = autonomy_supervised_state
+                    }
+                }
+            }
+        }
+        timeout_effect = {
+            add_to_variable = {
+                var = FOP_crimea_russia_awareness_var
+                value = 10
+            }
+            if = {
+                limit = {
+                    has_country_flag = fop_1991_variant
+                }
+                add_to_variable = {
+                    var = FOP_crimea_russia_awareness_var
+                    value = 10
+                }
+            }
+            if = {
+                limit = {
+                    has_country_flag = fop_wide_autonomy
+                }
+                add_to_variable = {
+                    var = FOP_crimea_russia_awareness_var
+                    value = 15
+                }
+            }
+        }
+    }
     fop_1991_variant = {
         visible = {
             has_country_flag = fop_crimea_negotiations_round_two
