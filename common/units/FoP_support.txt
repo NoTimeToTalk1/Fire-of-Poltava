@@ -1,4 +1,8 @@
 sub_units = {
+
+	##################################################
+	##		  POSSIBLE NON-MOTORIZED SUPPORT		##
+	##################################################
 	recon = {
 		abbreviation = "LREC" #Leg Recon
 		sprite = infantry
@@ -383,6 +387,77 @@ sub_units = {
             recon = 0.1
 		}
 	}
+	helicopter_recon = {
+		abbreviation = "HREC"
+		sprite = helicopter
+		map_icon_category = infantry
+		priority = 1000
+		ai_priority = 122
+		active = no
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+
+		group = support
+
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_army
+		}
+
+
+		combat_width = 0
+
+		#Size Definitions
+		max_strength = 2
+		max_organisation = 10
+		default_morale = 0.3
+		manpower = 50
+		training_time = 100
+
+		#Misc Abilities
+		weight = 0.1
+		supply_consumption = 0.02
+		entrenchment = 5
+
+		defense = 0.1
+		breakthrough = 0.5
+
+		essential = {
+			support_equipment
+            helicopter_equipment
+		}
+
+		need = {
+			helicopter_equipment = 100
+			support_equipment = 15
+		}
+
+		forest = {
+			attack = -0.2
+            recon = -0.1
+		}
+		hills = {
+			defence = 0.1
+		}
+		marsh = {
+			defence = 0.15
+			movement = 0.1
+		}
+		fort = {
+			attack = 0.1
+			defence = 0.15
+		}
+		river = {
+			defence = 0.1
+			attack = 0.15
+            recon = 0.1
+		}
+	}
 
 	engineer = {
 		abbreviation = "ENG"
@@ -619,6 +694,9 @@ sub_units = {
 		same_support_type = engineer
 	}
 
+	##################################################
+	## STRICTLY MOTORIZED SUPPORT(REQUIRE CAR TECH) ##
+	##################################################
 	field_hospital = {
 		abbreviation = "HOS"
 		sprite = infantry
@@ -671,7 +749,7 @@ sub_units = {
 			motorized_equipment = 20
 		}
 	}
-	helicopter_field_hospital = {
+	helicopter_field_hospital = { #Medevac
 		abbreviation = "HHOS"
 		sprite = helicopter_brigade
 		map_icon_category = infantry
@@ -724,13 +802,13 @@ sub_units = {
 		essential = {
 			support_equipment
 			motorized_equipment
-			transport_helicopter_equipment
+			helicopter_equipment
 		}
 		
 		need = {
 			support_equipment = 30
 			motorized_equipment = 20
-			transport_helicopter_equipment = 15
+			helicopter_equipment = 15
 		}
 
 		same_support_type = field_hospital
@@ -884,12 +962,12 @@ sub_units = {
 
 		essential = {
 			support_equipment
-			motorized_equipment
+			helicopter_equipment
 		}
 
 		need = {
 			support_equipment = 30
-			motorized_equipment = 20
+			helicopter_equipment = 20
 		}
 	}
 
@@ -1039,6 +1117,9 @@ sub_units = {
 		}
 	}
 
+	##################################################
+	##			  OTHER TYPES OF SUPPORT			##
+	##################################################
 	military_police = {
 		abbreviation = "MP"
 		sprite = infantry
@@ -1088,7 +1169,6 @@ sub_units = {
 		}
 	}
 
-	## OTHER
 	strike_drone_company = {
 		abbreviation = "RCD"
 		sprite = infantry
@@ -1137,5 +1217,177 @@ sub_units = {
 			support_equipment = 10
             fpv_drone_equipment = 100
 		}
+	}
+
+	attack_helicopter_company = {
+		abbreviation = "HELC"
+		sprite = helicopter
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = yes
+
+		type = {
+			infantry
+			support
+		}
+		
+		group = support
+		
+		categories = {
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+			category_helicopter_support_companies
+		}
+
+		regimental = no
+		combat_width = 0
+	
+		#Size Definitions
+		max_strength = 6
+		max_organisation = 45
+		default_morale = 0.45
+		manpower = 100
+		training_time = 120
+
+		#Misc Abilities
+		weight = 0.1
+		supply_consumption = 0.05
+		can_be_parachuted = no
+		recon = 6
+
+		# Important Ability
+		casualty_trickleback = 0.25
+		experience_loss_factor = -0.15
+		supply_consumption_factor = -0.12
+		initiative = 0.10
+		reliability_factor = 0.10
+
+		#own_equipment_fuel_consumption_mult = 0.0 # no fuel use
+
+		battalion_mult = {
+			category = category_all_infantry
+			max_strength = 0.08
+			soft_attack = 0.08
+			defense = 0.06
+			breakthrough = 0.05
+		}
+
+		battalion_mult = {
+			category = category_all_armor
+			soft_attack = 0.05
+			hard_attack = 0.05
+			breakthrough = 0.06
+		}
+
+		battalion_mult = {
+			category = category_artillery
+			soft_attack = 0.10
+		}
+
+		essential = {
+			support_equipment
+			helicopter_equipment
+		}
+
+		need = {
+			helicopter_equipment = 18
+			support_equipment = 18
+		}
+	}
+
+	anti_tank = {
+		abbreviation = "AT"
+		sprite = anti_tank
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = yes
+		affects_speed = no
+		
+		group = support
+		
+		type = {
+			infantry
+			support
+		}
+		
+		categories = {
+			category_anti_tank
+			category_support_battalions
+			category_army
+		}
+
+		combat_width = 0
+
+		need = {
+			anti_tank_equipment = 18
+			infantry_equipment = 100
+		}
+		manpower = 100
+		max_organisation = 0
+		default_morale = 0.1
+		max_strength = 0.2
+		training_time = 120
+		weight = 0.1
+
+		supply_consumption = 0.08
+
+		# Support nerfs to combat abilities
+		defense = -0.5
+		breakthrough = -0.45
+		soft_attack = -0.35
+		hard_attack = -0.75
+		ap_attack = -0.4
+	}
+
+	anti_air = {
+		abbreviation = "AA"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = yes
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+
+		group = support
+
+		categories = {
+			category_support_battalions
+			category_army
+			category_anti_air
+		}
+
+		combat_width = 0
+
+		need = {
+			anti_air_equipment = 30
+		}
+
+		#Size Definitions
+		max_strength = 0.2
+		max_organisation = 0
+		default_morale = 0.1
+		manpower = 50
+		training_time = 120
+		weight = 0.1
+		
+        supply_consumption = 0.1
+
+		# Support nerfs to combat abilities
+		defense = -0.4
+		breakthrough = -0.4
+		soft_attack = -0.4
+		hard_attack = -0.4
+		air_attack = -0.2
+		
+		same_support_type = anti_air # blocks adding other recon types to template
 	}
 }
