@@ -1,328 +1,342 @@
+####################################################
+##		UKRAINIAN WARLORD UNIFICATION PHASES	  ##
+####################################################
+
 FOP_minor_wars = {
-    allowed = {
-        OR = {
-            is_galicia_ukraine = yes
-            is_podolia_ukraine = yes
-            is_siveria_ukraine = yes
-            is_dnieper_ukraine = yes
-            is_buh_ukraine = yes
-            is_tavria_ukraine = yes
-            is_donbas_ukraine = yes
-        }
-        date < 2023.01.01
-    }
-    enable = {
-		date < 2023.01.01
+	allowed = {
+		OR = {
+			is_galicia_ukraine = yes
+			is_podolia_ukraine = yes
+			is_siveria_ukraine = yes
+			is_dnieper_ukraine = yes
+			is_buh_ukraine = yes
+			is_tavria_ukraine = yes
+			is_donbas_ukraine = yes
+		}
 	}
-    ai_strategy = {
-        type = front_control
-        ordertype = front
-        country_trigger = { 
-            OR = {
-                is_galicia_ukraine = yes
-                is_podolia_ukraine = yes
-                is_siveria_ukraine = yes
-                is_dnieper_ukraine = yes
-                is_buh_ukraine = yes
-                is_tavria_ukraine = yes
-                is_donbas_ukraine = yes
-            }
-        }
-        execution_type = balanced
-        execute_order = yes
-        manual_attack = yes
-        priority = 100
-    }
+	enable = {
+		date < 2023.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		ordertype = front
+		country_trigger = {
+			OR = {
+				is_galicia_ukraine = yes
+				is_podolia_ukraine = yes
+				is_siveria_ukraine = yes
+				is_dnieper_ukraine = yes
+				is_buh_ukraine = yes
+				is_tavria_ukraine = yes
+				is_donbas_ukraine = yes
+			}
+		}
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+		priority = 100
+	}
 }
 
 FOP_minor_wars_rush = {
-    allowed = {
-        OR = {
-            is_galicia_ukraine = yes
-            is_podolia_ukraine = yes
-            is_siveria_ukraine = yes
-            is_dnieper_ukraine = yes
-            is_buh_ukraine = yes
-            is_tavria_ukraine = yes
-            is_donbas_ukraine = yes
-        }
-    }
-    enable = {
-        AND = {
-            date > 2023.01.01
-            date < 2024.01.01
-        }
+	allowed = {
+		OR = {
+			is_galicia_ukraine = yes
+			is_podolia_ukraine = yes
+			is_siveria_ukraine = yes
+			is_dnieper_ukraine = yes
+			is_buh_ukraine = yes
+			is_tavria_ukraine = yes
+			is_donbas_ukraine = yes
+		}
 	}
-    ai_strategy = {
-        type = front_control
-        ordertype = front
-        country_trigger = { 
-            OR = {
-                is_galicia_ukraine = yes
-                is_podolia_ukraine = yes
-                is_siveria_ukraine = yes
-                is_dnieper_ukraine = yes
-                is_buh_ukraine = yes
-                is_tavria_ukraine = yes
-                is_donbas_ukraine = yes
-            }
-        }
-        execution_type = rush
-        execute_order = yes
-        manual_attack = yes
-    }
+	enable = {
+		NOT = { date < 2023.1.1 }
+		date < 2024.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		ordertype = front
+		country_trigger = {
+			OR = {
+				is_galicia_ukraine = yes
+				is_podolia_ukraine = yes
+				is_siveria_ukraine = yes
+				is_dnieper_ukraine = yes
+				is_buh_ukraine = yes
+				is_tavria_ukraine = yes
+				is_donbas_ukraine = yes
+			}
+		}
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+		priority = 120
+	}
 }
 
 FOP_micro_regional_wars = {
-    allowed = {
-        OR = {
-            is_west_ukraine = yes
-            is_south_ukraine = yes
-            is_north_ukraine = yes
-            is_east_ukraine = yes
-        }
-    }
-    enable = {
-        AND = {
-            date < 2024.06.06
-            date > 2023.01.01
-        }  
+	allowed = {
+		OR = {
+			is_west_ukraine = yes
+			is_south_ukraine = yes
+			is_north_ukraine = yes
+			is_east_ukraine = yes
+		}
 	}
-    ai_strategy = {
-        type = front_control
-        ordertype = front
-         country_trigger = { 
-            OR = {
-                is_west_ukraine = yes
-                is_south_ukraine = yes
-                is_north_ukraine = yes
-                is_east_ukraine = yes
-            }
-        }
-        execution_type = balanced
-        execute_order = yes
-        manual_attack = yes
-    }
+	enable = {
+		NOT = { date < 2023.1.1 }
+		date < 2024.6.6
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		ordertype = front
+		country_trigger = {
+			OR = {
+				is_west_ukraine = yes
+				is_south_ukraine = yes
+				is_north_ukraine = yes
+				is_east_ukraine = yes
+			}
+		}
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+		priority = 100
+	}
 }
 
 FOP_micro_regional_wars_rush = {
-    allowed = {
-        OR = {
-            is_west_ukraine = yes
-            is_south_ukraine = yes
-            is_north_ukraine = yes
-            is_east_ukraine = yes
-        }
-    }
-    enable = {
-        AND = {
-            date > 2024.06.06
-            date < 2026.01.01
-        }
+	allowed = {
+		OR = {
+			is_west_ukraine = yes
+			is_south_ukraine = yes
+			is_north_ukraine = yes
+			is_east_ukraine = yes
+		}
 	}
-    ai_strategy = {
-        type = front_control
-        ordertype = front
-         country_trigger = { 
-            OR = {
-                is_west_ukraine = yes
-                is_south_ukraine = yes
-                is_north_ukraine = yes
-                is_east_ukraine = yes
-            }
-        }
-        execution_type = rush
-        execute_order = yes
-        manual_attack = yes
-    }
+	enable = {
+		NOT = { date < 2024.6.6 }
+		date < 2026.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		ordertype = front
+		country_trigger = {
+			OR = {
+				is_west_ukraine = yes
+				is_south_ukraine = yes
+				is_north_ukraine = yes
+				is_east_ukraine = yes
+			}
+		}
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+		priority = 120
+	}
 }
 
 FOP_regional_wars = {
-    allowed = {
-        OR = {
-            is_left_bank_ukraine = yes
-            is_right_bank_ukraine = yes
-        }
-    }
-    enable = {
-        AND = {
-            date > 2026.01.01
-            date < 2027.01.01
-        }
+	allowed = {
+		OR = {
+			is_left_bank_ukraine = yes
+			is_right_bank_ukraine = yes
+		}
 	}
-    ai_strategy = {
-        type = front_control
-        ordertype = front
-         country_trigger = { 
-            OR = {
-                is_left_bank_ukraine = yes
-                is_right_bank_ukraine = yes
-            }
-        }
-        execution_type = balanced
-        execute_order = yes
-        manual_attack = yes
-    }
+	enable = {
+		NOT = { date < 2026.1.1 }
+		date < 2027.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		ordertype = front
+		country_trigger = {
+			OR = {
+				is_left_bank_ukraine = yes
+				is_right_bank_ukraine = yes
+			}
+		}
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+		priority = 100
+	}
 }
 
 FOP_regional_wars_rush = {
-    allowed = {
-        OR = {
-            is_left_bank_ukraine = yes
-            is_right_bank_ukraine = yes
-        }
-    }
-    enable = {
-        AND = {
-            date > 2027.01.01
-            date < 2028.01.01
-        }
+	allowed = {
+		OR = {
+			is_left_bank_ukraine = yes
+			is_right_bank_ukraine = yes
+		}
 	}
-    ai_strategy = {
-        type = front_control
-        ordertype = front
-         country_trigger = { 
-            OR = {
-                is_left_bank_ukraine = yes
-                is_right_bank_ukraine = yes
-            }
-        }
-        execution_type = rush
-        execute_order = yes
-        manual_attack = yes
-    }
+	enable = {
+		NOT = { date < 2027.1.1 }
+		date < 2028.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		ordertype = front
+		country_trigger = {
+			OR = {
+				is_left_bank_ukraine = yes
+				is_right_bank_ukraine = yes
+			}
+		}
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+		priority = 120
+	}
 }
 
 FOP_super_regional_wars = {
-    allowed = {
-        OR = {
-            is_left_bank_ukraine = yes
-            is_right_bank_ukraine = yes
-        }
-    }
-    enable = {
-        AND = {
-            date > 2028.01.01
-            date < 2029.01.01
-        }
+	allowed = {
+		OR = {
+			is_left_bank_ukraine = yes
+			is_right_bank_ukraine = yes
+		}
 	}
-    ai_strategy = {
-        type = front_control
-        ordertype = front
-         country_trigger = { 
-            OR = {
-                is_left_bank_ukraine = yes
-                is_right_bank_ukraine = yes
-            }
-        }
-        execution_type = balanced
-        execute_order = yes
-        manual_attack = yes
-    }
+	enable = {
+		NOT = { date < 2028.1.1 }
+		date < 2029.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		ordertype = front
+		country_trigger = {
+			OR = {
+				is_left_bank_ukraine = yes
+				is_right_bank_ukraine = yes
+			}
+		}
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+		priority = 100
+	}
 }
 
 FOP_super_regional_wars_rush = {
-    allowed = {
-        OR = {
-            is_left_bank_ukraine = yes
-            is_right_bank_ukraine = yes
-        }
-    }
-    enable = {
-        date > 2029.01.01
+	allowed = {
+		OR = {
+			is_left_bank_ukraine = yes
+			is_right_bank_ukraine = yes
+		}
 	}
-    ai_strategy = {
-        type = front_control
-        ordertype = front
-         country_trigger = { 
-            OR = {
-                is_left_bank_ukraine = yes
-                is_right_bank_ukraine = yes
-            }
-        }
-        execution_type = rush
-        execute_order = yes
-        manual_attack = yes
-    }
+	enable = {
+		NOT = { date < 2029.1.1 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		ordertype = front
+		country_trigger = {
+			OR = {
+				is_left_bank_ukraine = yes
+				is_right_bank_ukraine = yes
+			}
+		}
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+		priority = 120
+	}
 }
+
+##################################################
+##			  SPECIFIC WARLORD DUELS			##
+##################################################
 
 VOL_crush_Rivne = {
-    allowed = {
-        original_tag = VOL
-    }
-    enable = {
-        country_exists = RIV
-    }
-    ai_strategy = {
+	allowed = {
+		original_tag = VOL
+	}
+	enable = {
+		country_exists = RIV
+		NOT = { is_in_faction_with = RIV }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
 		type = prepare_for_war
-		id = VOL
+		id = RIV
 		value = 200
 	}
 	ai_strategy = {
 		type = front_unit_request
-		tag = VOL
+		tag = RIV
 		value = 200
 	}
-    ai_strategy = {
-        type = front_control
-        ordertype = front
-        execution_type = rush
-        execute_order = yes
-        manual_attack = yes
-    }
+	ai_strategy = {
+		type = front_control
+		tag = RIV
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+		priority = 200
+	}
 }
 
-GAL_crush_Ternopil = {
-    allowed = {
-        original_tag = HAL
-    }
-    enable = {
-        country_exists = TER
-    }
-    ai_strategy = {
+HAL_crush_Ternopil = {
+	allowed = {
+		original_tag = HAL
+	}
+	enable = {
+		country_exists = TER
+		NOT = { is_in_faction_with = TER }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
 		type = prepare_for_war
-		id = HAL
+		id = TER
 		value = 200
 	}
 	ai_strategy = {
 		type = front_unit_request
-		tag = HAL
+		tag = TER
 		value = 200
 	}
-    ai_strategy = {
-        type = front_control
-        ordertype = front
-        execution_type = rush
-        execute_order = yes
-        manual_attack = yes
-    }
+	ai_strategy = {
+		type = front_control
+		tag = TER
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+		priority = 200
+	}
 }
 
-ZAP_OPZ_war = {
-    allowed = {
-        OR = {
-            original_tag = ZAP
-            original_tag = KHE
-        }
-        
-    }
-    enable = {
-        OR = {
-            country_exists = ZAP
-            country_exists = KHE
-        }
-    }
-    ai_strategy = {
-		type = prepare_for_war
-		id = ZAP
-		value = 200
+ZAP_crush_KHE = {
+	allowed = {
+		original_tag = ZAP
 	}
+	enable = {
+		country_exists = KHE
+		NOT = { is_in_faction_with = KHE }
+	}
+	abort_when_not_enabled = yes
+
 	ai_strategy = {
-		type = front_unit_request
-		tag = ZAP
-		value = 200
-	}
-    ai_strategy = {
 		type = prepare_for_war
 		id = KHE
 		value = 200
@@ -332,12 +346,44 @@ ZAP_OPZ_war = {
 		tag = KHE
 		value = 200
 	}
-    ai_strategy = {
-        type = front_control
-        ordertype = front
-        execution_type = rush
-        execute_order = yes
-        manual_attack = yes
-        priority = 200
-    }
+	ai_strategy = {
+		type = front_control
+		tag = KHE
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+		priority = 200
+	}
+}
+
+KHE_crush_ZAP = {
+	allowed = {
+		original_tag = KHE
+	}
+	enable = {
+		country_exists = ZAP
+		NOT = { is_in_faction_with = ZAP }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = prepare_for_war
+		id = ZAP
+		value = 200
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = ZAP
+		value = 200
+	}
+	ai_strategy = {
+		type = front_control
+		tag = ZAP
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+		priority = 200
+	}
 }
