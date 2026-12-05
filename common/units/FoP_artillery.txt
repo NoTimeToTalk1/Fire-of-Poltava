@@ -1,19 +1,22 @@
 sub_units = {
 
-	artillery_brigade = {
+	##################################################
+	##		  LINE BATTALIONS (БрАГ + ЗРАДн)		##
+	##################################################
+	artillery_brigade = { # Towed Howitzer Battalion (ГАДн)
 		abbreviation = "ART"
 		sprite = artillery
 		map_icon_category = infantry
 		priority = 1198
 		ai_priority = 100
-		active = yes
+		active = no
 
 		type = {
-			infantry
+			motorized
 			artillery
 		}
 
-		group = infantry
+		group = armor_combat_support
 
 		categories = {
 			category_army
@@ -24,20 +27,29 @@ sub_units = {
 
 		combat_width = 3
 
-		manpower = 300
-		need = {
-			artillery_equipment = 6
-			motorized_equipment = 10
-		}
-
-		transport = motorized_equipment
-
+		# Size Definitions
+		manpower = 260
 		max_strength = 0.6
 		max_organisation = 0
 		default_morale = 0.1
 		training_time = 120
-		weight = 0.5
-		supply_consumption = 0.3
+		weight = 0.6
+		supply_consumption = 0.28
+
+		transport = motorized_equipment
+
+		essential = {
+			artillery_equipment
+			motorized_equipment
+		}
+
+		need = {
+			artillery_equipment = 18
+			motorized_equipment = 30
+		}
+
+		# Slower deploy/redeploy & vulnerable to counter-battery vs SPGs
+		breakthrough = -0.35
 
 		forest = {
 			attack = -0.2
@@ -47,11 +59,158 @@ sub_units = {
 			movement = -0.05
 		}
 		mountain = {
+			movement = -0.25
+		}
+		marsh = {
+			attack = -0.2
+			movement = -0.35
+		}
+		urban = {
+			attack = -0.2
+		}
+		fort = {
+			attack = 0.1
+		}
+		river = {
+			attack = -0.2
+			movement = -0.25
+		}
+		amphibious = {
+			attack = -0.45
+		}
+	}
+
+	sp_artillery_brigade = { # Self-Propelled Artillery Battalion (САДн)
+		abbreviation = "SPG"
+		sprite = medium_armor
+		map_icon_category = armored
+		priority = 1796
+		ai_priority = 100
+		active = no
+
+		type = {
+			armor
+			artillery
+		}
+
+		group = armor_combat_support
+
+		categories = {
+			category_all_armor
+			category_army
+			category_line_artillery
+			category_artillery
+		}
+
+		combat_width = 3
+
+		# Size Definitions
+		manpower = 280
+		max_strength = 0.8
+		max_organisation = 5
+		default_morale = 0.15
+		training_time = 160
+		weight = 1.5
+		supply_consumption = 0.38
+
+		essential = {
+			sp_artillery_equipment
+		}
+
+		need = {
+			sp_artillery_equipment = 18
+			motorized_equipment = 30
+		}
+
+		# Shoot-and-scoot & armor protection give better offensive support than towed
+		breakthrough = -0.10
+
+		forest = {
+			attack = -0.25
+			movement = -0.35
+		}
+		hills = {
+			attack = -0.05
+		}
+		mountain = {
+			attack = -0.15
+			movement = -0.2
+		}
+		marsh = {
+			attack = -0.15
+			movement = -0.2
+		}
+		urban = {
+			attack = -0.3
+			defence = -0.1
+		}
+		fort = {
+			attack = 0.15
+		}
+		river = {
+			attack = -0.2
+			movement = -0.2
+		}
+		amphibious = {
+			attack = -0.6
+		}
+	}
+
+	rocket_artillery_brigade = { # MLRS Battalion (РеАДн)
+		abbreviation = "MLRS"
+		sprite = motorized
+		map_icon_category = infantry
+		priority = 1199
+		ai_priority = 100
+		active = no
+
+		type = {
+			motorized
+			rocket
+		}
+
+		group = armor_combat_support
+
+		categories = {
+			category_army
+			category_line_artillery
+			category_artillery
+			category_motorized
+		}
+
+		combat_width = 3
+
+		# Size Definitions
+		manpower = 240
+		max_strength = 0.6
+		max_organisation = 0
+		default_morale = 0.1
+		training_time = 140
+		weight = 0.8
+		supply_consumption = 0.35
+
+		essential = {
+			rocket_artillery_equipment
+		}
+
+		need = {
+			rocket_artillery_equipment = 18
+			motorized_equipment = 30
+		}
+
+		forest = {
+			attack = -0.15
+			movement = -0.45
+		}
+		hills = {
+			movement = -0.05
+		}
+		mountain = {
 			movement = -0.2
 		}
 		marsh = {
 			attack = -0.2
-			movement = -0.3
+			movement = -0.4
 		}
 		fort = {
 			attack = 0.1
@@ -61,68 +220,24 @@ sub_units = {
 			movement = -0.2
 		}
 		amphibious = {
-			attack = -0.4
+			attack = -0.45
 		}
 	}
 
-	artillery = {
-		abbreviation = "ART"
-		sprite = artillery
-		map_icon_category = infantry
-		priority = 0
-		ai_priority = 0
-		active = yes
-		affects_speed = no
-
-		type = {
-			infantry
-			support
-		}
-
-		group = support
-
-		categories = {
-			category_support_battalions
-			category_army
-			category_artillery
-		}
-
-
-		combat_width = 0
-
-		need = {
-			artillery_equipment = 18
-		}
-		manpower = 300
-		training_time = 120
-		max_organisation = 0
-		default_morale = 0.1
-		max_strength = 0.2
-		weight = 0.1
-
-		supply_consumption = 0.16
-
-		# Support nerfs to combat abilities
-		defense = -0.4
-		breakthrough = -0.4
-		soft_attack = -0.4
-		hard_attack = -0.4
-	}
-
-	sp_anti_air_brigade = {
-		abbreviation = "OAA"
+	sp_anti_air_brigade = { # Brigade Air Defense Battalion (ЗРАДн)
+		abbreviation = "SPAA"
 		sprite = medium_armor
 		map_icon_category = armored
 		priority = 301
 		ai_priority = 100
-		active = yes
+		active = no
 
 		type = {
 			armor
 			anti_air
 		}
 
-		group = armor
+		group = armor_combat_support
 
 		categories = {
 			category_all_armor
@@ -132,20 +247,27 @@ sub_units = {
 
 		combat_width = 1
 
+		# Size Definitions
+		manpower = 280
+		max_strength = 0.6
+		max_organisation = 5
+		default_morale = 0.15
+		training_time = 160
+		weight = 1.2
+		supply_consumption = 0.18
+
+		essential = {
+			sp_anti_air_equipment
+		}
+
 		need = {
 			sp_anti_air_equipment = 18
+			motorized_equipment = 30
 		}
-		manpower = 300
-		max_organisation = 0
-		default_morale = 0.1
-		max_strength = 0.6
-		training_time = 180
-		weight = 1.5
-		supply_consumption = 0.1
 
 		forest = {
-			attack = -0.3
-			movement = -0.4
+			attack = -0.25
+			movement = -0.35
 		}
 		hills = {
 			attack = -0.1
@@ -155,10 +277,10 @@ sub_units = {
 		}
 		marsh = {
 			attack = -0.1
-			movement = -0.1
+			movement = -0.15
 		}
 		urban = {
-			attack = -0.4
+			attack = -0.35
 			defence = -0.1
 		}
 		river = {
@@ -166,126 +288,69 @@ sub_units = {
 			movement = -0.2
 		}
 		amphibious = {
-			attack = -0.7
+			attack = -0.6
 		}
 	}
 
-	sp_artillery_brigade = {
-		abbreviation = "OAR"
-		sprite = medium_armor
-		map_icon_category = armored
-		priority = 1796
-		ai_priority = 100
-		active = yes
-
-		type = {
-			armor
-			artillery
-		}
-
-		group = armor
-
-		categories = {
-			category_all_armor
-			category_army
-		}
-
-		combat_width = 3
-
-		need = {
-			sp_artillery_equipment = 18
-		}
-		manpower = 300
-		max_organisation = 0
-		default_morale = 0.1
-		max_strength = 0.6
-		training_time = 180
-		weight = 1.5
-		supply_consumption = 0.5
-
-		breakthrough = -0.25
-
-		suppression = 1.5
-
-		forest = {
-			attack = -0.3
-			movement = -0.4
-		}
-		hills = {
-			attack = -0.1
-		}
-		mountain = {
-			attack = -0.2
-		}
-		marsh = {
-			attack = -0.1
-			movement = -0.1
-		}
-		urban = {
-			attack = -0.4
-			defence = -0.1
-		}
-		river = {
-			attack = -0.2
-			movement = -0.2
-		}
-		amphibious = {
-			attack = -0.7
-		}
-	}
-
-	rocket_artillery_brigade = {
-		abbreviation = "RRT"
-		sprite = medium_armor
-		map_icon_category = armored
-		priority = 1199
+	anti_tank_brigade = { # Brigade Anti-Tank Battalion (ПТАДн)
+		abbreviation = "ATB"
+		sprite = anti_tank
+		map_icon_category = infantry
+		priority = 401
 		ai_priority = 100
 		active = no
 
-		categories = {
-			category_all_armor
-			category_army
+		type = {
+			motorized
+			anti_tank
 		}
 
-		group = armor
-		
+		group = armor_combat_support
+
 		categories = {
 			category_army
-			category_line_artillery
-			category_artillery
-		}		
+			category_anti_tank
+			category_mobile_anti_tank
+			category_motorized
+		}
 
-		combat_width = 3
+		combat_width = 1
+
+		# Size Definitions
+		manpower = 200
+		max_strength = 0.6
+		max_organisation = 5
+		default_morale = 0.15
+		training_time = 120
+		weight = 0.6
+		supply_consumption = 0.15
+
+		transport = motorized_equipment
+
+		essential = {
+			anti_tank_equipment
+			motorized_equipment
+		}
 
 		need = {
-			rocket_artillery_equipment = 18
+			anti_tank_equipment = 18
+			motorized_equipment = 30
 		}
-		
-		manpower = 300
-		max_organisation = 0
-		default_morale = 0.1
-		max_strength = 0.6
-		training_time = 120
-		weight = 0.5
-
-		supply_consumption = 0.25
 
 		forest = {
-			attack = -0.1
-			movement = -0.5
-		}
-		hills = {
-			movement = -0.05
+			attack = -0.2
+			movement = -0.35
 		}
 		mountain = {
 			movement = -0.2
 		}
 		marsh = {
 			attack = -0.2
-			movement = -0.5
+			movement = -0.3
 		}
-		fort = {
-			attack = 0.1
+		urban = {
+			attack = -0.2
+			defence = 0.1
 		}
 		river = {
 			attack = -0.2
@@ -296,13 +361,16 @@ sub_units = {
 		}
 	}
 
-	rocket_artillery = {
-		abbreviation = "RART"
-		sprite = "artillery"
+	##################################################
+	##		SUPPORT ARTILLERY & AA BATTERIES		##
+	##################################################
+	artillery = { # Support Howitzer Battery (6 towed guns — Light / Airborne / TDF)
+		abbreviation = "SART"
+		sprite = artillery
 		map_icon_category = infantry
 		priority = 0
 		ai_priority = 0
-		active = yes
+		active = no
 		affects_speed = no
 
 		type = {
@@ -314,29 +382,212 @@ sub_units = {
 
 		categories = {
 			category_support_battalions
+			category_divisional_support_battalions
 			category_army
 			category_artillery
 		}
 
+		regimental = no
 		combat_width = 0
 
-		need = {
-			rocket_artillery_equipment = 12
+		# Size Definitions (1 battery = 6 guns)
+		manpower = 90
+		max_strength = 0.4
+		max_organisation = 10
+		default_morale = 0.15
+		training_time = 120
+		weight = 0.15
+		supply_consumption = 0.10
+		can_be_parachuted = yes
+		own_equipment_fuel_consumption_mult = 0.35
+
+		essential = {
+			artillery_equipment
 		}
 
-		manpower = 300
+		need = {
+			artillery_equipment = 6
+			motorized_equipment = 6
+			infantry_equipment = 50
+		}
+
+		# Battery-scale nerfs (1/3 of full 18-gun battalion)
+		defense = -0.55
+		breakthrough = -0.60
+		soft_attack = -0.55
+		hard_attack = -0.55
+
+		same_support_type = artillery
+	}
+
+	sp_artillery = { # Support SPG Battery (6 SPGs — Wartime attachment for Light/TDF)
+		abbreviation = "SSPG"
+		sprite = medium_armor
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+
+		group = support
+
+		categories = {
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+			category_artillery
+			category_all_armor
+		}
+
+		regimental = no
+		combat_width = 0
+
+		# Size Definitions (1 battery = 6 SPGs)
+		manpower = 90
+		max_strength = 0.5
+		max_organisation = 10
+		default_morale = 0.15
+		training_time = 150
+		weight = 0.25
+		supply_consumption = 0.14
+		can_be_parachuted = no
+		own_equipment_fuel_consumption_mult = 0.35
+
+		essential = {
+			sp_artillery_equipment
+		}
+
+		need = {
+			sp_artillery_equipment = 6
+			motorized_equipment = 6
+			support_equipment = 5
+		}
+
+		# Battery-scale nerfs (better breakthrough than towed battery)
+		defense = -0.55
+		breakthrough = -0.50
+		soft_attack = -0.55
+		hard_attack = -0.55
+
+		same_support_type = artillery
+	}
+
+	rocket_artillery = { # Support Light MLRS Battery (6 launchers — Light / Assault Brigades)
+		abbreviation = "SRAR"
+		sprite = artillery
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+
+		group = support
+
+		categories = {
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+			category_artillery
+		}
+
+		regimental = no
+		combat_width = 0
+
+		# Size Definitions (1 battery = 6 light launchers)
+		manpower = 80
+		max_strength = 0.4
+		max_organisation = 10
+		default_morale = 0.15
 		training_time = 120
-		max_organisation = 0
-		default_morale = 0.1
-		max_strength = 0.2
-		weight = 0.1
+		weight = 0.15
+		supply_consumption = 0.14
+		can_be_parachuted = no
+		own_equipment_fuel_consumption_mult = 0.35
 
-		supply_consumption = 0.16
+		essential = {
+			rocket_artillery_equipment
+		}
 
-		# Support nerfs to combat abilities
-		defense = -0.5
-		breakthrough = -0.5
-		soft_attack = -0.5
-		hard_attack = -0.5
+		need = {
+			rocket_artillery_equipment = 6
+			infantry_equipment = 30
+		}
+
+		# Battery-scale nerfs (1/3 of full MLRS battalion)
+		defense = -0.60
+		breakthrough = -0.55
+		soft_attack = -0.60
+		hard_attack = -0.60
+
+		#same_support_type = artillery
+	}
+
+	sp_anti_air = { # Support SPAA / SHORAD Battery (6 vehicles — Gepard / Osa / Strela-10 / Avenger)
+		abbreviation = "SSAA"
+		sprite = medium_armor
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+
+		group = support
+
+		categories = {
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+			category_anti_air
+			category_all_armor
+		}
+
+		regimental = no
+		combat_width = 0
+
+		# Size Definitions (1 battery = 6 vehicles)
+		manpower = 80
+		max_strength = 0.5
+		max_organisation = 10
+		default_morale = 0.15
+		training_time = 150
+		weight = 0.2
+		supply_consumption = 0.08
+		can_be_parachuted = no
+		own_equipment_fuel_consumption_mult = 0.35
+
+		essential = {
+			sp_anti_air_equipment
+		}
+
+		need = {
+			sp_anti_air_equipment = 6
+			motorized_equipment = 4
+			support_equipment = 5
+		}
+
+		# Battery-scale nerfs (1/3 of full ЗРАДн)
+		defense = -0.55
+		breakthrough = -0.60
+		soft_attack = -0.60
+		hard_attack = -0.60
+		ap_attack = -0.30
+		air_attack = -0.55
+
+		same_support_type = anti_air
 	}
 }

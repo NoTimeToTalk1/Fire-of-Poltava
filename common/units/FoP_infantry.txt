@@ -15,7 +15,7 @@ sub_units = {
 
 		priority = 1000
 		ai_priority = 200
-		active = no
+		active = yes
 
 		type = {
 			infantry
@@ -40,13 +40,9 @@ sub_units = {
 
 		#Misc Abilities
 		training_time = 90
-		suppression = 2.5
+		suppression = 2.0
 		weight = 0.5
-
 		supply_consumption = 0.06
-		
-		#Offensive Abilities
-		soft_attack = 0.334
 
 		transport = infantry_equipment
 
@@ -56,7 +52,7 @@ sub_units = {
 
 		need = {
 			infantry_equipment = 100
-			#anti_air_equipment = 10 #set in techs instead
+			#anti_air_equipment = 3 #set in techs instead
 		}
 	}
 
@@ -67,7 +63,7 @@ sub_units = {
 		
 		priority = 599
 		ai_priority = 200
-		active = no
+		active = yes
 
 		type = {
 			infantry
@@ -94,9 +90,21 @@ sub_units = {
 		training_time = 40
 		suppression = 1.5
 		weight = 0.5
-		
 		supply_consumption = 0.05
-	
+
+		# Lower training & heavy weapon organic firepower than regulars
+		soft_attack = -0.10
+		hard_attack = -0.20
+		breakthrough = -0.20
+
+		essential = {
+			infantry_equipment
+		}
+
+		need = {
+			infantry_equipment = 75
+		}
+
 		# Terrain bonuses
 		# Militias excel at defending
 		hills = {
@@ -114,10 +122,6 @@ sub_units = {
 		urban = {
 			attack = 0.10
 			defence = 0.25
-		}
-
-		need = {
-			infantry_equipment = 75
 		}
 	}
 
@@ -152,11 +156,19 @@ sub_units = {
 		manpower = 75 #100 -> Usually no more than 75
 
 		#Misc Abilities
-		training_time = 50 #90 -> Already trained
+		training_time = 45 #90 -> Already trained
 		suppression = 0.5 #1.5 -> Not for suppression roles
 		weight = 0.5
-
 		supply_consumption = 0.05 #0.07 -> Don't need that much supply, and they have lower HP
+
+		# Expendable assault troops: poor defense & training, kept pushing by Org
+		soft_attack = -0.10
+		hard_attack = -0.25
+		defense = -0.20
+
+		essential = {
+			infantry_equipment
+		}
 
 		need = {
 			infantry_equipment = 75 #100 -> Same ratio as regular Infantry			
@@ -169,10 +181,12 @@ sub_units = {
 		map_icon_category = other
 		priority = 599
 		ai_priority = 200
-		active = yes
+		active = no
 		cavalry = yes
 
-		type = { infantry }
+		type = {
+			infantry
+		}
 		
 		group = mobile
 		
@@ -185,46 +199,39 @@ sub_units = {
 		combat_width = 2
 		
 		#Size Definitions
-		max_organisation = 70
+		max_organisation = 60
 		max_strength = 25
 		default_morale = 0.3
 		manpower = 100
 
 		#Misc Abilities
 		maximum_speed = 0.6
-		training_time = 120		
+		training_time = 100
 		weight = 0.5
-		
 		supply_consumption = 0.06
+		suppression = 2.0
 
-		#Offensive Abilities
-		suppression = 2
-	
+		essential = {
+			infantry_equipment
+		}
+
 		need = {
-			infantry_equipment = 120
+			infantry_equipment = 100
 		}
 
 		forest = {
 			attack = -0.05
 		}
-
 		hills = {
 			attack = -0.05
 		}
-
 		mountain = {
 			attack = -0.1
 			movement = -0.05
 		}
-
-		jungle = {
+		urban = {
 			attack = -0.1
 		}
-
-		urban = {
-			attack = -0.05
-		}
-
 		amphibious = {
 			attack = -0.4
 		}
@@ -251,71 +258,65 @@ sub_units = {
 
 		categories = {
 			category_front_line
+			category_light_infantry
 			category_all_infantry
+			category_vehicle_infantry
 			category_army
 		}
 
 		combat_width = 2
 
 		#Size Definitions
-		max_strength = 15
+		max_strength = 30
 		max_organisation = 60
 		default_morale = 0.30
 		manpower = 125
 
 		#Misc Abilities
 		training_time = 90
-		suppression = 2.5
+		suppression = 2.0
 		weight = 0.75
-		supply_consumption = 0.1
-		ap_attack = -0.85
-		hard_attack = -0.85
+		supply_consumption = 0.10
 
 		# this is what moves us and sets speed
 		transport = motorized_equipment
 
+		essential = {
+			infantry_equipment
+			motorized_equipment
+		}
+
 		need = {
 			infantry_equipment = 100
 			motorized_equipment = 15
+			#anti_air_equipment = 3 #set in techs instead
 		}
 
 		forest = {
-			attack = -0.3
-			movement = -0.4
-		}
-		desert_hills = {
 			attack = -0.2
-			movement = -0.2
+			movement = -0.4
 		}
 		hills = {
-			attack = -0.2
-			movement = -0.2
-		}
-		valleys = {
-			attack = -0.3
-			movement = -0.3
+			attack = -0.1
+			movement = -0.15
 		}
 		mountain = {
-			attack = -0.4
+			attack = -0.35
 			movement = -0.4
 		}
-		jungle = {
-			attack = -0.5
-			movement = -0.5
-		}
 		marsh = {
-			attack = -0.1
-			movement = -0.3
+			attack = -0.15
+			movement = -0.35
 		}
 		urban = {
-			attack = -0.2
+			attack = -0.15
 		}
 		river = {
-			attack = -0.3
-			movement = -0.3
+			attack = -0.25
+			movement = -0.25
 		}
 		amphibious = {
-			attack = -0.3
+			attack = -0.35
 		}
 	}
 
@@ -324,8 +325,8 @@ sub_units = {
 		sprite = motorized
 		map_icon_category = infantry
 
-		ai_priority = 3
-		priority = 5
+		ai_priority = 598
+		priority = 150
 		active = no
 
 		type = {
@@ -338,6 +339,7 @@ sub_units = {
 			category_front_line
 			category_light_infantry
 			category_all_infantry
+			category_vehicle_infantry
 			category_army
 		}
 
@@ -353,8 +355,12 @@ sub_units = {
 		training_time = 40
 		suppression = 1.5
 		weight = 0.75
-
 		supply_consumption = 0.075
+		
+		# Lower training & heavy weapon organic firepower than regulars
+		soft_attack = -0.10
+		hard_attack = -0.20
+		breakthrough = -0.20
 
 		transport = motorized_equipment
 
@@ -368,17 +374,21 @@ sub_units = {
 			motorized_equipment = 10
 		}
 
-		plains = {
-			attack = -0.1
-			defence = 0.05
-		}
-		desert = {
-			attack = -0.1
-			defence = 0.05
+		forest = {
+			attack = -0.25
+			movement = -0.4
 		}
 		mountain = {
+			attack = -0.3
+			defence = -0.15
+			movement = -0.35
+		}
+		marsh = {
 			attack = -0.2
-			defence = -0.2
+			movement = -0.35
+		}
+		urban = {
+			defence = 0.10
 		}
 	}
 
@@ -392,20 +402,20 @@ sub_units = {
 		map_icon_category = infantry
 		special_forces = yes
 
-		priority = 3
-		ai_priority = 5
-		active = no
+		priority = 605
+		ai_priority = 200
+		active = yes
 
 		type = {
-			infantry
+			motorized
 		}
 
 		group = infantry
 
 		categories = {
 			category_front_line
-			category_light_infantry
 			category_all_infantry
+			category_vehicle_infantry
 			category_army
 			category_special_forces
 		}
@@ -413,28 +423,118 @@ sub_units = {
 		combat_width = 2
 
 		#Size Definitions
-		max_strength = 20
-		max_organisation = 70
-		default_morale = 0.3
+		max_strength = 30
+		max_organisation = 75
+		default_morale = 0.45
 		manpower = 100
 
 		#Misc Abilities
-		training_time = 140
+		training_time = 175
 		suppression = 3.5
-		weight = 0.5
-		
-		supply_consumption = 0.07
+		weight = 0.75
+		supply_consumption = 0.12
+		recon = 1.5
+
+		# Elite combat efficiency
+		soft_attack = 0.15
+		defense = 0.15
+		breakthrough = 0.25
+
+		transport = armored_car_equipment
 
 		essential = {
 			infantry_equipment
+			support_equipment
+			armored_car_equipment
 		}
-
-		transport = infantry_equipment
 
 		need = {
 			infantry_equipment = 100
 			support_equipment = 40
 			armored_car_equipment = 15
+		}
+
+		forest = {
+			attack = 0.10
+			defence = 0.15
+		}
+		urban = {
+			attack = 0.20
+			defence = 0.20
+			movement = 0.10
+		}
+		fort = {
+			attack = 0.20
+		}
+		river = {
+			attack = 0.15
+		}
+		desert = {
+			movement = 0.10
+		}
+	}
+
+	paratrooper = {
+		abbreviation = "PAR"
+		sprite = infantry
+		map_icon_category = infantry
+		special_forces = yes
+
+		priority = 602
+		ai_priority = 200
+		active = yes
+
+		type = {
+			infantry
+		}
+		
+		group = infantry
+		
+		categories = {
+			category_front_line
+			category_light_infantry
+			category_all_infantry
+			category_army
+			category_special_forces
+			#category_paratroopers
+		}
+		
+		combat_width = 2
+		
+		#Size Definitions
+		max_strength = 25
+		max_organisation = 70
+		default_morale = 0.4
+		manpower = 100
+
+		#Misc Abilities
+		training_time = 160
+		suppression = 1.5
+		weight = 0.45
+		supply_consumption = 0.05
+		breakthrough = 0.15
+		maximum_speed = 0.05
+
+		can_be_parachuted = yes
+
+		essential = {
+			infantry_equipment
+			support_equipment
+		}
+
+		need = {
+			infantry_equipment = 100
+			support_equipment = 15
+		}
+
+		fort = {
+			attack = 0.15
+		}
+
+		urban = {
+			attack = 0.15
+			defence = 0.15
+			movement = 0.10
 		}
 	}
 
@@ -448,7 +548,7 @@ sub_units = {
 
 		priority = 601
 		ai_priority = 200
-		active = no
+		active = yes
 
 		type = {
 			infantry
@@ -467,90 +567,41 @@ sub_units = {
 		combat_width = 2
 
 		#Size Definitions
-		max_strength = 20
+		max_strength = 30
 		max_organisation = 70
 		default_morale = 0.4
 		manpower = 100
 
 		#Misc Abilities
-		training_time = 200
-		suppression = 1
+		training_time = 160
+		suppression = 1.5
 		weight = 0.5
-
 		supply_consumption = 0.05
-		breakthrough = 0.3
-		maximum_speed = 0.1
+		breakthrough = 0.25
+		maximum_speed = 0.05
 
 		transport = infantry_equipment
 
+		essential = {
+			infantry_equipment
+			support_equipment
+		}
+
 		need = {
 			infantry_equipment = 100
+			support_equipment = 10
 		}
 
 		marsh = {
 			attack = 0.25
+			movement = 0.15
 		}
 		river = {
-			attack = 0.5
+			attack = 0.50
+			movement = 0.25
 		}
 		amphibious = {
 			attack = 0.75
-		}
-	}
-
-	paratrooper = {
-		abbreviation = "PAR"
-		sprite = infantry
-		map_icon_category = infantry
-		special_forces = yes
-
-		priority = 2
-		ai_priority = 2
-		active = no
-
-		type = {
-			infantry
-		}
-		
-		group = infantry
-		
-		categories = {
-			category_front_line
-			category_light_infantry
-			category_all_infantry
-			category_army
-			category_special_forces
-		}
-		
-		combat_width = 2
-		
-		#Size Definitions
-		max_strength = 20
-		max_organisation = 70
-		default_morale = 0.4
-		manpower = 100
-
-		#Misc Abilities
-		training_time = 200
-		suppression = 1
-		weight = 0.5
-
-		supply_consumption = 0.05
-
-		can_be_parachuted = yes
-
-		need = {
-			infantry_equipment = 130
-		}
-
-		fort = {
-			attack = 0.1
-		}
-
-		urban = {
-			attack = 0.15
-			defence = 0.1
-			movement = 0.1
 		}
 	}
 
@@ -563,7 +614,7 @@ sub_units = {
 
 		priority = 601
 		ai_priority = 200
-		active = no
+		active = yes
 
 		type = {
 			infantry
@@ -582,24 +633,29 @@ sub_units = {
 		combat_width = 2
 
 		#Size Definitions
-		max_strength = 20
+		max_strength = 30
 		max_organisation = 70
 		default_morale = 0.4
 		manpower = 100
 
 		#Misc Abilities
-		training_time = 200
-		suppression = 1
+		training_time = 160
+		suppression = 1.5
 		weight = 0.5
-
 		supply_consumption = 0.05
-		breakthrough = 0.3
-		maximum_speed = 0.1
+		breakthrough = 0.20
+		maximum_speed = 0.10
 
 		transport = infantry_equipment
 
+		essential = {
+			infantry_equipment
+			support_equipment
+		}
+
 		need = {
-			infantry_equipment = 150
+			infantry_equipment = 100
+			support_equipment = 15
 		}
 
 		forest = {
@@ -614,8 +670,8 @@ sub_units = {
 		}
 		mountain = {
 			attack = 0.40
-			defence = 0.15
-			movement = 0.15
+			defence = 0.20
+			movement = 0.20
 		}
 	}
 	
@@ -653,7 +709,6 @@ sub_units = {
 		training_time = 90
 		suppression = 1
 		weight = 0.5
-
 		supply_consumption = 0.0
 
 		need = {

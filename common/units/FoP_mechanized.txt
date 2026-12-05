@@ -1,12 +1,12 @@
 sub_units = {
 
-	main_battle_tank = {
+	main_battle_tank = { # Tank Company (Танкова рота)
 		abbreviation = "MBT"
 		sprite = modern_armor
 		map_icon_category = armored
 		priority = 2504
 		ai_priority = 2504
-		active = yes
+		active = no
 
 		type = {
 			armor
@@ -24,38 +24,45 @@ sub_units = {
 
 		combat_width = 2
 
-		need = {
-			MBT_chassis = 10
+		essential = {
+			MBT_chassis
 		}
 
-		manpower = 30
+		need = {
+			MBT_chassis = 13
+			#anti_air_equipment = 2 #set in techs instead
+		}
+
+		# Size Definitions
+		manpower = 40
 		max_organisation = 30
 		default_morale = 0.35
 		training_time = 180
-		max_strength = 35
+		max_strength = 15
 		weight = 1.5
-		supply_consumption = 0.3
+		supply_consumption = 0.30
+		suppression = 1.0
 
 		forest = {
 			attack = -0.45
 			movement = -0.45
 		}
 		hills = {
-			attack = -0.3
-			movement = -0.3
+			attack = -0.25
+			movement = -0.25
 		}
 		mountain = {
 			attack = -0.6
 			movement = -0.6
 		}
 		marsh = {
-			attack = -0.3
+			attack = -0.35
 			movement = -0.7
 		}
 		urban = {
 			attack = -0.5
 			defence = -0.2
-			movement = 0.05
+			movement = -0.15
 		}
 		river = {
 			attack = -0.5
@@ -70,23 +77,25 @@ sub_units = {
 		}
 	}
 
-	IFV = {
+	IFV = { # Mechanized Company on IFVs (Мехрота на БМП)
 		abbreviation = "IFV"
-		sprite = light_armor
+		sprite = mechanized
 		map_icon_category = armored
 		priority = 2501
 		ai_priority = 2000
-		active = yes
+		active = no
 
 		type = {
-			armor
+			mechanized
 		}
 
 		group = armor
 
 		categories = {
-			category_tanks
 			category_front_line
+			category_all_infantry
+			category_mechanized
+			category_vehicle_infantry
 			category_all_armor
 			category_army
 			category_IFV
@@ -102,20 +111,24 @@ sub_units = {
 		transport = IFV_equipment
 
 		need = {
-			IFV_equipment = 10
+			IFV_equipment = 11
+			infantry_equipment = 90
+			#anti_air_equipment = 3 #set in techs instead
 		}
 
+		# Size Definitions
 		manpower = 100
-		max_organisation = 45
+		max_organisation = 50
 		default_morale = 0.35
-		training_time = 180
-		max_strength = 35
-		weight = 1
-		supply_consumption = 0.2
+		training_time = 150
+		max_strength = 30
+		weight = 1.0
+		supply_consumption = 0.22
+		suppression = 1.5
 
 		forest = {
-			attack = -0.35
-			movement = -0.5
+			attack = -0.3
+			movement = -0.4
 		}
 		hills = {
 			attack = -0.15
@@ -127,29 +140,30 @@ sub_units = {
 		}
 		marsh = {
 			attack = -0.2
-			movement = -0.6
+			movement = -0.5
 		}
 		urban = {
-			attack = -0.3
+			attack = -0.25
 			defence = -0.1
+			movement = -0.05
 		}
 		river = {
-			attack = -0.4
-			movement = -0.4
+			attack = -0.35
+			movement = -0.35
 		}
 		amphibious = {
-			attack = -0.6
-			movement = -0.5
+			attack = -0.5
+			movement = -0.45
 		}
 	}
 
-	APC = {
+	APC = { # Mechanized Company on APCs (Мехрота на БТР)
 		abbreviation = "APC"
 		sprite = mechanized
 		map_icon_category = infantry
 		priority = 1254
 		ai_priority = 200
-		active = yes
+		active = no
 
 		type = {
 			mechanized
@@ -160,62 +174,60 @@ sub_units = {
 		categories = {
 			category_front_line
 			category_all_infantry
+			category_mechanized
+			category_vehicle_infantry
 			category_army
 			category_APC
 		}
 
 		combat_width = 2
 
-		#Size Definitions
-		max_strength = 35
-		max_organisation = 60
-		default_morale = 0.35
-		manpower = 100
-
-		#Misc Abilities
-		training_time = 120
-		suppression = 5
-		weight = 1
-
-		supply_consumption = 0.18
-
-		ap_attack = -0.725
-		hard_attack = -0.55
-		soft_attack = 0.3
-
-		# needed since we give so much bonus to infantry even with no mech equipment
 		essential = {
 			APC_equipment
 			infantry_equipment
 		}
 
-		# this is what moves us and sets speed
 		transport = APC_equipment
 
 		need = {
-			APC_equipment = 10
+			APC_equipment = 11
+			infantry_equipment = 90
+			#anti_air_equipment = 3 #set in techs instead
 		}
 
+		# Size Definitions
+		manpower = 100
+		max_strength = 35
+		max_organisation = 60
+		default_morale = 0.35
+		training_time = 120
+		weight = 0.9
+		supply_consumption = 0.18
+		suppression = 2.0
+
+		# APCs rely mainly on dismounted infantry vs armor
+		hard_attack = -0.2
+		ap_attack = -0.2
+
 		forest = {
-			attack = -0.3
+			attack = -0.25
 			movement = -0.3
 		}
 		hills = {
-			attack = -0.15
+			attack = -0.1
 			movement = -0.15
 		}
 		mountain = {
-			attack = -0.4
-			movement = -0.5
+			attack = -0.35
+			movement = -0.45
 		}
 		marsh = {
 			attack = -0.2
-			movement = -0.5
+			movement = -0.45
 		}
 		urban = {
-			attack = -0.25
-			defence = -0.1
-			movement = 0.1
+			attack = -0.2
+			defence = -0.05
 		}
 		river = {
 			attack = -0.3
@@ -227,14 +239,13 @@ sub_units = {
 		}
 	}
 
-	armored_car = {
+	armored_car = { # Light Armored Infantry / MRAP / IMV Company
 		abbreviation = "CAR"
 		sprite = armored_car
 		map_icon_category = armored
-
-		priority = 1254
+		priority = 1250
 		ai_priority = 200
-		active = yes
+		active = no
 
 		type = {
 			mechanized
@@ -245,45 +256,67 @@ sub_units = {
 		categories = {
 			category_armored_car
 			category_front_line
+			category_all_infantry
+			category_vehicle_infantry
 			category_all_armor
 			category_army
 		}
 
 		combat_width = 2
 
-		need = {
-			armored_car_equipment = 20
+		essential = {
+			armored_car_equipment
+			infantry_equipment
 		}
 
-		manpower = 100
-		max_organisation = 20
-		default_morale = 0.3
-		training_time = 150
-		max_strength = 3
-		weight = 0.8
-		supply_consumption = 0.15
+		transport = armored_car_equipment
 
-		#WE GOOD AT SUPPRESS 
-		suppression = 2.5
+		need = {
+			armored_car_equipment = 15
+			infantry_equipment = 90
+			anti_air_equipment = 3
+		}
+
+		# Size Definitions
+		manpower = 100
+		max_organisation = 45
+		default_morale = 0.35
+		training_time = 120
+		max_strength = 25
+		weight = 0.75
+		supply_consumption = 0.14
+		suppression = 3.5 # High garrison / internal security / patrol value
 
 		forest = {
 			attack = -0.2
-			movement = -0.35
+			movement = -0.3
 		}
-		mountain = {
+		hills = {
 			attack = -0.1
 			movement = -0.1
 		}
+		mountain = {
+			attack = -0.15
+			movement = -0.15
+		}
+		jungle = {
+			attack = -0.3
+			movement = -0.35
+		}
 		marsh = {
-			attack = -0.1
-			movement = -0.2
+			attack = -0.15
+			movement = -0.25
+		}
+		desert = {
+			movement = 0.1
 		}
 		urban = {
-			attack = -0.3
+			attack = -0.2
+			defence = -0.05
 		}
 		river = {
-			attack = -0.2
-			movement = -0.2
+			attack = -0.25
+			movement = -0.25
 		}
 		amphibious = {
 			attack = -0.4
