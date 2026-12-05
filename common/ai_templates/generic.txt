@@ -1,3 +1,300 @@
+infantry_generic = {
+
+	blocked_for = {
+		EUN
+		RUS
+	}
+
+	role = infantry
+
+	upgrade_prio = {
+		factor = 5
+	}
+
+	infantry_early = {
+		upgrade_prio = {
+			factor = 2
+		}
+
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				artillery = 1
+				anti_air = 1
+			}
+
+			regiments = {
+				infantry = 9
+			}
+		}
+
+		replace_at_match = 0.85
+		replace_with = infantry_mid
+		target_min_match = 0.5
+	}
+
+	infantry_mid = {
+		upgrade_prio = {
+			factor = 1
+
+			modifier = {
+				factor = 4
+				num_of_military_factories > 14
+			}
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1500 }
+			has_equipment = { artillery_equipment > 36 }
+		}
+
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				logistics_company = 1
+				field_hospital = 1
+				anti_tank = 1
+				anti_air = 1
+			}
+
+			regiments = {
+				infantry = 9
+				artillery_brigade = 1
+			}
+		}
+
+		replace_at_match = 0.85
+		replace_with = infantry_improved
+		target_min_match = 0.6
+	}
+
+	infantry_improved = {
+		enable = {
+			date > 2022.6.1
+			# Maybe change into drone research timing: has_tech = <drone>
+		}
+
+		upgrade_prio = {
+			factor = 1
+
+			modifier = {
+				factor = 8
+				num_of_military_factories > 14
+			}
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1500 }
+			has_equipment = { fpv_drone_equipment > 300 }
+			has_equipment = { multicopter_equipment > 50 }
+		}
+
+		target_template = {
+			support = {
+				engineer = 1
+				drone_recon = 1
+				logistics_company = 1
+				signal_company = 1
+				field_hospital = 1
+				anti_air = 1
+				strike_drone_company = 1
+			}
+
+			regiments = {
+				infantry = 9
+				artillery_brigade = 1
+				anti_tank_brigade = 1
+			}
+		}
+	}
+}
+
+militia_generic = {
+
+	blocked_for = {
+		EUN
+		RUS
+	}
+
+	role = militia
+
+	upgrade_prio = {
+		factor = 1
+	}
+
+	militia_default = {
+		reinforce_prio = 0
+
+		upgrade_prio = {
+			factor = 2
+		}
+
+		target_template = {
+			support = {
+				mot_recon = 1
+				artillery = 1
+				anti_air = 1
+			}
+
+			regiments = {
+				militia = 6
+			}
+		}
+	}
+}
+
+motorized_generic = {
+
+	blocked_for = {
+		EUN
+		RUS
+	}
+
+	role = motorized
+
+	upgrade_prio = {
+		factor = 2
+	}
+
+	motorized_default = {
+		upgrade_prio = {
+			factor = 2
+		}
+
+		target_template = {
+			support = {
+				engineer = 1
+				AC_recon = 1
+				logistics_company = 1
+				maintenance_company = 1
+				field_hospital = 1
+				anti_tank = 1
+				anti_air = 1
+			}
+
+			regiments = {
+				motorized = 9
+				artillery_brigade = 1
+			}
+		}
+
+		replace_at_match = 1.5  # value higher than 1.0 means it will only upgrade/replace when upgrade_prio takes over
+		replace_with = motorized_improved
+		target_min_match = 0.6
+	}
+
+	motorized_improved = {
+		enable = {
+			date > 2022.6.1
+			# Maybe change into drone research timing: has_tech = <drone>
+		}
+
+		upgrade_prio = {
+			factor = 6
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { motorized_equipment > 200 }
+			has_equipment = { fpv_drone_equipment > 300 }
+		}
+
+		target_template = {
+			support = {
+				engineer = 1
+				drone_recon = 1
+				logistics_company = 1
+				maintenance_company = 1
+				signal_company = 1
+				field_hospital = 1
+				strike_drone_company = 1
+			}
+
+			regiments = {
+				motorized = 9
+				artillery_brigade = 1
+				sp_anti_air_brigade = 1
+			}
+		}
+	}
+}
+
+mechanized_generic = {
+
+	blocked_for = {
+		EUN
+		RUS
+	}
+
+	role = mechanized
+
+	upgrade_prio = {
+		factor = 3
+	}
+
+	mechanized_default = {
+		upgrade_prio = {
+			factor = 2
+		}
+
+		target_template = {
+			support = {
+				engineer = 1
+				AC_recon = 1
+				logistics_company = 1
+				maintenance_company = 1
+				signal_company = 1
+				field_hospital = 1
+				anti_tank = 1
+			}
+
+			regiments = {
+				APC = 9
+				artillery_brigade = 1
+				sp_anti_air_brigade = 1
+			}
+		}
+
+		replace_at_match = 1.5  # value higher than 1.0 means it will only upgrade/replace when upgrade_prio takes over
+		replace_with = mechanized_improved
+		target_min_match = 0.6
+	}
+
+	mechanized_improved = {
+		enable = {
+			date > 2022.6.1
+		}
+
+		upgrade_prio = {
+			factor = 6
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { APC_equipment > 120 }
+			has_equipment = { fpv_drone_equipment > 300 }
+		}
+
+		target_template = {
+			support = {
+				engineer = 1
+				drone_recon = 1
+				logistics_battalion = 1
+				maintenance_company = 1
+				signal_company = 1
+				field_hospital = 1
+				strike_drone_company = 1
+			}
+
+			regiments = {
+				APC = 9
+				sp_artillery_brigade = 1
+				sp_anti_air_brigade = 1
+			}
+		}
+	}
+}
+
 armor_generic = {
 
 	blocked_for = {
@@ -6,9 +303,9 @@ armor_generic = {
 	}
 
 	role = armor
-	
+
 	upgrade_prio = {
-		base = 2
+		factor = 2
 
 		modifier = {
 			factor = 3
@@ -29,59 +326,114 @@ armor_generic = {
 
 	armor_early = {
 		upgrade_prio = {
-			base = 1
-
-			modifier = {
-				factor = 2
-			}
+			factor = 2
 		}
-		
+
 		target_template = {
-			
 			support = {
 				engineer = 1
-				apc_recon = 1
+				AC_recon = 1
+				logistics_company = 1
+				maintenance_company = 1
+				signal_company = 1
+				field_hospital = 1
+				anti_tank = 1
 			}
-			
+
 			regiments = {
-				APC = 5
+				IFV = 6
+				main_battle_tank = 3
+				artillery_brigade = 1
+				sp_anti_air_brigade = 1
 			}
 		}
-		
-		replace_at_match = 1.5  # value higher than 1.0 means it will only upgrade/replace when upgrade_prio takes over
+
+		replace_at_match = 0.85
 		replace_with = armor_default
 		target_min_match = 0.5
 	}
-	
+
 	armor_default = {
 		upgrade_prio = {
-			base = 1
+			factor = 1
 
 			modifier = {
 				factor = 4
-				date > 2023.09.09
+				num_of_military_factories > 24
 			}
 		}
-		
+
 		can_upgrade_in_field = {
-			has_equipment = { IFV_chassis > 90 }
-			has_equipment = { MBT_chassis > 30 }
+			has_equipment = { IFV_equipment > 100 }
+			has_equipment = { MBT_chassis > 40 }
+			has_equipment = { sp_artillery_equipment > 20 }
 		}
-		
+
 		target_template = {
-			
 			support = {
-				engineer = 1
-				recon_drone_company = 1
-				logistics_company = 1
+				armored_engineer = 1
+				IFV_recon = 1
+				logistics_battalion = 1
+				maintenance_battalion = 1
 				signal_company = 1
-				dropper_drone_company = 1
-				fpv_drone_company = 1
+				field_hospital = 1
 			}
-			
+
 			regiments = {
 				IFV = 9
 				main_battle_tank = 3
+				sp_artillery_brigade = 1
+				rocket_artillery_brigade = 1
+				anti_tank_brigade = 1
+				sp_anti_air_brigade = 1
+			}
+		}
+
+		replace_at_match = 1.5  # value higher than 1.0 means it will only upgrade/replace when upgrade_prio takes over
+		replace_with = armor_improved
+		target_min_match = 0.7
+	}
+
+	armor_improved = {
+		enable = {
+			date > 2022.6.1
+			# Maybe change into drone research timing: has_tech = <drone>
+		}
+
+		upgrade_prio = {
+			factor = 1
+
+			modifier = {
+				factor = 8
+				num_of_military_factories > 24
+			}
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { IFV_equipment > 100 }
+			has_equipment = { MBT_chassis > 40 }
+			has_equipment = { fpv_drone_equipment > 300 }
+			has_equipment = { multicopter_equipment > 50 }
+		}
+
+		target_template = {
+			support = {
+				armored_engineer = 1
+				drone_recon = 1
+				logistics_battalion = 1
+				maintenance_battalion = 1
+				signal_company = 1
+				field_hospital = 1
+				strike_drone_company = 1
+			}
+
+			regiments = {
+				IFV = 9
+				main_battle_tank = 3
+				sp_artillery_brigade = 1
+				rocket_artillery_brigade = 1
+				anti_tank_brigade = 1
+				sp_anti_air_brigade = 1
 			}
 		}
 	}
@@ -93,11 +445,11 @@ garrison_generic = {
 		EUN
 		RUS
 	}
-	
+
 	role = garrison
-	
+
 	upgrade_prio = {
-		base = 0.5
+		factor = 0.5
 
 		modifier = {
 			factor = 20
@@ -105,24 +457,19 @@ garrison_generic = {
 		}
 	}
 
-	garrison_generic = {
+	garrison_default = {
 		reinforce_prio = 0
 		custom_icon = 95
-	
-		upgrade_prio = {
-			base = 2
 
-			modifier = {
-				factor = 1
-			}
+		upgrade_prio = {
+			factor = 2
 		}
-		
+
 		target_template = {
-			
-			support = { 
+			support = {
 				military_police = 1
 			}
-			
+
 			regiments = {
 				infantry = 4
 			}
@@ -130,140 +477,250 @@ garrison_generic = {
 	}
 }
 
-infantry_generic = {
+mountaineers_generic = {
 
 	blocked_for = {
 		EUN
 		RUS
 	}
 
-	role = infantry
-	
+	role = mountaineers
+
 	upgrade_prio = {
-		base = 5
+		factor = 2
 	}
-	
-	infantry_early = {
-	
+
+	mountaineers_default = {
+		reinforce_prio = 2
+
 		upgrade_prio = {
-			base = 1
-
-			modifier = {
-				factor = 2
-			}
+			factor = 2
 		}
-		
+
 		target_template = {
-			
-			support = {
-				artillery = 1
-			}
-			
-			regiments = {
-				infantry = 6
-			}
-		}
-
-		replace_at_match = 1.5  # value higher than 1.0 means it will only upgrade/replace when upgrade_prio takes over
-		replace_with = infantry_mid
-		target_min_match = 0.9
-	}
-	
-	infantry_mid = {
-	
-		upgrade_prio = {
-			base = 1
-
-			modifier = {
-				factor = 3
-				date > 2022.1.1
-			}
-		}
-		
-		target_template = {
-			
 			support = {
 				engineer = 1
-				recon_company = 1
+				recon = 1
 				logistics_company = 1
 				artillery = 1
-			}
-			
-			regiments = {
-				regular_infantry = 6
-			}
-		}
-
-		replace_at_match = 1.5  # value higher than 1.0 means it will only upgrade/replace when upgrade_prio takes over
-		replace_with = infantry_improved
-		target_min_match = 0.9
-	}
-
-	infantry_improved = {
-	
-		upgrade_prio = {
-			base = 2
-
-			modifier = {
-				factor = 3
-				date > 2026.1.1
-			}
-		}
-		
-		target_template = {
-			
-			support = {
-				engineer = 1
-				recon_drone_company = 1
-				logistics_company = 1
+				anti_tank = 1
 				anti_air = 1
-				artillery = 1
-				dropper_drone_company = 1
 			}
-			
+
 			regiments = {
-				regular_infantry = 12
-				artillery_brigade = 2
+				mountaineers = 9
+			}
+		}
+
+		replace_at_match = 1.5  # value higher than 1.0 means it will only upgrade/replace when upgrade_prio takes over
+		replace_with = mountaineers_improved
+		target_min_match = 0.6
+	}
+
+	mountaineers_improved = {
+		enable = {
+			date > 2022.6.1
+			# Maybe change into drone research timing: has_tech = <drone>
+		}
+
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			factor = 6
+		}
+
+		target_template = {
+			support = {
+				engineer = 1
+				drone_recon = 1
+				logistics_company = 1
+				artillery = 1
+				anti_tank = 1
+				anti_air = 1
+				strike_drone_company = 1
+			}
+
+			regiments = {
+				mountaineers = 9
 			}
 		}
 	}
 }
 
-# Non-complete list of sub-units
+marines_generic = {
 
-# REGIMENTS:
-# - infantry
-# - light_armor
-# - medium_armor
-# - heavy_armor
-# - super_heavy_armor
-# - modern_armor
-# - cavalry
-# - motorized
-# - mechanized
-# - marine
-# - mountaineers
-# - paratrooper
-# - artillery_brigade
-# - anti_air_brigade
-# - anti_tank_brigade
-# - light_tank_destroyer_brigade
-# - medium_tank_destroyer_brigade
-# - heavy_tank_destroyer_brigade
-# - super_heavy_tank_destroyer_brigade
-# - modern_tank_destroyer_brigade
-# - light_sp_anti_air_brigade
-# - light_sp_artillery_brigade
+	blocked_for = {
+		EUN
+		RUS
+	}
 
-# SUPPORT:
-# - engineer
-# - recon
-# - signal_company
-# - maintenance_company
-# - artillery
-# - anti_air
-# - anti_tank
-# - field_hospital
-# - logistics_company
-# - military_police
-# - rocket_artillery
+	role = marines
+
+	upgrade_prio = {
+		factor = 2
+	}
+
+	marines_default = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			factor = 2
+		}
+
+		target_template = {
+			support = {
+				assault_engineer = 1
+				recon = 1
+				logistics_company = 1
+				field_hospital = 1
+				artillery = 1
+				anti_tank = 1
+				anti_air = 1
+			}
+
+			regiments = {
+				marine = 9
+			}
+		}
+	}
+}
+
+paratroopers_generic = {
+
+	blocked_for = {
+		EUN
+		RUS
+	}
+
+	role = paratroopers
+
+	upgrade_prio = {
+		factor = 2
+	}
+
+	paratroopers_default = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			factor = 2
+		}
+
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				logistics_company = 1
+				artillery = 1
+				anti_tank = 1
+				anti_air = 1
+			}
+
+			regiments = {
+				paratrooper = 6
+			}
+		}
+
+		replace_at_match = 1.5  # value higher than 1.0 means it will only upgrade/replace when upgrade_prio takes over
+		replace_with = paratroopers_improved
+		target_min_match = 0.6
+	}
+
+	paratroopers_improved = {
+		enable = {
+			date > 2022.6.1
+			# Maybe change into drone research timing: has_tech = <drone>
+		}
+
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			factor = 6
+		}
+
+		target_template = {
+			support = {
+				engineer = 1
+				drone_recon = 1
+				logistics_company = 1
+				artillery = 1
+				anti_tank = 1
+				anti_air = 1
+				strike_drone_company = 1
+			}
+
+			regiments = {
+				paratrooper = 6
+			}
+		}
+	}
+}
+
+special_forces_generic = {
+
+	blocked_for = {
+		EUN
+		RUS
+	}
+
+	role = special_forces
+
+	upgrade_prio = {
+		factor = 2
+	}
+
+	special_forces_default = {
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			factor = 2
+		}
+
+		target_template = {
+			support = {
+				assault_engineer = 1
+				AC_recon = 1
+				logistics_company = 1
+				signal_company = 1
+				anti_tank = 1
+				anti_air = 1
+			}
+
+			regiments = {
+				special_forces = 6
+			}
+		}
+
+		replace_at_match = 1.5  # value higher than 1.0 means it will only upgrade/replace when upgrade_prio takes over
+		replace_with = special_forces_improved
+		target_min_match = 0.6
+	}
+
+	special_forces_improved = {
+		enable = {
+			date > 2022.6.1
+			# Maybe change into drone research timing: has_tech = <drone>
+		}
+
+		reinforce_prio = 2
+
+		upgrade_prio = {
+			factor = 6
+		}
+
+		target_template = {
+			support = {
+				assault_engineer = 1
+				drone_recon = 1
+				logistics_company = 1
+				signal_company = 1
+				anti_tank = 1
+				anti_air = 1
+				strike_drone_company = 1
+			}
+
+			regiments = {
+				special_forces = 6
+			}
+		}
+	}
+}
