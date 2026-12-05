@@ -634,6 +634,7 @@ technologies = {
 		enable_subunits = {
 			anti_tank
 			anti_tank_brigade
+			anti_tank_battery
 		}
 
 		infantry = {
@@ -1565,7 +1566,7 @@ technologies = {
 		}
 	}
 
-## COMMAND&CONTROL + COMBAT DRONES ##
+## COMMAND&CONTROL + HELICOPTER ##
 
 	command_and_control = {
 
@@ -1581,7 +1582,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		path = {
-			leads_to_tech = combat_drone1
+			leads_to_tech = helicopter1
 			research_cost_coeff = 1
 		}
 
@@ -1724,40 +1725,17 @@ technologies = {
 		}
 	}
 
-	combat_drone1 = {
-
-		infantry = {
-			need = {
-				command_and_control_equipment = 2
-			}
-		}
-		motorized = {
-			need = {
-				command_and_control_equipment = 2
-			}
-		}
-		paratrooper = {
-			need = {
-				command_and_control_equipment = 2
-			}
-		}
-		mountaineers = {
-			need = {
-				command_and_control_equipment = 2
-			}
-		}
-		marine = {
-			need = {
-				command_and_control_equipment = 2
-			}
-		}
+	helicopter1 = {
 
 		enable_equipments = {
-			combat_drone_1
+			helicopter_equipment
 		}
-		path = {
-			leads_to_tech = combat_drone2
-			research_cost_coeff = 1
+
+		enable_subunits = {
+			attack_helicopter_company
+			helicopter_recon
+			helicopter_field_hospital
+			helicopter_logistics
 		}
 
 		research_cost = 2
@@ -1768,7 +1746,7 @@ technologies = {
 		}
 
 		categories = {
-			infantry_drones
+			cat_helicopter
 		}
 
 		ai_will_do = {

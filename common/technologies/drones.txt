@@ -7,15 +7,12 @@ technologies = {
 	drone_equipment_usage = {
 
         enable_equipments = {
-			recon_drone_equipment_0
-			fpv_drone_equipment_0
-			dropper_drone_equipment_0
+			multicopter_equipment_0
 		}
 
 		enable_subunits = {
-			recon_drone_company
-			fpv_drone_company
-			dropper_drone_company
+			drone_recon
+			drone_platoon
 		}
 
 		path = {
@@ -61,7 +58,7 @@ technologies = {
 	recon_drone_1 = {
 
 		enable_equipments = {
-			recon_drone_equipment_1
+			multicopter_equipment_1
 		}
 
 		path = {
@@ -96,7 +93,7 @@ technologies = {
 	recon_drone_2 = {
 
 		enable_equipments = {
-			recon_drone_equipment_2
+			multicopter_equipment_2
 		}
 
 		path = {
@@ -214,7 +211,7 @@ technologies = {
 	recon_drone_3 = {
 
 		enable_equipments = {
-			recon_drone_equipment_3
+			multicopter_equipment_3
 		}
 
 		path = {
@@ -253,7 +250,7 @@ technologies = {
 
 	recon_drone_3_upgrade_1 = {
 
-		recon_drone_equipment = {
+		multicopter_equipment = {
 			maximum_speed = 0.05
 		}
 
@@ -333,7 +330,7 @@ technologies = {
 	recon_drone_4 = {
 
 		enable_equipments = {
-			recon_drone_equipment_4
+			multicopter_equipment_4
 		}
 
 		research_cost = 1.5
@@ -361,6 +358,10 @@ technologies = {
 	}
 
 	fpv_drone_1 = {
+
+		enable_subunits = {
+			strike_drone_company
+		}
 
 		enable_equipments = {
 			fpv_drone_equipment_1
@@ -664,10 +665,6 @@ technologies = {
 
 	dropper_drone_1 = {
 
-		enable_equipments = {
-			dropper_drone_equipment_1
-		}
-
 		path = {
 			leads_to_tech = dropper_drone_2
 			research_cost_coeff = 1
@@ -698,10 +695,6 @@ technologies = {
 	}
 
 	dropper_drone_2 = {
-
-		enable_equipments = {
-			dropper_drone_equipment_2
-		}
 
 		path = {
             leads_to_tech = dropper_drone_2_upgrade_1
@@ -739,11 +732,6 @@ technologies = {
 
 	dropper_drone_2_upgrade_1 = {
 
-		dropper_drone_company = {
-			soft_attack = 0.1
-			defence = 0.1
-		}
-
 		xor = {
 			dropper_drone_2_upgrade_2
 		}
@@ -779,11 +767,6 @@ technologies = {
 
 	dropper_drone_2_upgrade_2 = {
 
-		dropper_drone_company = {
-			hardness = 0.1
-			reliability = 0.1
-		}
-
 		path = {
 			leads_to_tech = dropper_drone_3
 			research_cost_coeff = 1
@@ -818,10 +801,6 @@ technologies = {
 	}
 
 	dropper_drone_3 = {
-
-		enable_equipments = {
-			dropper_drone_equipment_3
-		}
 
 		path = {
             leads_to_tech = dropper_drone_3_upgrade_1
@@ -859,14 +838,6 @@ technologies = {
 
 	dropper_drone_3_upgrade_1 = {
 
-		dropper_drone_company = {
-			soft_attack = 0.1
-			hard_attack = 0.1
-		}
-		dropper_drone_equipment = {
-			build_cost_ic = 0.1
-		}
-
 		xor = {
 			dropper_drone_3_upgrade_2
 		}
@@ -902,14 +873,6 @@ technologies = {
 
 	dropper_drone_3_upgrade_2 = {
 
-		dropper_drone_company = {
-			max_strength = -0.1
-		}
-
-		dropper_drone_equipment = {
-			build_cost_ic = -0.15
-		}
-
 		path = {
 			leads_to_tech = dropper_drone_4
 			research_cost_coeff = 1
@@ -944,10 +907,6 @@ technologies = {
 	}
 
 	dropper_drone_4 = {
-
-		enable_equipments = {
-			dropper_drone_equipment_4
-		}
 
 		research_cost = 1.5
 		start_year = 2028

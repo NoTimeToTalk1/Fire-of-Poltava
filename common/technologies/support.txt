@@ -21,11 +21,11 @@ technologies = {
 		}
 
 		path = {
-			leads_to_tech = tech_engineers
+			leads_to_tech = tech_recon
 			research_cost_coeff = 1
 		}
 		path = {
-			leads_to_tech = tech_recon
+			leads_to_tech = tech_engineers
 			research_cost_coeff = 1
 		}
 		path = {
@@ -37,7 +37,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		path = {
-			leads_to_tech = tech_military_police
+			leads_to_tech = tech_maintenance_company
 			research_cost_coeff = 1
 		}
 		path = {
@@ -45,7 +45,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		path = {
-			leads_to_tech = tech_maintenance_company
+			leads_to_tech = tech_military_police
 			research_cost_coeff = 1
 		}
 
@@ -828,6 +828,10 @@ technologies = {
 
 	tech_field_hospital = {
 
+		dependencies = {
+			utility_vehicle1 = 1
+		}
+
 		enable_subunits = {
 			field_hospital
 		}
@@ -835,10 +839,6 @@ technologies = {
 		path = {
 			leads_to_tech = tech_field_hospital2
 			research_cost_coeff = 1
-		}
-
-		dependencies = {
-			utility_vehicle1 = 1
 		}
 
 		research_cost = 1.25
@@ -1002,6 +1002,10 @@ technologies = {
 
 	tech_logistics_company = {
 
+		dependencies = {
+			utility_vehicle1 = 1
+		}
+
 		enable_subunits = {
 			logistics_company
 		}
@@ -1009,10 +1013,6 @@ technologies = {
 		path = {
 			leads_to_tech = tech_logistics_company2
 			research_cost_coeff = 1
-		}
-
-		dependencies = {
-			utility_vehicle1 = 1
 		}
 
 		research_cost = 1.25
@@ -1183,6 +1183,11 @@ technologies = {
 
 	tech_signal_company = {
 
+		dependencies = {
+			utility_vehicle1 = 1
+			command_and_control = 1
+		}
+
 		enable_subunits = {
 			signal_company
 		}
@@ -1190,11 +1195,6 @@ technologies = {
 		path = {
 			leads_to_tech = tech_signal_company2
 			research_cost_coeff = 1
-		}
-
-		dependencies = {
-			utility_vehicle1 = 1
-			command_and_control = 1
 		}
 
 		research_cost = 1.25
