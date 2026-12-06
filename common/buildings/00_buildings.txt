@@ -313,26 +313,6 @@ buildings = {
 		}
 	}
 
-	mega_gun_emplacement = {
-		dlc_allowed = { has_dlc = Gotterdammerung }
-		hide_if_missing_tech = yes
-		show_on_map = 1
-		base_cost = 20000
-		damage_factor = 0 # This building can't be damaged by regular strat bombing
-		icon_frame = 24
-		value = 1
-		disabled_in_dmz = yes
-		infrastructure_construction_effect = yes
-		gun_emplacement = yes
-		spawn_point = rocket_site_spawn
-		level_cap = {
-			state_max = 1
-			shares_slots = yes
-			exclusive_with = rocket_site
-		}
-		#Building utilizes equipment "explosive_ammo_equipment" as ammunition for the air mission barrage
-	}
-
 	rocket_site = {
 		show_on_map = 1
 		base_cost = 6400
@@ -347,7 +327,6 @@ buildings = {
 		level_cap = {
 			state_max = 3
 			shares_slots = yes
-			exclusive_with = mega_gun_emplacement
 		}
 	}
 
@@ -654,52 +633,6 @@ buildings = {
 			local_building_slots_factor = 0.15
 			state_resources_factor = 0.1
 			local_factory_energy_consumption = -0.65
-		}
-	}
-
-	canal_kiel = {
-		show_on_map = 1
-		base_cost = 20000
-		damage_factor = 0 # This building can't be damaged by regular strat bombing
-		icon_frame = 25
-		value = 5
-		tags = { locks_building }
-		spawn_point = locks_spawn
-		damage_factor = -1
-		is_buildable = no
-		always_shown = yes
-		state_damage_modifier = { kiel_canal_damaged_modifier }
-		only_display_if_exists = yes
-		special_icon = GFX_canal_icon_small
-		level_cap = {
-			province_max = 1
-		}
-		show_modifier = yes
-		state_modifiers = {
-			
-		}
-	}
-
-	canal_panama = {
-		show_on_map = 1
-		base_cost = 20000
-		damage_factor = 0 # This building can't be damaged by regular strat bombing
-		icon_frame = 1
-		value = 5
-		tags = { locks_building }
-		spawn_point = locks_spawn
-		damage_factor = -1
-		is_buildable = no
-		always_shown = yes
-		state_damage_modifier = { panama_canal_damaged_modifier }
-		only_display_if_exists = yes
-		special_icon = GFX_canal_icon_small
-		level_cap = {
-			province_max = 1
-		}
-		show_modifier = yes
-		state_modifiers = {
-			
 		}
 	}
 
