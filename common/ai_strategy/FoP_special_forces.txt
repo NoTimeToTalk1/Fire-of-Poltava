@@ -56,16 +56,19 @@ FoP_rich_special_forces = {
 	}
 }
 
-FoP_rich_paratroopers = {
+FoP_airpower_paratroopers = {
 	enable = {
-		num_of_military_factories > 35
-		ai_wants_divisions > 25
+		has_deployed_air_force_size = {
+			size > 200
+			type = fighter
+		}
+		has_equipment = { transport_plane_equipment > 20 }
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = role_ratio
 		id = paratroopers
-		value = 2
+		value = 4
 	}
 }
