@@ -34,6 +34,12 @@ NDefines.NCountry.MAX_WAR_SUPPORT = 1.0							-- max war support
 
 NDefines.NCountry.INTEL_FROM_ALLIANCE_FACTOR = 0.5				-- Multiplied to the difference between a country intel and the maximum value in the alliance to compute the amount of intel that flows from the alliance to that country. 0 means no alliance contribution, 1 means a country intel's is the same as the max in the alliance.
 
+NDefines.NCountry.MAJOR_IC_RATIO = 3							-- difference in total factories needed to be considered major with respect to other nation
+NDefines.NCountry.MAJOR_MIN_FACTORIES = 30						-- need at least these many factories to become a major
+NDefines.NCountry.MIN_MAJOR_COUNTRIES = 10						-- MIN_MAJOR_COUNTRIES countries with most factories will be considered as major countries
+NDefines.NCountry.ADDITIONAL_MAJOR_COUNTRIES_IC_RATIO = 0.5		-- Countries will also be considered major when having more factories that the average of top MIN_MAJOR_COUNTRIES countries' factories times ADDITIONAL_MAJOR_COUNTRIES_IC_RATIO
+	
+	
 NDefines.NCountry.SPECIAL_FORCES_CAP_BASE = 0.2					-- Max ammount of special forces battalions is total number of non-special forces battalions multiplied by this and modified by a country modifier
 NDefines.NCountry.SPECIAL_FORCES_CAP_MIN = 48					-- You can have a minimum of this many special forces battalions, regardless of the number of non-special forces battalions you have, this can also be modified by a country modifier
 
