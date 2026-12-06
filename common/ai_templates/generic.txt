@@ -492,8 +492,10 @@ mountaineers_generic = {
 		modifier = {
 			factor = 0
 			OR = {
-				num_of_military_factories < 6
-				NOT = { has_terrain = mountain }
+				AND = {
+					num_of_military_factories < 8
+					NOT = { has_terrain = mountain }
+				}
 				NOT = { has_terrain = forest }
 			}
 		}
