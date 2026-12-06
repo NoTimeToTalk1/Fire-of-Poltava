@@ -488,6 +488,15 @@ mountaineers_generic = {
 
 	upgrade_prio = {
 		factor = 2
+
+		modifier = {
+			factor = 0
+			OR = {
+				num_of_military_factories < 6
+				has_terrain = mountain
+				has_terrain = forest
+			}
+		}
 	}
 
 	mountaineers_default = {
@@ -558,6 +567,14 @@ marines_generic = {
 
 	upgrade_prio = {
 		factor = 2
+
+		modifier = {
+			factor = 0
+			OR = {
+				naval_base < 1
+				num_of_military_factories < 8
+			}
+		}
 	}
 
 	marines_default = {
@@ -596,6 +613,13 @@ paratroopers_generic = {
 
 	upgrade_prio = {
 		factor = 2
+
+		modifier = {
+			factor = 0
+			OR = {
+				num_of_military_factories < 30
+				NOT = { has_tech = LCA }
+			}
 	}
 
 	paratroopers_default = {
@@ -666,6 +690,11 @@ special_forces_generic = {
 
 	upgrade_prio = {
 		factor = 2
+
+		modifier = {
+			factor = 0
+			num_of_military_factories < 30
+		}
 	}
 
 	special_forces_default = {
