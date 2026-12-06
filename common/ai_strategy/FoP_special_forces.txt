@@ -1,0 +1,74 @@
+
+FoP_coastal_marines = {
+	enable = {
+		any_owned_state = {
+			is_coastal = yes
+		}
+		num_of_military_factories > 5
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = marines
+		value = 3
+	}
+}
+
+FoP_mountain_mountaineers = {
+	enable = {
+		has_terrain = mountain
+		num_of_military_factories > 3
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = mountaineers
+		value = 4
+	}
+}
+
+FoP_forest_mountaineers = {
+	enable = {
+		has_terrain = forest
+		NOT = { has_terrain = mountain }
+		num_of_military_factories > 3
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = mountaineers
+		value = 2
+	}
+}
+
+FoP_rich_special_forces = {
+	enable = {
+		num_of_military_factories > 25
+		ai_wants_divisions > 20
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = special_forces
+		value = 2
+	}
+}
+
+FoP_rich_paratroopers = {
+	enable = {
+		num_of_military_factories > 35
+		ai_wants_divisions > 25
+		has_tech = special_forces_paratroopers
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = paratroopers
+		value = 2
+	}
+}
