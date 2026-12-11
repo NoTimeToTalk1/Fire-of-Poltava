@@ -637,12 +637,6 @@ technologies = {
 			anti_tank_battery
 		}
 
-		infantry = {
-			need = {
-				anti_tank_equipment = 10
-			}
-		}
-
 		path = {
 			leads_to_tech = infantry_at_improvements1
 			research_cost_coeff = 1
@@ -899,7 +893,7 @@ technologies = {
 
 	infantry_aa1 = {
 
-		enemy_army_bonus_air_superiority_factor = -0.75
+		enemy_army_bonus_air_superiority_factor = -0.015
 
 		enable_equipments = {
 			anti_air_equipment_1
@@ -911,6 +905,11 @@ technologies = {
 			}
 		}
 		category_motorized = {
+			need = {
+				anti_air_equipment = 3
+			}
+		}
+		category_mechanized = {
 			need = {
 				anti_air_equipment = 3
 			}
@@ -1320,7 +1319,7 @@ technologies = {
 
 	army_uniform = {
 
-		coordination_bonus = 0.1
+		coordination_bonus = 0.05
 		category_light_infantry = {
 			defense = 0.025
 			breakthrough = 0.025
@@ -1354,7 +1353,7 @@ technologies = {
 	
 	body_armor1 = { #kevlar
 
-		coordination_bonus = 0.1
+		coordination_bonus = 0.05
 		category_light_infantry = {
 			max_strength = 2
 			defense = 0.02
@@ -1384,7 +1383,7 @@ technologies = {
 
 	body_armor2 = { #kevlar with ceramic ballistic plates
 
-		coordination_bonus = 0.1
+		coordination_bonus = 0.05
 		category_light_infantry = {
 			max_strength = 2
 			defense = 0.02
@@ -1414,7 +1413,7 @@ technologies = {
 
 	body_armor3 = { #improved outer tactical vest
 
-		coordination_bonus = 0.1
+		coordination_bonus = 0.05
 		category_light_infantry = {
 			max_strength = 2
 			defense = 0.02
@@ -1444,7 +1443,7 @@ technologies = {
 
 	body_armor4 = { #Interceptor Multi-Threat Body Armor System
 
-		coordination_bonus = 0.1
+		coordination_bonus = 0.05
 		category_light_infantry = {
 			max_strength = 2
 			defense = 0.02
@@ -1469,7 +1468,7 @@ technologies = {
 
 	camouflage1 = {
 
-		cas_damage_reduction = 0.1
+		cas_damage_reduction = 0.05
 		land_reinforce_rate = 0.01
 
 		path = {
@@ -1495,7 +1494,7 @@ technologies = {
 
 	camouflage2 = {
 
-		cas_damage_reduction = 0.1
+		cas_damage_reduction = 0.05
 		land_reinforce_rate = 0.01
 
 		path = {
@@ -1521,7 +1520,7 @@ technologies = {
 
 	camouflage3 = {
 
-		cas_damage_reduction = 0.1
+		cas_damage_reduction = 0.05
 		land_reinforce_rate = 0.01
 
 		path = {
@@ -1547,7 +1546,7 @@ technologies = {
 
 	camouflage4 = {
 
-		cas_damage_reduction = 0.1
+		cas_damage_reduction = 0.05
 		land_reinforce_rate = 0.01
 
 		research_cost = 2
@@ -1728,7 +1727,7 @@ technologies = {
 	helicopter1 = {
 
 		enable_equipments = {
-			helicopter_equipment
+			helicopter_equipment_1
 		}
 
 		enable_subunits = {
@@ -1802,217 +1801,4 @@ technologies = {
 
 
 
-
-
-	
-	
-	basic_train = {
-
-		enable_equipments = {
-			train_equipment_1
-		}
-
-		research_cost = 1.5
-		start_year = 1991
-		folder = {
-			name = support_folder
-			position = { x = 0 y = @1991 }
-		}
-
-		path = {
-			leads_to_tech = wartime_train
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = armored_train
-			research_cost_coeff = 1
-		}
-		
-		categories = {
-			train_tech
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				num_of_factories > 25
-				factor = 100 #might wanna get on that
-			}
-			modifier = {
-				factor = 1.2
-				date > "1936.1.1"
-			}
-			
-			modifier = {
-				factor = 1.2
-				date > "1937.1.1"
-			}
-			
-			modifier = {
-				factor = 1.2
-				date > "1938.1.1"
-			}
-		}
-	}
-
-	wartime_train = {
-		enable_equipments = {
-			train_equipment_2
-		}
-
-		research_cost = 1.5
-		start_year = 2020
-		folder = {
-			name = support_folder
-			position = { x = 0 y = @2019 }
-		}
-		
-		categories = {
-			train_tech
-		}
-		
-		ai_will_do = {
-			factor = 2
-			
-			modifier = {
-				has_war = yes
-				factor = 20
-			}
-			modifier = {
-				factor = 1.2
-				date > "1940.1.1"
-			}
-			
-			modifier = {
-				factor = 1.2
-				date > "1941.1.1"
-			}
-			
-			modifier = {
-				factor = 1.2
-				date > "1942.1.1"
-			}
-		}
-	}
-
-	armored_train = {
-		enable_equipments = {
-			train_equipment_3
-		}
-
-		allow_branch = {
-			has_dlc = "No Step Back"
-		}
-
-		path = {
-			leads_to_tech = railway_gun
-			research_cost_coeff = 1
-		}
-		
-		allow_branch = {
-			has_dlc = "No Step Back"
-		}
-		
-		research_cost = 1.5
-		start_year = 2025
-		folder = {
-			name = support_folder
-			position = { x = 2 y = @2025 }
-		}
-		
-		categories = {
-			train_tech
-		}
-		
-		ai_will_do = {
-			factor = 1
-			
-			modifier = {
-				has_war = yes
-				factor = 20
-			}
-			modifier = {
-				factor = 1.2
-				date > "1938.1.1"
-			}
-			
-			modifier = {
-				factor = 1.2
-				date > "1939.1.1"
-			}
-			
-			modifier = {
-				factor = 1.2
-				date > "1940.1.1"
-			}
-		}
-	}
-	
-	paratroopers = {
-
-		enable_subunits = {
-			paratrooper
-			marine
-			mountaineers
-		}
-		
-		paratrooper = {
-			max_organisation = 5
-			soft_attack = 0.05
-		}
-
-		research_cost = 2
-		start_year = 1936
-		folder = {
-			name = infantry_folder
-			position = { x = 2 y = @1936 }
-		}
-		
-		on_research_complete_limit = {
-			NOT = {
-				has_template_containing_unit = paratrooper
-			}
-		}
-		on_research_complete = {
-			hidden_effect = {
-				load_oob = "unlock_paratroopers"
-			}
-			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
-		}
-		
-		categories = {
-			para_tech
-		}
-		
-		ai_will_do = {
-			factor = 0.5
-		}
-	}
-
-	afu_special_forces = {
-		enable_subunits = {
-			afu_sof
-		}
-		
-		afu_sof = {
-			max_organisation = 5
-			soft_attack = 0.05
-		}
-
-		research_cost = 2
-		start_year = 1936
-
-		on_research_complete = {
-			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
-		}
-		
-		categories = {
-			cat_special_forces_generic
-		}
-		
-		ai_will_do = {
-			factor = 0.5
-		}
-	}
 }
