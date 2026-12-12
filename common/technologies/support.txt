@@ -1,7 +1,7 @@
 #####-------------------------------------------------------> Modified by NoTimeToTalk
 
 technologies = {
-	
+
 	@1900 = 0
 	@1991 = 2
 	@2019 = 6
@@ -86,7 +86,7 @@ technologies = {
 			AC_recon
 			IFV_recon
 			drone_recon
-			helicopter_recon
+			#helicopter_recon
 		}
 
 		path = {
@@ -111,7 +111,7 @@ technologies = {
 
 			modifier = {
 				factor = 2
-				OR = { is_major = yes num_of_military_factories > 59 }
+				num_of_military_factories > 25
 			}
 			modifier = {
 				factor = 1.2
@@ -334,7 +334,7 @@ technologies = {
 
 			modifier = {
 				factor = 2
-				OR = { is_major = yes num_of_military_factories > 59 }
+				num_of_military_factories > 25
 			}
 			modifier = {
 				factor = 1.2
@@ -367,6 +367,25 @@ technologies = {
 			fort = {
 				defence = 0.1
 				attack = 0.1
+			}
+		}
+		armored_engineer = {
+			entrenchment = 1
+			battalion_mult = {
+				category = category_all_armor
+				entrenchment = 0.10
+				add = yes
+			}
+			fort = {
+				defence = 0.05
+				attack = 0.1
+			}
+		}
+		assault_engineer = {
+			entrenchment = 1
+			fort = {
+				defence = 0.05
+				attack = 0.15
 			}
 		}
 
@@ -427,6 +446,41 @@ technologies = {
 				attack = 0.05
 			}
 		}
+		armored_engineer = {
+			entrenchment = 1
+			battalion_mult = {
+				category = category_all_armor
+				entrenchment = 0.10
+				add = yes
+			}
+			river = {
+				attack = 0.1
+				defence = 0.05
+			}
+			fort = {
+				defence = 0.05
+				attack = 0.05
+			}
+			urban = {
+				defence = 0.05
+				attack = 0.05
+			}
+		}
+		assault_engineer = {
+			entrenchment = 1
+			river = {
+				attack = 0.1
+				defence = 0.05
+			}
+			fort = {
+				defence = 0.05
+				attack = 0.1
+			}
+			urban = {
+				defence = 0.05
+				attack = 0.1
+			}
+		}
 
 		path = {
 			leads_to_tech = tech_engineers4
@@ -485,6 +539,41 @@ technologies = {
 				attack = 0.1
 			}
 		}
+		armored_engineer = {
+			entrenchment = 2
+			battalion_mult = {
+				category = category_all_armor
+				entrenchment = 0.10
+				add = yes
+			}
+			river = {
+				attack = 0.1
+				defence = 0.05
+			}
+			fort = {
+				defence = 0.05
+				attack = 0.05
+			}
+			urban = {
+				defence = 0.1
+				attack = 0.1
+			}
+		}
+		assault_engineer = {
+			entrenchment = 1
+			river = {
+				attack = 0.1
+				defence = 0.05
+			}
+			fort = {
+				defence = 0.05
+				attack = 0.1
+			}
+			urban = {
+				defence = 0.05
+				attack = 0.15
+			}
+		}
 
 		research_cost = 2
 		start_year = 2028
@@ -524,7 +613,7 @@ technologies = {
 
 		enable_subunits = {
 			field_hospital
-			helicopter_field_hospital
+			#helicopter_field_hospital
 		}
 
 		path = {
@@ -550,6 +639,14 @@ technologies = {
 			factor = 1
 
 			modifier = {
+				factor = 0.5
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 2
+				has_manpower < 150000
+			}
+			modifier = {
 				factor = 1.2
 				date > "2020.1.1"
 			}
@@ -567,6 +664,10 @@ technologies = {
 	tech_field_hospital2 = {
 
 		field_hospital = {
+			casualty_trickleback = 0.10
+			experience_loss_factor = -0.10
+		}
+		helicopter_field_hospital = {
 			casualty_trickleback = 0.10
 			experience_loss_factor = -0.10
 		}
@@ -594,6 +695,10 @@ technologies = {
 			factor = 1.5
 
 			modifier = {
+				factor = 2
+				has_manpower < 150000
+			}
+			modifier = {
 				factor = 1.2
 				date > "2023.1.1"
 			}
@@ -611,6 +716,10 @@ technologies = {
 	tech_field_hospital3 = {
 
 		field_hospital = {
+			casualty_trickleback = 0.10
+			experience_loss_factor = -0.10
+		}
+		helicopter_field_hospital = {
 			casualty_trickleback = 0.10
 			experience_loss_factor = -0.10
 		}
@@ -638,6 +747,10 @@ technologies = {
 			factor = 1.5
 
 			modifier = {
+				factor = 2
+				has_manpower < 150000
+			}
+			modifier = {
 				factor = 1.2
 				date > "2026.1.1"
 			}
@@ -655,6 +768,10 @@ technologies = {
 	tech_field_hospital4 = {
 
 		field_hospital = {
+			casualty_trickleback = 0.10
+			experience_loss_factor = -0.10
+		}
+		helicopter_field_hospital = {
 			casualty_trickleback = 0.10
 			experience_loss_factor = -0.10
 		}
@@ -676,6 +793,10 @@ technologies = {
 		ai_will_do = {
 			factor = 1.5
 
+			modifier = {
+				factor = 2
+				has_manpower < 150000
+			}
 			modifier = {
 				factor = 1.2
 				date > "2028.1.1"
@@ -700,7 +821,7 @@ technologies = {
 		enable_subunits = {
 			logistics_company
 			logistics_battalion
-			helicopter_logistics
+			#helicopter_logistics
 		}
 
 		path = {
@@ -726,6 +847,14 @@ technologies = {
 			factor = 2.5
 
 			modifier = {
+				factor = 0.5
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 22
+			}
+			modifier = {
 				factor = 1.2
 				date > "2020.1.1"
 			}
@@ -747,6 +876,14 @@ technologies = {
 	tech_logistics_company2 = {
 
 		logistics_company = {
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+		}
+		logistics_battalion = {
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+		}
+		helicopter_logistics = {
 			supply_consumption_factor = -0.1
 			fuel_consumption_factor = -0.05
 		}
@@ -775,6 +912,10 @@ technologies = {
 			factor = 1.5
 
 			modifier = {
+				factor = 1.5
+				num_of_military_factories > 22
+			}
+			modifier = {
 				factor = 1.2
 				date > "2023.1.1"
 			}
@@ -792,6 +933,14 @@ technologies = {
 	tech_logistics_company3 = {
 
 		logistics_company = {
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+		}
+		logistics_battalion = {
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+		}
+		helicopter_logistics = {
 			supply_consumption_factor = -0.1
 			fuel_consumption_factor = -0.05
 		}
@@ -820,6 +969,10 @@ technologies = {
 			factor = 1.5
 
 			modifier = {
+				factor = 1.5
+				num_of_military_factories > 26
+			}
+			modifier = {
 				factor = 1.2
 				date > "2026.1.1"
 			}
@@ -837,6 +990,14 @@ technologies = {
 	tech_logistics_company4 = {
 
 		logistics_company = {
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+		}
+		logistics_battalion = {
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+		}
+		helicopter_logistics = {
 			supply_consumption_factor = -0.1
 			fuel_consumption_factor = -0.05
 		}
@@ -859,6 +1020,10 @@ technologies = {
 		ai_will_do = {
 			factor = 1.5
 
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 30
+			}
 			modifier = {
 				factor = 1.2
 				date > "2028.1.1"
@@ -908,6 +1073,14 @@ technologies = {
 			factor = 1
 
 			modifier = {
+				factor = 0.3
+				num_of_military_factories < 12
+			}
+			modifier = {
+				factor = 1.8
+				num_of_military_factories > 24
+			}
+			modifier = {
 				factor = 1.2
 				date > "2020.1.1"
 			}
@@ -925,6 +1098,10 @@ technologies = {
 	tech_maintenance_company2 = {
 
 		maintenance_company = {
+			reliability_factor = 0.05
+			equipment_capture_factor = 0.05
+		}
+		maintenance_battalion = {
 			reliability_factor = 0.05
 			equipment_capture_factor = 0.05
 		}
@@ -956,6 +1133,14 @@ technologies = {
 			factor = 1.5
 
 			modifier = {
+				factor = 0.3
+				num_of_military_factories < 14
+			}
+			modifier = {
+				factor = 1.8
+				num_of_military_factories > 26
+			}
+			modifier = {
 				factor = 1.2
 				date > "2023.1.1"
 			}
@@ -973,6 +1158,10 @@ technologies = {
 	tech_maintenance_company3 = {
 
 		maintenance_company = {
+			reliability_factor = 0.05
+			equipment_capture_factor = 0.05
+		}
+		maintenance_battalion = {
 			reliability_factor = 0.05
 			equipment_capture_factor = 0.05
 		}
@@ -1000,6 +1189,14 @@ technologies = {
 			factor = 1.5
 
 			modifier = {
+				factor = 0.3
+				num_of_military_factories < 16
+			}
+			modifier = {
+				factor = 1.8
+				num_of_military_factories > 30
+			}
+			modifier = {
 				factor = 1.2
 				date > "2026.1.1"
 			}
@@ -1017,6 +1214,14 @@ technologies = {
 	tech_maintenance_company4 = {
 
 		maintenance_company = {
+			reliability_factor = 0.03
+			battalion_mult = {
+				category = category_all_armor
+				equipment_capture_factor = 0.01
+				add = yes
+			}
+		}
+		maintenance_battalion = {
 			reliability_factor = 0.03
 			battalion_mult = {
 				category = category_all_armor
@@ -1042,6 +1247,14 @@ technologies = {
 		ai_will_do = {
 			factor = 1.5
 
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 18
+			}
+			modifier = {
+				factor = 1.8
+				num_of_military_factories > 35
+			}
 			modifier = {
 				factor = 1.2
 				date > "2028.1.1"
@@ -1091,6 +1304,14 @@ technologies = {
 			factor = 1.5
 
 			modifier = {
+				factor = 0.3
+				num_of_military_factories < 12
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 24
+			}
+			modifier = {
 				factor = 1.2
 				date > "2020.1.1"
 			}
@@ -1133,6 +1354,14 @@ technologies = {
 		ai_will_do = {
 			factor = 1.5
 
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 14
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 26
+			}
 			modifier = {
 				factor = 1.2
 				date > "2023.1.1"
@@ -1177,6 +1406,14 @@ technologies = {
 			factor = 1.5
 
 			modifier = {
+				factor = 0.3
+				num_of_military_factories < 16
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 30
+			}
+			modifier = {
 				factor = 1.2
 				date > "2026.1.1"
 			}
@@ -1215,6 +1452,14 @@ technologies = {
 			factor = 1.5
 
 			modifier = {
+				factor = 0.3
+				num_of_military_factories < 18
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 35
+			}
+			modifier = {
 				factor = 1.2
 				date > "2028.1.1"
 			}
@@ -1229,9 +1474,9 @@ technologies = {
 		}
 	}
 
-	tech_military_police = { #Change into ELECTRONIC WARFARE later
+	tech_military_police = { # Change into ELECTRONIC WARFARE later
 
-		dependencies = { #For future EW
+		dependencies = {
 			utility_vehicle1 = 1
 			command_and_control = 1
 		}
@@ -1256,35 +1501,47 @@ technologies = {
 			support_tech
 			military_police_tech
 			motorized_equipment
-			electronics #For future EW
+			electronics
 		}
 
 		ai_will_do = {
-			factor = 0.75
-			###MAYBE ADD LAWS DEPENDANCY LIKE THE MORE TOTALITARIAN POLICE THE MORE WANNABILITY TO DO THIS TECH
+			factor = 1
+
 			modifier = {
-				factor = 5
-				tag = KHA
+				factor = 0.3
+				num_of_military_factories < 12
 			}
 			modifier = {
-				factor = 5
-				has_war = yes
-			}
-			modifier = {
-				factor = 3
-				check_variable = { occupied_countries^num > 0 }
+				factor = 1.5
+				num_of_military_factories > 25
 			}
 			modifier = {
 				factor = 2
-				check_variable = { occupied_countries^num > 1 }
+				date > "2022.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2023.1.1"
 			}
 		}
 	}
 
 	tech_military_police2 = {
 
+		cas_damage_reduction = 0.03
+		coordination_bonus = 0.02
+
 		military_police = {
-			suppression_factor = 0.1
+			recon = 0.5
+			initiative = 0.04
+			battalion_mult = {
+				category = category_all_infantry
+				defense = 0.03
+			}
+			battalion_mult = {
+				category = category_all_armor
+				defense = 0.03
+			}
 		}
 
 		path = {
@@ -1303,27 +1560,51 @@ technologies = {
 			support_tech
 			military_police_tech
 			motorized_equipment
-			electronics #For future EW
+			electronics
 		}
 
 		ai_will_do = {
-			factor = 0.75
+			factor = 1.5
 
 			modifier = {
-				factor = 3
-				check_variable = { occupied_countries^num > 0 }
+				factor = 0.3
+				num_of_military_factories < 14
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 28
+			}
+			modifier = {
+				factor = 1.2
+				date > "2023.1.1"
 			}
 			modifier = {
 				factor = 2
-				check_variable = { occupied_countries^num > 1 }
+				date > "2024.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2025.1.1"
 			}
 		}
 	}
 
 	tech_military_police3 = {
 
+		cas_damage_reduction = 0.03
+		coordination_bonus = 0.02
+
 		military_police = {
-			suppression_factor = 0.1
+			recon = 0.5
+			initiative = 0.04
+			battalion_mult = {
+				category = category_all_infantry
+				defense = 0.03
+			}
+			battalion_mult = {
+				category = category_all_armor
+				defense = 0.03
+			}
 		}
 
 		path = {
@@ -1342,27 +1623,51 @@ technologies = {
 			support_tech
 			military_police_tech
 			motorized_equipment
-			electronics #For future EW
+			electronics
 		}
 
 		ai_will_do = {
-			factor = 0.75
+			factor = 1.5
 
 			modifier = {
-				factor = 3
-				check_variable = { occupied_countries^num > 0 }
+				factor = 0.3
+				num_of_military_factories < 16
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 32
+			}
+			modifier = {
+				factor = 1.2
+				date > "2026.1.1"
 			}
 			modifier = {
 				factor = 2
-				check_variable = { occupied_countries^num > 1 }
+				date > "2027.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2028.1.1"
 			}
 		}
 	}
 
 	tech_military_police4 = {
 
+		cas_damage_reduction = 0.03
+		coordination_bonus = 0.02
+
 		military_police = {
-			suppression_factor = 0.1
+			recon = 0.5
+			initiative = 0.04
+			battalion_mult = {
+				category = category_all_infantry
+				defense = 0.03
+			}
+			battalion_mult = {
+				category = category_all_armor
+				defense = 0.03
+			}
 		}
 
 		research_cost = 2
@@ -1376,20 +1681,31 @@ technologies = {
 			support_tech
 			military_police_tech
 			motorized_equipment
-			electronics #For future EW
+			electronics
 		}
 
 		ai_will_do = {
-			factor = 0.75
+			factor = 1.5
 
 			modifier = {
-				factor = 3
-				check_variable = { occupied_countries^num > 0 }
+				factor = 0.3
+				num_of_military_factories < 18
 			}
-
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 35
+			}
+			modifier = {
+				factor = 1.2
+				date > "2028.1.1"
+			}
 			modifier = {
 				factor = 2
-				check_variable = { occupied_countries^num > 1 }
+				date > "2029.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2030.1.1"
 			}
 		}
 	}
