@@ -168,9 +168,6 @@ infiltration_tactics = {
                 breakthrough = 0.10
                 max_organisation = 5
             }
-			fire_support = {
-				soft_attack = 0.1
-			}
         }
         nightly_assaults = {
         #2
@@ -291,9 +288,6 @@ grand_assault = {
             category_army = {
                 breakthrough = 0.15
             }
-			fire_support = {
-				soft_attack = 0.1
-			}
         }
         combined_arms_integration = {
         #3
@@ -302,14 +296,10 @@ grand_assault = {
 			category_tank_destroyer_regimental_support = {
                 max_organisation = 5				
 			}
-            anti_air_battery = {
+            anti_air_brigade = {
                 max_organisation = 5	
                 air_attack = 0.1
             }
-			mot_fire_support = {
-                max_organisation = 5	
-				soft_attack = 0.1
-			}
         }
         forward_command_posts = {
        #4
@@ -436,16 +426,12 @@ deep_battle = {
             armored_car = {
                 max_organisation = 4
             }
-			mot_fire_support = {
-                max_organisation = 5
-				soft_attack = 0.1				
-			}
         }
         operational_depth_control = {
         #5
             org_loss_when_moving = -0.1
             land_reinforce_rate = 0.05
-            armored_car_recon = {
+            armored_car = {
                 battalion_mult = {
                     category = category_light_infantry
                     max_organisation = 10
@@ -542,7 +528,7 @@ deep_battle_no_lar = {
             category_tanks = {
                 max_organisation = 4
             }
-            mechanized = {
+            IFV = {
                 max_organisation = 10
             }
             land_reinforce_rate = 0.05
@@ -568,7 +554,7 @@ deep_battle_no_lar = {
             category_all_armor = {
                 default_morale = 0.1
             }
-            mechanized = {
+            IFV = {
                 breakthrough = 0.1
             }
         }
@@ -593,122 +579,7 @@ deep_battle_no_lar = {
         }
     }
 }
-guerilla_war = {
-    track = operations
-    name = SUBDOCTRINE_GUERILLA_WAR
-    description = SUBDOCTRINE_GUERILLA_WAR_DESC
-    icon = GFX_doctrine_guerilla_warfare_medium
-    
-    xp_cost = 100
-    xp_type = army
-
-    available = {
-        always = yes
-    }
-    visible = {
-        has_dlc = "No Compromise, No Surrender"
-    }
-
-    ai_will_do = { 
-        base = 1
-        modifier = {
-            factor = 0
-            is_major = yes
-        }
-        modifier = {
-            factor = 2
-            is_major = no
-        }
-        modifier = {
-            factor = 0
-            NOT = {
-                OR = {
-                has_template_containing_unit = irregular_infantry
-                has_template_containing_unit = militia
-                }
-            }
-        }
-    
-    }
-
-    # EFFECTS
-    enable_tactic = tactic_guerrilla_tactics
-    irregular_infantry = {
-        soft_attack = 0.1
-        defense = 0.2
-    }
-    militia = {
-        soft_attack = 0.1
-        defense = 0.2
-    }
-
-    rewards = {
-        catch_and_seize = {
-        #1
-            category_cavalry = {
-                equipment_capture_factor = 0.01
-                plains = {
-                    movement = 0.1
-                }   
-            }
-            category_light_infantry = { 
-                equipment_capture_factor = 0.01
-                plains = {
-                    movement = 0.1
-                } 
-            }
-            pocket_penalty = -0.1
-
-
-        }
-        galvanize_support = {
-        #2
-            army_intel_to_others = -10.0
-            army_intel_factor = 0.05
-            war_support_factor = 0.1
-            political_power_factor = 0.1
-            mobilization_speed = 0.15
-
-        }
-        scorched_earth = {
-        #3
-           resistance_damage_to_garrison_on_our_occupied_states = 0.1
-           resistance_target_on_our_occupied_states = 0.1
-           category_army = {
-                defense = 0.1
-            }
-        }
-
-        
-        urban_assaults = {
-        #4
-            militia = {
-                urban = {
-                    attack = 0.10
-                    defence = 0.10
-                }
-            }
-            infantry = {
-                urban = {
-                    attack = 0.10
-                    defence = 0.10
-                }
-            }
-
-  
-        }
-        defense_of_gained_power = {
-        #5
-            stability_factor = 0.1
-            party_popularity_stability_factor = 0.05
-            category_army = {
-                defense = 0.1
-            }
-
-            
-        }
-    }
-}
+#guerilla_war was here
 
 #shock & awe or airland battle
 rapid_domination = {
@@ -936,7 +807,7 @@ dispersed_operations = {
 
        local_air_defense = {
         #3            
-            anti_air_battery = {
+            anti_air_brigade = {
                 air_attack = 0.20
             }
             anti_air = {

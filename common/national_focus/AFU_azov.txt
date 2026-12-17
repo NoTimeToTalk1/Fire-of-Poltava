@@ -58,7 +58,7 @@ shared_focus = {
 
 	completion_reward = {
 		KHA = {
-			every_unit_leader = {
+			every_army_leader = {
 				add_temporary_buff_to_units = {
 					combat_offense = -0.15
 					combat_breakthrough = -0.15
@@ -277,12 +277,25 @@ shared_focus = {
 		hidden_effect = {
 			set_country_flag = azov_loyalty_raising_decisions
 			set_country_flag = azov_renaming_decisions
-			every_army_leader = { add_trait = Doubtfully_loyal  }
+			every_army_leader = {
+				limit = {
+					NOT = {
+						has_trait = azov_associate
+					}
+				}
+				add_trait = { 
+					trait = Doubtfully_loyal 
+				}
+			}
 			AFU_Zhorin = {
-				remove_trait = Doubtfully_loyal
+				remove_trait = { 
+					trait = Doubtfully_loyal 
+				}
 			}
 			AFU_Prokopenko = {
-				remove_trait = Doubtfully_loyal
+				remove_trait = { 
+					trait = Doubtfully_loyal 
+				}
 			}
 		}
 	}
@@ -431,12 +444,7 @@ shared_focus = {
 
 	completion_reward = {
 		add_manpower = 2500
-		recruit_character = AFU_kudryashov
-		recruit_character = AFU_dutchak
-		recruit_character = AFU_reins
-		recruit_character = AFU_troyan
-		recruit_character = AFU_nadtochiy
-		recruit_character = AFU_garkovenko
+		#tooltip about ministers
 		country_event = {
 			id = azov.13
 			days = 2
@@ -460,16 +468,8 @@ shared_focus = {
 		custom_effect_tooltip = azov_farright_ukrainian
 		add_manpower = 500
 		add_command_power = 10
-		recruit_character = AFU_ignatiev
-		recruit_character = AFU_overchenko
-		recruit_character = AFU_samoilenko
-		recruit_character = AFU_tavr
-		recruit_character = AFU_himik
 		hidden_effect = {
 			load_oob = "azov"
-			recruit_character = AFU_bevz
-			recruit_character = AFU_palamar
-			recruit_character = AFU_kupar
 		}
 	}
 }
@@ -1426,8 +1426,6 @@ shared_focus = {
 
 	completion_reward = {
 		add_command_power = 25
-		recruit_character = AFU_pomor
-		recruit_character = AFU_esenin
 		hidden_effect = {
 			set_country_flag = RDK_decisions
 		}
