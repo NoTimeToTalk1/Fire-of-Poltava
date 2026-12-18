@@ -1,4 +1,4 @@
-NDefines.NGame.START_DATE = "2020.1.1.12"						-- Default start date, base for some durations (e.g. license costs, AI construction strategy)
+NDefines.NGame.START_DATE = "2019.7.1.12"						-- Default start date, base for some durations (e.g. license costs, AI construction strategy)
 NDefines.NGame.END_DATE = "2077.1.1.1"							-- Decides on the date when the final scoreboard is shown, unless a sufficiently major war is ongoing
 NDefines.NGame.HANDS_OFF_START_TAG = "ICE"						-- tag for player country for -hands_off runs. use an existing tag that is less likely to affect the game
 
