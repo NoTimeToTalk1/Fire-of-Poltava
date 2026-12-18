@@ -1,1169 +1,2606 @@
-#####-------------------------------------------------------> Modified by MihaVar
+#####-------------------------------------------------------> Modified by MihaVar (Cleaned by AI)
 
 technologies = {
 
 	### ROOT ###
+
 	basic_machine_tools = {
+
+		production_factory_max_efficiency_factor = 0.05
+
+		path = {
+			leads_to_tech = hand_tool_standardization
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = concentrated_production_planning
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = local_workshops_network
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = basic_factory_conversion
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = construction_fundamentals
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = workforce_administration
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = fuel_and_chemical_engineering_base
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = improvised_mining_operations
+			research_cost_coeff = 1
+		}
+
 		research_cost = 1
 		start_year = 2020
-
-		production_factory_start_efficiency_factor = 0.05
-
-		path = { leads_to_tech = hand_tool_standardization }
-		path = { leads_to_tech = concentrated_production_planning }
-		path = { leads_to_tech = local_workshops_network }
-		path = { leads_to_tech = basic_factory_conversion }
-		path = { leads_to_tech = construction_fundamentals }
-		path = { leads_to_tech = workforce_administration }
-		path = { leads_to_tech = fuel_and_chemical_engineering_base }
-		path = { leads_to_tech = improvised_mining_operations }
-
 		folder = {
 			name = industry_folder
 			position = { x = 0 y = 0 }
 		}
 
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+		categories = {
+			industry
+			cat_production
+		}
+
+		ai_will_do = {
+			factor = 25
+		}
 	}
 
 	### HAND TOOLS BRANCH ###
+
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (1910s theme & splits into 4 redundant efficiency columns)
 	hand_tool_standardization = {
-		research_cost = 1.5
-		start_year = 2020
 
 		production_factory_efficiency_gain_factor = 0.02
 
-		path = { leads_to_tech = improved_hand_tools }
-		path = { leads_to_tech = interchangeable_tool_parts }
-		path = { leads_to_tech = standardized_crates }
-		path = { leads_to_tech = improved_lathes }
+		path = {
+			leads_to_tech = improved_hand_tools
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = interchangeable_tool_parts
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = standardized_crates
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = improved_lathes
+			research_cost_coeff = 1
+		}
 
-		folder = { name = industry_folder position = { x = 0 y = 2 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+		research_cost = 1.5
+		start_year = 2020
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = 2 }
+		}
+
+		categories = {
+			industry
+			cat_production
+		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+		}
 	}
 
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (Redundant with Machines/Workforce columns)
 	improved_hand_tools = {
+
+		production_factory_efficiency_gain_factor = 0.02
+
+		path = {
+			leads_to_tech = precision_measuring_instruments
+			research_cost_coeff = 1
+		}
+
 		research_cost = 1.5
 		start_year = 2022
+		folder = {
+			name = industry_folder
+			position = { x = -2 y = 4 }
+		}
 
-		production_factory_efficiency_gain_factor = 0.03
+		categories = {
+			industry
+			cat_production
+		}
 
-		path = { leads_to_tech = precision_measuring_instruments }
+		ai_will_do = {
+			factor = 1.5
 
-		folder = { name = industry_folder position = { x = -2 y = 4 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
+		}
 	}
 
 	precision_measuring_instruments = {
-		research_cost = 2
+
+		production_factory_max_efficiency_factor = 0.02
+
+		path = {
+			leads_to_tech = tool_maintenance_programs
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
 		start_year = 2024
+		folder = {
+			name = industry_folder
+			position = { x = -2 y = 6 }
+		}
 
-		production_factory_max_efficiency_factor = 0.04
+		categories = {
+			industry
+			cat_production
+		}
 
-		path = { leads_to_tech = tool_maintenance_programs }
+		ai_will_do = {
+			factor = 1.5
 
-		folder = { name = industry_folder position = { x = -2 y = 6 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+		}
 	}
 
 	tool_maintenance_programs = {
-		research_cost = 2
-		start_year = 2026
 
 		production_factory_max_efficiency_factor = 0.02
-		industry_repair_factor = 0.05
+		industry_repair_factor = 0.03
 
-		path = { leads_to_tech = standard_toolkits_distribution }
+		path = {
+			leads_to_tech = standard_toolkits_distribution
+			research_cost_coeff = 1
+		}
 
-		folder = { name = industry_folder position = { x = -2 y = 8 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = industry_folder
+			position = { x = -2 y = 8 }
+		}
+
+		categories = {
+			industry
+			cat_production
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
 	}
 
 	standard_toolkits_distribution = {
-		research_cost = 2
+
+		production_factory_start_efficiency_factor = 0.03
+
+		path = {
+			leads_to_tech = industrial_throughput_doctrine
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
 		start_year = 2028
+		folder = {
+			name = industry_folder
+			position = { x = -2 y = 10 }
+		}
 
-		production_factory_start_efficiency_factor = 0.05
+		categories = {
+			industry
+			cat_production
+		}
 
-		path = { leads_to_tech = industrial_throughput_doctrine }
+		ai_will_do = {
+			factor = 1.5
 
-		folder = { name = industry_folder position = { x = -2 y = 10 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
 	}
 
 	industrial_throughput_doctrine = {
-		research_cost = 2.5
+
+		production_factory_max_efficiency_factor = 0.04
+
+		research_cost = 2
 		start_year = 2030
+		folder = {
+			name = industry_folder
+			position = { x = -2 y = 12 }
+		}
 
-		production_factory_max_efficiency_factor = 0.1
+		categories = {
+			industry
+			cat_production
+		}
 
-		folder = { name = industry_folder position = { x = -2 y = 12 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2030.1.1"
+			}
+		}
 	}
 
 	### INTERCHANGEABLE PARTS ###
+
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (Redundant efficiency filler column)
 	interchangeable_tool_parts = {
+
+		line_change_production_efficiency_factor = 0.04
+
+		path = {
+			leads_to_tech = tool_storage_maintenance
+			research_cost_coeff = 1
+		}
+
 		research_cost = 1.5
 		start_year = 2022
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = 4 }
+		}
 
-		line_change_production_efficiency_factor = 0.1
+		categories = {
+			industry
+			cat_production
+		}
 
-		path = { leads_to_tech = tool_storage_maintenance }
+		ai_will_do = {
+			factor = 1.5
 
-		folder = { name = industry_folder position = { x = 0 y = 4 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
+		}
 	}
 
 	tool_storage_maintenance = {
-		research_cost = 2
+
+		line_change_production_efficiency_factor = 0.04
+		industry_repair_factor = 0.03
+
+		path = {
+			leads_to_tech = measurement_calibration_standards
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
 		start_year = 2024
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = 6 }
+		}
 
-		line_change_production_efficiency_factor = 0.05
-		industry_repair_factor = 0.05
+		categories = {
+			industry
+			cat_production
+		}
 
-		path = { leads_to_tech = measurement_calibration_standards }
+		ai_will_do = {
+			factor = 1.5
 
-		folder = { name = industry_folder position = { x = 0 y = 6 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+		}
 	}
 
 	measurement_calibration_standards = {
-		research_cost = 2
+
+		production_factory_efficiency_gain_factor = 0.03
+
+		path = {
+			leads_to_tech = precision_gauges
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
 		start_year = 2026
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = 8 }
+		}
 
-		production_factory_efficiency_gain_factor = 0.05
+		categories = {
+			industry
+			cat_production
+		}
 
-		path = { leads_to_tech = precision_gauges }
+		ai_will_do = {
+			factor = 1.5
 
-		folder = { name = industry_folder position = { x = 0 y = 8 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
 	}
 
 	precision_gauges = {
-		research_cost = 2.5
+
+		production_factory_max_efficiency_factor = 0.03
+
+		path = {
+			leads_to_tech = preventive_machine_maintenance
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
 		start_year = 2028
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = 10 }
+		}
 
-		production_factory_max_efficiency_factor = 0.05
+		categories = {
+			industry
+			cat_production
+		}
 
-		path = { leads_to_tech = preventive_machine_maintenance }
+		ai_will_do = {
+			factor = 1.5
 
-		folder = { name = industry_folder position = { x = 0 y = 10 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
 	}
 
 	preventive_machine_maintenance = {
-		research_cost = 2.5
+
+		industry_repair_factor = 0.05
+
+		research_cost = 1.5
 		start_year = 2030
+		folder = {
+			name = industry_folder
+			position = { x = 0 y = 12 }
+		}
 
-		industry_repair_factor = 0.1
+		categories = {
+			industry
+			cat_production
+		}
 
-		folder = { name = industry_folder position = { x = 0 y = 12 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2030.1.1"
+			}
+		}
 	}
 
 	### PACKAGING ###
+
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (Over-bloated 5-tech branch about wooden crates)
 	standardized_crates = {
+
+		supply_node_range = 0.03
+
+		path = {
+			leads_to_tech = reinforced_packaging
+			research_cost_coeff = 1
+		}
+
 		research_cost = 1.5
 		start_year = 2022
+		folder = {
+			name = industry_folder
+			position = { x = 2 y = 4 }
+		}
 
-		supply_node_range = 0.05
+		categories = {
+			industry
+			cat_production
+		}
 
-		path = { leads_to_tech = reinforced_packaging }
+		ai_will_do = {
+			factor = 1.5
 
-		folder = { name = industry_folder position = { x = 2 y = 4 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
+		}
 	}
 
 	reinforced_packaging = {
-		research_cost = 2
+
+		supply_node_range = 0.03
+
+		path = {
+			leads_to_tech = modular_packing_systems
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
 		start_year = 2024
+		folder = {
+			name = industry_folder
+			position = { x = 2 y = 6 }
+		}
 
-		supply_node_range = 0.05
+		categories = {
+			industry
+			cat_production
+		}
 
-		path = { leads_to_tech = modular_packing_systems }
+		ai_will_do = {
+			factor = 1.5
 
-		folder = { name = industry_folder position = { x = 2 y = 6 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+		}
 	}
 
 	modular_packing_systems = {
-		research_cost = 2
+
+		supply_factor = 0.05
+		truck_attrition_factor = -0.05
+		production_lack_of_resource_penalty_factor = -0.05
+
+		path = {
+			leads_to_tech = reusable_containers
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
 		start_year = 2026
+		folder = {
+			name = industry_folder
+			position = { x = 2 y = 8 }
+		}
 
-		supply_factor = 0.1
-		truck_attrition_factor = -0.1
-		production_lack_of_resource_penalty_factor = -0.1
+		categories = {
+			industry
+			cat_production
+		}
 
-		path = { leads_to_tech = reusable_containers }
+		ai_will_do = {
+			factor = 1.5
 
-		folder = { name = industry_folder position = { x = 2 y = 8 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
 	}
 
 	reusable_containers = {
-		research_cost = 2.5
+
+		attrition = -0.03
+		truck_attrition_factor = -0.05
+
+		path = {
+			leads_to_tech = material_flow_mapping
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
 		start_year = 2028
+		folder = {
+			name = industry_folder
+			position = { x = 2 y = 10 }
+		}
 
-		unit_upkeep_attrition_factor = -0.1
-		truck_attrition_factor = -0.1
+		categories = {
+			industry
+			cat_production
+		}
 
-		path = { leads_to_tech = material_flow_mapping }
+		ai_will_do = {
+			factor = 1.5
 
-		folder = { name = industry_folder position = { x = 2 y = 10 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
 	}
 
 	material_flow_mapping = {
-		research_cost = 2.5
+
+		winter_attrition_factor = -0.05
+		production_lack_of_resource_penalty_factor = -0.05
+
+		research_cost = 1.5
 		start_year = 2030
+		folder = {
+			name = industry_folder
+			position = { x = 2 y = 12 }
+		}
 
-		winter_attrition = -0.1
-		winter_attrition_factor = -0.1
-		production_lack_of_resource_penalty_factor = -0.15
+		categories = {
+			industry
+			cat_production
+		}
 
-		folder = { name = industry_folder position = { x = 2 y = 12 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2030.1.1"
+			}
+		}
 	}
 
 	### MACHINES ###
+
 	improved_lathes = {
+
+		production_factory_efficiency_gain_factor = 0.03
+
+		path = {
+			leads_to_tech = precision_milling_machines
+			research_cost_coeff = 1
+		}
+
 		research_cost = 1.5
 		start_year = 2022
+		folder = {
+			name = industry_folder
+			position = { x = 4 y = 4 }
+		}
 
-		production_factory_efficiency_gain_factor = 0.05
+		categories = {
+			industry
+			cat_production
+		}
 
-		path = { leads_to_tech = precision_milling_machines }
+		ai_will_do = {
+			factor = 2
 
-		folder = { name = industry_folder position = { x = 4 y = 4 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
+		}
 	}
 
 	precision_milling_machines = {
-		research_cost = 2
+
+		production_factory_max_efficiency_factor = 0.03
+
+		path = {
+			leads_to_tech = heavy_industrial_presses
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
 		start_year = 2024
+		folder = {
+			name = industry_folder
+			position = { x = 4 y = 6 }
+		}
 
-		production_factory_max_efficiency_factor = 0.05
+		categories = {
+			industry
+			cat_production
+		}
 
-		path = { leads_to_tech = heavy_industrial_presses }
+		ai_will_do = {
+			factor = 2
 
-		folder = { name = industry_folder position = { x = 4 y = 6 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+		}
 	}
 
 	heavy_industrial_presses = {
-		research_cost = 2
+
+		production_factory_efficiency_gain_factor = 0.04
+
+		path = {
+			leads_to_tech = quality_control_toolkits
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
 		start_year = 2026
+		folder = {
+			name = industry_folder
+			position = { x = 4 y = 8 }
+		}
 
-		production_factory_efficiency_gain_factor = 0.1
+		categories = {
+			industry
+			cat_production
+		}
 
-		path = { leads_to_tech = quality_control_toolkits }
+		ai_will_do = {
+			factor = 2
 
-		folder = { name = industry_folder position = { x = 4 y = 8 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
 	}
 
 	quality_control_toolkits = {
-		research_cost = 2.5
+
+		production_factory_start_efficiency_factor = 0.04
+
+		research_cost = 1.5
 		start_year = 2028
+		folder = {
+			name = industry_folder
+			position = { x = 4 y = 10 }
+		}
 
-		production_factory_start_efficiency_factor = 0.05
+		categories = {
+			industry
+			cat_production
+		}
 
-		folder = { name = industry_folder position = { x = 4 y = 10 } }
-		ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production }
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
 	}
-	
-### =====================================================
-### CONCENTRATED vs LOCAL PRODUCTION (XOR)
-### =====================================================
 
-concentrated_production_planning = {
-	research_cost = 2
-	start_year = 2020
-
-		industrial_capacity_factory = 0.15
-		industrial_capacity_dockyard = 0.1
-		global_building_slots_factor = 0.20
-
-	xor = { local_workshops_network }
-
-	path = { leads_to_tech = centralized_supply_chains }
-
-	folder = { name = industry_folder position = { x = 6 y = 2 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production concentrated_industry_category }
-}
-
-centralized_supply_chains = {
-	research_cost = 2
-	start_year = 2022
-
-	industrial_capacity_factory = 0.15
-	industrial_capacity_dockyard = 0.1
-	global_building_slots_factor = 0.20
-
-	path = { leads_to_tech = mega_factory_complexes }
-
-	folder = { name = industry_folder position = { x = 6 y = 4 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production concentrated_industry_category }
-}
-
-mega_factory_complexes = {
-	research_cost = 2
-	start_year = 2024
-
-	industrial_capacity_factory = 0.15
-	industrial_capacity_dockyard = 0.1
-	global_building_slots_factor = 0.20
-
-	path = { leads_to_tech = single_point_failure_risk }
-
-	folder = { name = industry_folder position = { x = 6 y = 6 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production concentrated_industry_category }
-}
-
-single_point_failure_risk = {
-	research_cost = 2
-	start_year = 2026
-
-	industrial_capacity_factory = 0.15
-	industrial_capacity_dockyard = 0.1
-	global_building_slots_factor = 0.20
-
-	path = { leads_to_tech = high_density_factory_zones }
-
-	folder = { name = industry_folder position = { x = 6 y = 8 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production concentrated_industry_category }
-}
-
-high_density_factory_zones = {
-	research_cost = 2
-	start_year = 2028
-
-	industrial_capacity_factory = 0.15
-	industrial_capacity_dockyard = 0.1
-	global_building_slots_factor = 0.20
-
-	folder = { name = industry_folder position = { x = 6 y = 10 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production concentrated_industry_category }
-}
-
-### LOCAL WORKSHOPS BRANCH ###
-
-local_workshops_network = {
-	research_cost = 2
-	start_year = 2020
-
-	industrial_capacity_factory = 0.1
-	industrial_capacity_dockyard = 0.1
-	line_change_production_efficiency_factor = 0.1
-	production_factory_start_efficiency_factor = 0.05
-	industry_air_damage_factor = -0.15
-	global_building_slots_factor = 0.2
-
-	xor = { concentrated_production_planning }
-
-	path = { leads_to_tech = regional_manufacturing }
-
-	folder = { name = industry_folder position = { x = 8 y = 2 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production dispersed_industry_category }
-}
-
-regional_manufacturing = {
-	research_cost = 2
-	start_year = 2022
-
-	industrial_capacity_factory = 0.1
-	industrial_capacity_dockyard = 0.1
-	line_change_production_efficiency_factor = 0.1
-	production_factory_start_efficiency_factor = 0.05
-	industry_air_damage_factor = -0.15
-	global_building_slots_factor = 0.2
-
-	path = { leads_to_tech = redundant_production_lines }
-
-	folder = { name = industry_folder position = { x = 8 y = 4 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production dispersed_industry_category }
-}
-
-redundant_production_lines = {
-	research_cost = 2
-	start_year = 2024
-
-	industrial_capacity_factory = 0.1
-	industrial_capacity_dockyard = 0.1
-	line_change_production_efficiency_factor = 0.1
-	production_factory_start_efficiency_factor = 0.05
-	industry_air_damage_factor = -0.15
-	global_building_slots_factor = 0.2
-
-	path = { leads_to_tech = industrial_resilience }
-
-	folder = { name = industry_folder position = { x = 8 y = 6 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production dispersed_industry_category }
-}
-
-industrial_resilience = {
-	research_cost = 2
-	start_year = 2026
-
-	industrial_capacity_factory = 0.1
-	industrial_capacity_dockyard = 0.1
-	line_change_production_efficiency_factor = 0.1
-	production_factory_start_efficiency_factor = 0.05
-	industry_air_damage_factor = -0.15
-	global_building_slots_factor = 0.2
-
-	path = { leads_to_tech = mobile_production_facilities }
-
-	folder = { name = industry_folder position = { x = 8 y = 8 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production dispersed_industry_category }
-}
-
-mobile_production_facilities = {
-	research_cost = 2
-	start_year = 2028
-
-	industrial_capacity_factory = 0.1
-	industrial_capacity_dockyard = 0.1
-	line_change_production_efficiency_factor = 0.1
-	production_factory_start_efficiency_factor = 0.05
-	industry_air_damage_factor = -0.15
-	global_building_slots_factor = 0.2
-
-	folder = { name = industry_folder position = { x = 8 y = 10 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production dispersed_industry_category }
-}
-
-### =====================================================
-### FACTORY CONVERSION
-### =====================================================
-
-basic_factory_conversion = {
-	research_cost = 2
-	start_year = 2020
-
-	conversion_cost_civ_to_mil_factor = -0.2
-	conversion_cost_mil_to_civ_factor = -0.2
-	equipment_conversion_speed = 0.2
-
-	path = { leads_to_tech = unified_conversion_standards }
-
-	folder = { name = industry_folder position = { x = 10 y = 2 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production factory_conversion }
-}
-
-unified_conversion_standards = {
-	research_cost = 2.5
-	start_year = 2022
-
-	conversion_cost_civ_to_mil_factor = -0.1
-	conversion_cost_mil_to_civ_factor = -0.15
-	equipment_conversion_speed = 0.1
-
-	path = { leads_to_tech = temporary_production_lines }
-
-	folder = { name = industry_folder position = { x = 10 y = 4 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production factory_conversion }
-}
-
-temporary_production_lines = {
-	research_cost = 2.5
-	start_year = 2024
-
-	conversion_cost_civ_to_mil_factor = -0.1
-	conversion_cost_mil_to_civ_factor = -0.1
-		equipment_conversion_speed = 0.1
-
-	path = { leads_to_tech = protected_machinery_storage }
-
-	folder = { name = industry_folder position = { x = 10 y = 6 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production factory_conversion }
-}
-
-protected_machinery_storage = {
-	research_cost = 3
-	start_year = 2026
-
-	conversion_cost_civ_to_mil_factor = -0.1
-	conversion_cost_mil_to_civ_factor = -0.1
-		equipment_conversion_speed = 0.1
-
-	path = { leads_to_tech = cross_compatible_tooling }
-
-	folder = { name = industry_folder position = { x = 10 y = 8 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production factory_conversion }
-}
-
-cross_compatible_tooling = {
-	research_cost = 3
-	start_year = 2028
-
-	conversion_cost_civ_to_mil_factor = -0.1
-	conversion_cost_mil_to_civ_factor = -0.1
-		equipment_conversion_speed = 0.1
-
-	folder = { name = industry_folder position = { x = 10 y = 10 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry cat_production factory_conversion }
-}
-
-### =====================================================
-### CONSTRUCTION FUNDAMENTALS
-### =====================================================
-
-construction_fundamentals = {
-	research_cost = 2
-	start_year = 2020
-
-	production_speed_buildings_factor = 0.1
-
-	path = { leads_to_tech = organized_construction_sites }
-	path = { leads_to_tech = standardized_building_plans }
-	path = { leads_to_tech = fortification_engineering }
-
-	folder = { name = industry_folder position = { x = 12 y = 2 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { construction_tech }
-}
-
-organized_construction_sites = {
-	research_cost = 2
-	start_year = 2022
-
-	production_speed_buildings_factor = 0.1
-
-	path = { leads_to_tech = improved_concrete_mixing }
-
-	folder = { name = industry_folder position = { x = 12 y = 4 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { construction_tech }
-}
-
-improved_concrete_mixing = {
-	research_cost = 2.5
-	start_year = 2024
-
-	production_speed_buildings_factor = 0.05
-	max_fuel_factor = 0.05
-
-	path = { leads_to_tech = reinforced_steel_frameworks }
-
-	folder = { name = industry_folder position = { x = 12 y = 6 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { construction_tech }
-}
-
-reinforced_steel_frameworks = {
-	research_cost = 3
-	start_year = 2026
-
-	production_speed_buildings_factor = 0.05
-	max_fuel_factor = 0.05
-
-	path = { leads_to_tech = modular_structural_elements }
-
-	folder = { name = industry_folder position = { x = 12 y = 8 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { construction_tech }
-}
-
-modular_structural_elements = {
-	research_cost = 3
-	start_year = 2028
-
-	production_speed_buildings_factor = 0.05
-
-	folder = { name = industry_folder position = { x = 12 y = 10 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { construction_tech }
-}
-
-standardized_building_plans = {
-	research_cost = 2
-	start_year = 2022
-
-	production_speed_buildings_factor = 0.02
-	cic_construction_boost = 0.1
-
-	path = { leads_to_tech = construction_logistics }
-
-	folder = { name = industry_folder position = { x = 14 y = 4 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { construction_tech }
-}
-
-construction_logistics = {
-	research_cost = 2.5
-	start_year = 2024
-
-	supply_node_range = 0.1
-	production_speed_buildings_factor = 0.02
-	industry_repair_factor = 0.1
-	cic_construction_boost = 0.1
-	production_speed_industrial_infrastructure_factor = 0.1
-	production_speed_infrastructure_factor = 0.1
-
-	path = { leads_to_tech = heavy_construction_machinery }
-
-	folder = { name = industry_folder position = { x = 14 y = 6 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { construction_tech }
-}
-
-heavy_construction_machinery = {
-	research_cost = 3
-	start_year = 2026
-
-	production_speed_buildings_factor = 0.05
-	production_speed_industrial_infrastructure_factor = 0.05
-	production_speed_infrastructure_factor = 0.06
-
-	path = { leads_to_tech = utility_network_expansion }
-
-	folder = { name = industry_folder position = { x = 14 y = 8 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { construction_tech }
-}
-
-utility_network_expansion = {
-	research_cost = 3
-	start_year = 2028
-
-	production_speed_buildings_factor = 0.1
-	production_lack_of_resource_penalty_factor = -0.1
-	production_speed_industrial_infrastructure_factor = 0.1
-	production_speed_infrastructure_factor = 0.1
-
-	folder = { name = industry_folder position = { x = 14 y = 10 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { construction_tech }
-}
-
-### =====================================================
-### FORTIFICATION ENGINEERING
-### =====================================================
-
-fortification_engineering = {
-	research_cost = 2
-	start_year = 2022
-
-    production_speed_coastal_bunker_factor = 0.1
-    production_speed_bunker_factor = 0.1
-	land_bunker_effectiveness_factor = 0.1
-	coastal_bunker_effectiveness_factor = 0.1
-
-	path = { leads_to_tech = fortification_engineering_1 }
-
-	folder = { name = industry_folder position = { x = 16 y = 4 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { construction_tech fortification }
-enable_building = {
-    building = bunker
-    level = 5
-}
-enable_building = {
-    building = coastal_bunker
-    level = 5
-}
-}
-
-fortification_engineering_1 = {
-	research_cost = 2.5
-	start_year = 2024
-
-    production_speed_coastal_bunker_factor = 0.1
-    production_speed_bunker_factor = 0.1
-	land_bunker_effectiveness_factor = 0.1
-	coastal_bunker_effectiveness_factor = 0.1
-
-	path = { leads_to_tech = fortification_engineering_2 }
-
-	folder = { name = industry_folder position = { x = 16 y = 6 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { construction_tech fortification }
-}
-
-fortification_engineering_2 = {
-	research_cost = 3
-	start_year = 2026
-
-    production_speed_coastal_bunker_factor = 0.1
-    production_speed_bunker_factor = 0.1
-	land_bunker_effectiveness_factor = 0.1
-	coastal_bunker_effectiveness_factor = 0.1
-
-	path = { leads_to_tech = fortification_engineering_3 }
-
-	folder = { name = industry_folder position = { x = 16 y = 8 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { construction_tech fortification }
-}
-
-fortification_engineering_3 = {
-	research_cost = 3.5
-	start_year = 2028
-
-    production_speed_coastal_bunker_factor = 0.1
-    production_speed_bunker_factor = 0.1
-	land_bunker_effectiveness_factor = 0.1
-	coastal_bunker_effectiveness_factor = 0.1
-
-enable_building = {
-    building = bunker
-    level = 10
-}
-enable_building = {
-    building = coastal_bunker
-    level = 10
-}
-
-	folder = { name = industry_folder position = { x = 16 y = 10 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { construction_tech fortification }
-}
-
-### =====================================================
-### WORKFORCE & DISCIPLINE
-### =====================================================
-
-workforce_administration = {
-	research_cost = 2
-	start_year = 2020
-
-	production_factory_efficiency_gain_factor = 0.05 
-	production_factory_max_efficiency_factor = 0.05
-	equipment_upgrade_xp_cost = -0.1
-
-	path = { leads_to_tech = labor_discipline_standards }
-	path = { leads_to_tech = workplace_discipline }
-
-	folder = { name = industry_folder position = { x = 18 y = 2 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce }
-}
-
-labor_discipline_standards = {
-	research_cost = 2
-	start_year = 2022
-
-	production_factory_max_efficiency_factor = 0.05
-	industry_repair_factor = 0.02
-
-	path = { leads_to_tech = continuous_training_programs }
-
-	folder = { name = industry_folder position = { x = 18 y = 4 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce }
-}
-
-continuous_training_programs = {
-	research_cost = 2.5
-	start_year = 2024
-
-	production_factory_efficiency_gain_factor = 0.1
-	industry_repair_factor = 0.03
-
-	path = { leads_to_tech = loyalty_retention_policies }
-
-	folder = { name = industry_folder position = { x = 18 y = 6 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce }
-}
-
-loyalty_retention_policies = {
-	research_cost = 3
-	start_year = 2026
-
-	research_speed_factor = 0.05
-	stability_factor = 0.05
-	industry_repair_factor = 0.04
-	resistance_target = -0.05
-
-	path = { leads_to_tech = national_talent_utilization }
-
-	folder = { name = industry_folder position = { x = 18 y = 8 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce }
-}
-
-national_talent_utilization = {
-	research_cost = 3
-	start_year = 2028
-
-	research_speed_factor = 0.1
-
-	path = { leads_to_tech = human_capital_economy }
-
-	folder = { name = industry_folder position = { x = 18 y = 10 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce }
-}
-
-human_capital_economy = {
-	research_cost = 3.5
-	start_year = 2030
-
-	production_factory_max_efficiency_factor = 0.1
-	defense_impact_on_blueprint_stealing = -0.25
-	research_speed_factor = 0.05
-
-	folder = { name = industry_folder position = { x = 18 y = 12 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce }
-}
-
-### WORKPLACE DISCIPLINE ###
-
-workplace_discipline = {
-	research_cost = 2
-	start_year = 2022
-
-	production_factory_efficiency_gain_factor = 0.05
-
-	path = { leads_to_tech = time_management }
-	path = { leads_to_tech = mandatory_overtime }
-	path = { leads_to_tech = incentive_programs }
-
-	folder = { name = industry_folder position = { x = 20 y = 4 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce discipline }
-}
-
-time_management = {
-	research_cost = 2.5
-	start_year = 2024
-
-	line_change_production_efficiency_factor = 0.1
-
-	path = { leads_to_tech = shift_optimization }
-
-	folder = { name = industry_folder position = { x = 20 y = 6 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce discipline }
-}
-
-shift_optimization = {
-	research_cost = 3
-	start_year = 2026
-
-	production_factory_start_efficiency_factor = 0.1
-
-	path = { leads_to_tech = downtime_reduction }
-
-	folder = { name = industry_folder position = { x = 20 y = 8 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce discipline }
-}
-
-downtime_reduction = {
-	research_cost = 3
-	start_year = 2028
-
-	industry_repair_factor = 0.15
-
-	path = { leads_to_tech = continuous_operation_cycles }
-
-	folder = { name = industry_folder position = { x = 20 y = 10 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce discipline }
-}
-
-continuous_operation_cycles = {
-	research_cost = 3.5
-	start_year = 2030
-
-	production_factory_max_efficiency_factor = 0.15
-
-	folder = { name = industry_folder position = { x = 20 y = 12 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce discipline }
-}
-
-### MANDATORY vs INCENTIVES ###
-
-mandatory_overtime = {
-	research_cost = 2.5
-	start_year = 2024
-
-	production_factory_max_efficiency_factor = 0.12
-	stability_factor = -0.05
-
-	xor = { incentive_programs }
-
-	path = { leads_to_tech = zero_tolerance_policies }
-
-	folder = { name = industry_folder position = { x = 22 y = 6 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce discipline }
-}
-
-zero_tolerance_policies = {
-	research_cost = 3
-	start_year = 2026
-
-	stability_factor = -0.05
-	production_factory_efficiency_gain_factor = 0.05
-
-	path = { leads_to_tech = command_economy_discipline }
-
-	folder = { name = industry_folder position = { x = 22 y = 8 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce discipline mandatory_workforce }
-}
-
-command_economy_discipline = {
-	research_cost = 3.5
-	start_year = 2028
-
-	production_factory_max_efficiency_factor = 0.15
-	equipment_upgrade_xp_cost = -0.5
-	license_tech_difference_speed = 0.25
-	industry_repair_factor = 0.25
-
-	folder = { name = industry_folder position = { x = 22 y = 10 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce discipline }
-}
-
-incentive_programs = {
-	research_cost = 2.5
-	start_year = 2024
-
-	stability_factor = 0.05
-	production_factory_efficiency_gain_factor = 0.05
-	industry_free_repair_factor = 0.05
-
-	xor = { mandatory_overtime }
-
-	path = { leads_to_tech = worker_loyalty_systems }
-
-	folder = { name = industry_folder position = { x = 24 y = 6 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce discipline incentive_workforce }
-}
-
-worker_loyalty_systems = {
-	research_cost = 3
-	start_year = 2026
-
-	stability_factor = 0.1
-	industry_free_repair_factor = 0.05
-
-	path = { leads_to_tech = cooperative_management }
-
-	folder = { name = industry_folder position = { x = 24 y = 8 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce discipline incentive_workforce }
-}
-
-cooperative_management = {
-	research_cost = 3.5
-	start_year = 2028
-
-	production_factory_efficiency_gain_factor = 0.15
-	industry_free_repair_factor = 0.1
-
-	folder = { name = industry_folder position = { x = 24 y = 10 } }
-	ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry workforce discipline incentive_workforce }
-}
-
-### =====================================================
-### MINING
-### =====================================================
-
-improvised_mining_operations = {
-    research_cost = 3
-    start_year = 2020
-
-    local_resources_factor = 0.05
-
-    path = { leads_to_tech = manual_extraction_teams }
-
-    folder = { name = industry_folder position = { x = 26 y = 2 } }
-    ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry excavation_tech }
-}
-
-manual_extraction_teams = {
-    research_cost = 4
-    start_year = 2022
-
-    local_resources_factor = 0.05
-
-    path = { leads_to_tech = upgrade_working_conditions }
-
-    folder = { name = industry_folder position = { x = 26 y = 4 } }
-    ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry excavation_tech }
-}
-
-upgrade_working_conditions = {
-    research_cost = 5.5
-    start_year = 2024
-
-    local_resources_factor = 0.05
-
-    path = { leads_to_tech = mechanized_extraction }
-
-    folder = { name = industry_folder position = { x = 26 y = 6 } }
-    ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry excavation_tech }
-}
-
-mechanized_extraction = {
-    research_cost = 5.5
-    start_year = 2026
-
-    local_resources_factor = 0.05
-
-    path = { leads_to_tech = heavy_mining_equipment }
-
-    folder = { name = industry_folder position = { x = 26 y = 8 } }
-    ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry excavation_tech }
-}
-
-heavy_mining_equipment = {
-    research_cost = 6
-    start_year = 2028
-
-    local_resources_factor = 0.05
-
-    path = { leads_to_tech = tribute_based_resource_collection }
-
-    folder = { name = industry_folder position = { x = 26 y = 10 } }
-    ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry excavation_tech }
-}
-
-tribute_based_resource_collection = {
-    research_cost = 6
-    start_year = 2030
-
-    local_resources_factor = 0.1
-
-    folder = { name = industry_folder position = { x = 26 y = 12 } }
-    ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry excavation_tech }
-}
-
-# ENERGY 
-
-fuel_and_chemical_engineering_base = {
-    research_cost = 3
-    start_year = 2020
-
-    	base_fuel_gain_factor = 0.05
-
-    path = { leads_to_tech = volatile_production }
-
-enable_building = {
-    building = synthetic_refinery
-    level = 3
-}
-
-enable_building = {
-    building = fuel_silo
-    level = 1
-}
-
-
-    folder = { name = industry_folder position = { x = 28 y = 2 } }
-    ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry fuel synth_resources }
-}
-
-volatile_production = {
-    research_cost = 4
-    start_year = 2022
-
-    	base_fuel_gain_factor = 0.05
-		fuel_gain_factor_from_states = 0.1
-
-    path = { leads_to_tech = Strategic_Energy_Control }
-
-    folder = { name = industry_folder position = { x = 28 y = 4 } }
-    ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry fuel }
-}
-
-Strategic_Energy_Control = {
-    research_cost = 5
-    start_year = 2024
-
-	    army_fuel_consumption_factor = -0.05
-	    air_fuel_consumption_factor = -0.05
-	    navy_fuel_consumption_factor = -0.05
-
-    path = { leads_to_tech = Priority_Allocation }
-
-    folder = { name = industry_folder position = { x = 28 y = 6 } }
-    ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry fuel }
-}
-
-Priority_Allocation = {
-    research_cost = 6
-    start_year = 2026
-
-    	base_fuel_gain_factor = 0.05
+	### CONCENTRATED vs LOCAL PRODUCTION (XOR) ###
+
+	concentrated_production_planning = {
+
+		industrial_capacity_factory = 0.10
+		industrial_capacity_dockyard = 0.08
+		global_building_slots_factor = 0.15
+
+		xor = {
+			local_workshops_network
+		}
+
+		path = {
+			leads_to_tech = centralized_supply_chains
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2020
+		folder = {
+			name = industry_folder
+			position = { x = 6 y = 2 }
+		}
+
+		categories = {
+			industry
+			cat_production
+			concentrated_industry_category
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+		}
+	}
+
+	centralized_supply_chains = {
+
+		industrial_capacity_factory = 0.10
+		industrial_capacity_dockyard = 0.08
+		global_building_slots_factor = 0.15
+
+		path = {
+			leads_to_tech = mega_factory_complexes
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2022
+		folder = {
+			name = industry_folder
+			position = { x = 6 y = 4 }
+		}
+
+		categories = {
+			industry
+			cat_production
+			concentrated_industry_category
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
+		}
+	}
+
+	mega_factory_complexes = {
+
+		industrial_capacity_factory = 0.10
+		industrial_capacity_dockyard = 0.08
+		global_building_slots_factor = 0.15
+
+		path = {
+			leads_to_tech = single_point_failure_risk
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2024
+		folder = {
+			name = industry_folder
+			position = { x = 6 y = 6 }
+		}
+
+		categories = {
+			industry
+			cat_production
+			concentrated_industry_category
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+		}
+	}
+
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (Weird negative-sounding name for a pure buff)
+	single_point_failure_risk = {
+
+		industrial_capacity_factory = 0.10
+		industrial_capacity_dockyard = 0.08
+		global_building_slots_factor = 0.15
+
+		path = {
+			leads_to_tech = high_density_factory_zones
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2026
+		folder = {
+			name = industry_folder
+			position = { x = 6 y = 8 }
+		}
+
+		categories = {
+			industry
+			cat_production
+			concentrated_industry_category
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	high_density_factory_zones = {
+
+		industrial_capacity_factory = 0.10
+		industrial_capacity_dockyard = 0.08
+		global_building_slots_factor = 0.15
+
+		research_cost = 2
+		start_year = 2028
+		folder = {
+			name = industry_folder
+			position = { x = 6 y = 10 }
+		}
+
+		categories = {
+			industry
+			cat_production
+			concentrated_industry_category
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	### LOCAL WORKSHOPS BRANCH ###
+
+	local_workshops_network = {
+
+		industrial_capacity_factory = 0.07
+		industrial_capacity_dockyard = 0.08
+		line_change_production_efficiency_factor = 0.05
+		production_factory_start_efficiency_factor = 0.03
+		industry_air_damage_factor = -0.10
+		global_building_slots_factor = 0.15
+
+		xor = {
+			concentrated_production_planning
+		}
+
+		path = {
+			leads_to_tech = regional_manufacturing
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2020
+		folder = {
+			name = industry_folder
+			position = { x = 8 y = 2 }
+		}
+
+		categories = {
+			industry
+			cat_production
+			dispersed_industry_category
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+		}
+	}
+
+	regional_manufacturing = {
+
+		industrial_capacity_factory = 0.07
+		industrial_capacity_dockyard = 0.08
+		line_change_production_efficiency_factor = 0.05
+		production_factory_start_efficiency_factor = 0.03
+		industry_air_damage_factor = -0.10
+		global_building_slots_factor = 0.15
+
+		path = {
+			leads_to_tech = redundant_production_lines
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2022
+		folder = {
+			name = industry_folder
+			position = { x = 8 y = 4 }
+		}
+
+		categories = {
+			industry
+			cat_production
+			dispersed_industry_category
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
+		}
+	}
+
+	redundant_production_lines = {
+
+		industrial_capacity_factory = 0.07
+		industrial_capacity_dockyard = 0.08
+		line_change_production_efficiency_factor = 0.05
+		production_factory_start_efficiency_factor = 0.03
+		industry_air_damage_factor = -0.10
+		global_building_slots_factor = 0.15
+
+		path = {
+			leads_to_tech = industrial_resilience
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2024
+		folder = {
+			name = industry_folder
+			position = { x = 8 y = 6 }
+		}
+
+		categories = {
+			industry
+			cat_production
+			dispersed_industry_category
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+		}
+	}
+
+	industrial_resilience = {
+
+		industrial_capacity_factory = 0.07
+		industrial_capacity_dockyard = 0.08
+		line_change_production_efficiency_factor = 0.05
+		production_factory_start_efficiency_factor = 0.03
+		industry_air_damage_factor = -0.10
+		global_building_slots_factor = 0.15
+
+		path = {
+			leads_to_tech = mobile_production_facilities
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2026
+		folder = {
+			name = industry_folder
+			position = { x = 8 y = 8 }
+		}
+
+		categories = {
+			industry
+			cat_production
+			dispersed_industry_category
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	mobile_production_facilities = {
+
+		industrial_capacity_factory = 0.07
+		industrial_capacity_dockyard = 0.08
+		line_change_production_efficiency_factor = 0.05
+		production_factory_start_efficiency_factor = 0.03
+		industry_air_damage_factor = -0.10
+		global_building_slots_factor = 0.15
+
+		research_cost = 2
+		start_year = 2028
+		folder = {
+			name = industry_folder
+			position = { x = 8 y = 10 }
+		}
+
+		categories = {
+			industry
+			cat_production
+			dispersed_industry_category
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	### FACTORY CONVERSION ###
+
+	basic_factory_conversion = {
+
+		conversion_cost_civ_to_mil_factor = -0.10
+		conversion_cost_mil_to_civ_factor = -0.10
+		equipment_conversion_speed = 0.15
+
+		path = {
+			leads_to_tech = unified_conversion_standards
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2020
+		folder = {
+			name = industry_folder
+			position = { x = 10 y = 2 }
+		}
+
+		categories = {
+			industry
+			cat_production
+			factory_conversion
+		}
+
+		ai_will_do = {
+			factor = 1
+
+			modifier = {
+				factor = 1.5
+				date > "2021.1.1"
+			}
+		}
+	}
+
+	unified_conversion_standards = {
+
+		conversion_cost_civ_to_mil_factor = -0.10
+		conversion_cost_mil_to_civ_factor = -0.10
+		equipment_conversion_speed = 0.10
+
+		path = {
+			leads_to_tech = temporary_production_lines
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2022
+		folder = {
+			name = industry_folder
+			position = { x = 10 y = 4 }
+		}
+
+		categories = {
+			industry
+			cat_production
+			factory_conversion
+		}
+
+		ai_will_do = {
+			factor = 1
+
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
+		}
+	}
+
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (5 conversion techs is excessive; 2-3 is plenty)
+	temporary_production_lines = {
+
+		conversion_cost_civ_to_mil_factor = -0.05
+		conversion_cost_mil_to_civ_factor = -0.05
+		equipment_conversion_speed = 0.10
+
+		path = {
+			leads_to_tech = protected_machinery_storage
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2024
+		folder = {
+			name = industry_folder
+			position = { x = 10 y = 6 }
+		}
+
+		categories = {
+			industry
+			cat_production
+			factory_conversion
+		}
+
+		ai_will_do = {
+			factor = 0.8
+
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+		}
+	}
+
+	protected_machinery_storage = {
+
+		conversion_cost_civ_to_mil_factor = -0.05
+		conversion_cost_mil_to_civ_factor = -0.05
+		equipment_conversion_speed = 0.10
+
+		path = {
+			leads_to_tech = cross_compatible_tooling
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = industry_folder
+			position = { x = 10 y = 8 }
+		}
+
+		categories = {
+			industry
+			cat_production
+			factory_conversion
+		}
+
+		ai_will_do = {
+			factor = 0.8
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	cross_compatible_tooling = {
+
+		conversion_cost_civ_to_mil_factor = -0.05
+		conversion_cost_mil_to_civ_factor = -0.05
+		equipment_conversion_speed = 0.10
+
+		research_cost = 1.5
+		start_year = 2028
+		folder = {
+			name = industry_folder
+			position = { x = 10 y = 10 }
+		}
+
+		categories = {
+			industry
+			cat_production
+			factory_conversion
+		}
+
+		ai_will_do = {
+			factor = 0.8
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	### CONSTRUCTION FUNDAMENTALS ###
+
+	construction_fundamentals = {
+
+		production_speed_buildings_factor = 0.06
+		industry_repair_factor = 0.05
+
+		path = {
+			leads_to_tech = organized_construction_sites
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = standardized_building_plans
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = fortification_engineering
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2020
+		folder = {
+			name = industry_folder
+			position = { x = 12 y = 2 }
+		}
+
+		categories = {
+			construction_tech
+		}
+
+		ai_will_do = {
+			factor = 5
+
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+		}
+	}
+
+	organized_construction_sites = {
+
+		production_speed_buildings_factor = 0.06
+		industry_repair_factor = 0.05
+
+		path = {
+			leads_to_tech = improved_concrete_mixing
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2022
+		folder = {
+			name = industry_folder
+			position = { x = 12 y = 4 }
+		}
+
+		categories = {
+			construction_tech
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
+		}
+	}
+
+	improved_concrete_mixing = {
+
+		production_speed_buildings_factor = 0.05
 		max_fuel_factor = 0.05
 
-    path = { leads_to_tech = Power_Grid_Protection }
+		path = {
+			leads_to_tech = reinforced_steel_frameworks
+			research_cost_coeff = 1
+		}
 
-    folder = { name = industry_folder position = { x = 28 y = 8 } }
-    ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry fuel }
-}
+		research_cost = 2
+		start_year = 2024
+		folder = {
+			name = industry_folder
+			position = { x = 12 y = 6 }
+		}
 
-Power_Grid_Protection = {
-    research_cost = 6
-    start_year = 2028
+		categories = {
+			construction_tech
+		}
 
-    	base_fuel_gain_factor = 0.05
-		max_fuel_factor = 0.1
-		factory_energy_consumption = -0.1
+		ai_will_do = {
+			factor = 3.5
 
-    folder = { name = industry_folder position = { x = 28 y = 10 } }
-    ai_will_do = { factor = 1  modifier = { factor = 2 date > 2022.1.1 } }
-       categories = { industry fuel }
-	
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+		}
+	}
 
-}
+	reinforced_steel_frameworks = {
 
+		production_speed_buildings_factor = 0.05
+		max_fuel_factor = 0.05
+
+		path = {
+			leads_to_tech = modular_structural_elements
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2026
+		folder = {
+			name = industry_folder
+			position = { x = 12 y = 8 }
+		}
+
+		categories = {
+			construction_tech
+		}
+
+		ai_will_do = {
+			factor = 3.5
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	modular_structural_elements = {
+
+		production_speed_buildings_factor = 0.05
+		industry_repair_factor = 0.05
+
+		research_cost = 2
+		start_year = 2028
+		folder = {
+			name = industry_folder
+			position = { x = 12 y = 10 }
+		}
+
+		categories = {
+			construction_tech
+		}
+
+		ai_will_do = {
+			factor = 3.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	standardized_building_plans = {
+
+		production_speed_industrial_complex_factor = 0.05
+		production_speed_buildings_factor = 0.02
+
+		path = {
+			leads_to_tech = construction_logistics
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2022
+		folder = {
+			name = industry_folder
+			position = { x = 14 y = 4 }
+		}
+
+		categories = {
+			construction_tech
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
+		}
+	}
+
+	construction_logistics = {
+
+		supply_node_range = 0.05
+		industry_repair_factor = 0.05
+		production_speed_infrastructure_factor = 0.08
+
+		path = {
+			leads_to_tech = heavy_construction_machinery
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2024
+		folder = {
+			name = industry_folder
+			position = { x = 14 y = 6 }
+		}
+
+		categories = {
+			construction_tech
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+		}
+	}
+
+	heavy_construction_machinery = {
+
+		production_speed_buildings_factor = 0.03
+		production_speed_infrastructure_factor = 0.06
+
+		path = {
+			leads_to_tech = utility_network_expansion
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2026
+		folder = {
+			name = industry_folder
+			position = { x = 14 y = 8 }
+		}
+
+		categories = {
+			construction_tech
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	utility_network_expansion = {
+
+		production_speed_buildings_factor = 0.04
+		production_lack_of_resource_penalty_factor = -0.05
+		production_speed_infrastructure_factor = 0.08
+
+		research_cost = 2
+		start_year = 2028
+		folder = {
+			name = industry_folder
+			position = { x = 14 y = 10 }
+		}
+
+		categories = {
+			construction_tech
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	### FORTIFICATION ENGINEERING ###
+
+	fortification_engineering = {
+
+		production_speed_coastal_bunker_factor = 0.08
+		production_speed_bunker_factor = 0.08
+		land_bunker_effectiveness_factor = 0.05
+		coastal_bunker_effectiveness_factor = 0.05
+
+		enable_building = {
+			building = bunker
+			level = 5
+		}
+		enable_building = {
+			building = coastal_bunker
+			level = 5
+		}
+
+		path = {
+			leads_to_tech = fortification_engineering_1
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2022
+		folder = {
+			name = industry_folder
+			position = { x = 16 y = 4 }
+		}
+
+		categories = {
+			construction_tech
+			fortification
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
+		}
+	}
+
+	fortification_engineering_1 = {
+
+		production_speed_coastal_bunker_factor = 0.08
+		production_speed_bunker_factor = 0.08
+		land_bunker_effectiveness_factor = 0.05
+		coastal_bunker_effectiveness_factor = 0.05
+
+		path = {
+			leads_to_tech = fortification_engineering_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2024
+		folder = {
+			name = industry_folder
+			position = { x = 16 y = 6 }
+		}
+
+		categories = {
+			construction_tech
+			fortification
+		}
+
+		ai_will_do = {
+			factor = 1.2
+
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+		}
+	}
+
+	fortification_engineering_2 = {
+
+		production_speed_coastal_bunker_factor = 0.08
+		production_speed_bunker_factor = 0.08
+		land_bunker_effectiveness_factor = 0.05
+		coastal_bunker_effectiveness_factor = 0.05
+
+		path = {
+			leads_to_tech = fortification_engineering_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2026
+		folder = {
+			name = industry_folder
+			position = { x = 16 y = 8 }
+		}
+
+		categories = {
+			construction_tech
+			fortification
+		}
+
+		ai_will_do = {
+			factor = 1.2
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	fortification_engineering_3 = {
+
+		production_speed_coastal_bunker_factor = 0.08
+		production_speed_bunker_factor = 0.08
+		land_bunker_effectiveness_factor = 0.05
+		coastal_bunker_effectiveness_factor = 0.05
+
+		enable_building = {
+			building = bunker
+			level = 10
+		}
+		enable_building = {
+			building = coastal_bunker
+			level = 10
+		}
+
+		research_cost = 2
+		start_year = 2028
+		folder = {
+			name = industry_folder
+			position = { x = 16 y = 10 }
+		}
+
+		categories = {
+			construction_tech
+			fortification
+		}
+
+		ai_will_do = {
+			factor = 1.2
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	### WORKFORCE & DISCIPLINE ###
+
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (17-tech workforce mega-branch overlaps heavily with tools/machines)
+	workforce_administration = {
+
+		production_factory_efficiency_gain_factor = 0.03
+		production_factory_max_efficiency_factor = 0.02
+
+		path = {
+			leads_to_tech = labor_discipline_standards
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = workplace_discipline
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2020
+		folder = {
+			name = industry_folder
+			position = { x = 18 y = 2 }
+		}
+
+		categories = {
+			industry
+			workforce
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+		}
+	}
+
+	labor_discipline_standards = {
+
+		production_factory_max_efficiency_factor = 0.02
+		industry_repair_factor = 0.02
+
+		path = {
+			leads_to_tech = continuous_training_programs
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2022
+		folder = {
+			name = industry_folder
+			position = { x = 18 y = 4 }
+		}
+
+		categories = {
+			industry
+			workforce
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
+		}
+	}
+
+	continuous_training_programs = {
+
+		production_factory_efficiency_gain_factor = 0.03
+		industry_repair_factor = 0.03
+
+		path = {
+			leads_to_tech = loyalty_retention_policies
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2024
+		folder = {
+			name = industry_folder
+			position = { x = 18 y = 6 }
+		}
+
+		categories = {
+			industry
+			workforce
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+		}
+	}
+
+	loyalty_retention_policies = {
+
+		stability_factor = 0.03
+		industry_repair_factor = 0.03
+		resistance_target = -0.03
+
+		path = {
+			leads_to_tech = national_talent_utilization
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2026
+		folder = {
+			name = industry_folder
+			position = { x = 18 y = 8 }
+		}
+
+		categories = {
+			industry
+			workforce
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	national_talent_utilization = {
+
+		research_speed_factor = 0.03
+
+		path = {
+			leads_to_tech = human_capital_economy
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2028
+		folder = {
+			name = industry_folder
+			position = { x = 18 y = 10 }
+		}
+
+		categories = {
+			industry
+			workforce
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	human_capital_economy = {
+
+		production_factory_max_efficiency_factor = 0.04
+		research_speed_factor = 0.02
+
+		research_cost = 2
+		start_year = 2030
+		folder = {
+			name = industry_folder
+			position = { x = 18 y = 12 }
+		}
+
+		categories = {
+			industry
+			workforce
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2030.1.1"
+			}
+		}
+	}
+
+	### WORKPLACE DISCIPLINE ###
+
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (Redundant sub-branch duplicating efficiency modifiers)
+	workplace_discipline = {
+
+		production_factory_efficiency_gain_factor = 0.02
+
+		path = {
+			leads_to_tech = time_management
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = mandatory_overtime
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = incentive_programs
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2022
+		folder = {
+			name = industry_folder
+			position = { x = 20 y = 4 }
+		}
+
+		categories = {
+			industry
+			workforce
+			discipline
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
+		}
+	}
+
+	time_management = {
+
+		line_change_production_efficiency_factor = 0.05
+
+		path = {
+			leads_to_tech = shift_optimization
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2024
+		folder = {
+			name = industry_folder
+			position = { x = 20 y = 6 }
+		}
+
+		categories = {
+			industry
+			workforce
+			discipline
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+		}
+	}
+
+	shift_optimization = {
+
+		production_factory_start_efficiency_factor = 0.04
+
+		path = {
+			leads_to_tech = downtime_reduction
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = industry_folder
+			position = { x = 20 y = 8 }
+		}
+
+		categories = {
+			industry
+			workforce
+			discipline
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	downtime_reduction = {
+
+		industry_repair_factor = 0.05
+
+		path = {
+			leads_to_tech = continuous_operation_cycles
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2028
+		folder = {
+			name = industry_folder
+			position = { x = 20 y = 10 }
+		}
+
+		categories = {
+			industry
+			workforce
+			discipline
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	continuous_operation_cycles = {
+
+		production_factory_max_efficiency_factor = 0.04
+
+		research_cost = 2
+		start_year = 2030
+		folder = {
+			name = industry_folder
+			position = { x = 20 y = 12 }
+		}
+
+		categories = {
+			industry
+			workforce
+			discipline
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2030.1.1"
+			}
+		}
+	}
+
+	### MANDATORY vs INCENTIVES (XOR) ###
+
+	mandatory_overtime = {
+
+		production_factory_max_efficiency_factor = 0.04
+		stability_factor = -0.03
+
+		xor = {
+			incentive_programs
+		}
+
+		path = {
+			leads_to_tech = zero_tolerance_policies
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2024
+		folder = {
+			name = industry_folder
+			position = { x = 22 y = 6 }
+		}
+
+		categories = {
+			industry
+			workforce
+			discipline
+		}
+
+		ai_will_do = {
+			factor = 1.2
+
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+		}
+	}
+
+	zero_tolerance_policies = {
+
+		production_factory_efficiency_gain_factor = 0.04
+		stability_factor = -0.03
+
+		path = {
+			leads_to_tech = command_economy_discipline
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = industry_folder
+			position = { x = 22 y = 8 }
+		}
+
+		categories = {
+			industry
+			workforce
+			discipline
+			mandatory_workforce
+		}
+
+		ai_will_do = {
+			factor = 1.2
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	command_economy_discipline = {
+
+		production_factory_max_efficiency_factor = 0.05
+		equipment_upgrade_xp_cost = -0.10
+		industry_repair_factor = 0.08
+
+		research_cost = 2
+		start_year = 2028
+		folder = {
+			name = industry_folder
+			position = { x = 22 y = 10 }
+		}
+
+		categories = {
+			industry
+			workforce
+			discipline
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	incentive_programs = {
+
+		stability_factor = 0.03
+		production_factory_efficiency_gain_factor = 0.03
+		industry_free_repair_factor = 0.05
+
+		xor = {
+			mandatory_overtime
+		}
+
+		path = {
+			leads_to_tech = worker_loyalty_systems
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2024
+		folder = {
+			name = industry_folder
+			position = { x = 24 y = 6 }
+		}
+
+		categories = {
+			industry
+			workforce
+			discipline
+			incentive_workforce
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+		}
+	}
+
+	worker_loyalty_systems = {
+
+		stability_factor = 0.04
+		industry_free_repair_factor = 0.05
+
+		path = {
+			leads_to_tech = cooperative_management
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = industry_folder
+			position = { x = 24 y = 8 }
+		}
+
+		categories = {
+			industry
+			workforce
+			discipline
+			incentive_workforce
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	cooperative_management = {
+
+		production_factory_efficiency_gain_factor = 0.05
+		industry_free_repair_factor = 0.08
+
+		research_cost = 2
+		start_year = 2028
+		folder = {
+			name = industry_folder
+			position = { x = 24 y = 10 }
+		}
+
+		categories = {
+			industry
+			workforce
+			discipline
+			incentive_workforce
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	### MINING ###
+
+	improvised_mining_operations = {
+
+		local_resources_factor = 0.08
+
+		path = {
+			leads_to_tech = manual_extraction_teams
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2020
+		folder = {
+			name = industry_folder
+			position = { x = 26 y = 2 }
+		}
+
+		categories = {
+			industry
+			excavation_tech
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+		}
+	}
+
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (1910s/post-apoc mining names in 2022-2030)
+	manual_extraction_teams = {
+
+		local_resources_factor = 0.08
+
+		path = {
+			leads_to_tech = upgrade_working_conditions
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2022
+		folder = {
+			name = industry_folder
+			position = { x = 26 y = 4 }
+		}
+
+		categories = {
+			industry
+			excavation_tech
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
+		}
+	}
+
+	upgrade_working_conditions = {
+
+		local_resources_factor = 0.08
+
+		path = {
+			leads_to_tech = mechanized_extraction
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2024
+		folder = {
+			name = industry_folder
+			position = { x = 26 y = 6 }
+		}
+
+		categories = {
+			industry
+			excavation_tech
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+		}
+	}
+
+	mechanized_extraction = {
+
+		local_resources_factor = 0.08
+
+		path = {
+			leads_to_tech = heavy_mining_equipment
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = industry_folder
+			position = { x = 26 y = 8 }
+		}
+
+		categories = {
+			industry
+			excavation_tech
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	heavy_mining_equipment = {
+
+		local_resources_factor = 0.08
+
+		path = {
+			leads_to_tech = tribute_based_resource_collection
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2028
+		folder = {
+			name = industry_folder
+			position = { x = 26 y = 10 }
+		}
+
+		categories = {
+			industry
+			excavation_tech
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (Feudal/post-apoc name in 2030)
+	tribute_based_resource_collection = {
+
+		local_resources_factor = 0.10
+
+		research_cost = 2
+		start_year = 2030
+		folder = {
+			name = industry_folder
+			position = { x = 26 y = 12 }
+		}
+
+		categories = {
+			industry
+			excavation_tech
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2030.1.1"
+			}
+		}
+	}
+
+	### ENERGY & FUEL ###
+
+	fuel_and_chemical_engineering_base = {
+
+		base_fuel_gain_factor = 0.10
+
+		enable_building = {
+			building = synthetic_refinery
+			level = 1
+		}
+		enable_building = {
+			building = fuel_silo
+			level = 1
+		}
+
+		path = {
+			leads_to_tech = volatile_production
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2020
+		folder = {
+			name = industry_folder
+			position = { x = 28 y = 2 }
+		}
+
+		categories = {
+			industry
+			fuel
+			synth_resources
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 20
+			}
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+		}
+	}
+
+	volatile_production = {
+
+		base_fuel_gain_factor = 0.10
+		fuel_gain_factor_from_states = 0.10
+
+		enable_building = {
+			building = synthetic_refinery
+			level = 2
+		}
+
+		path = {
+			leads_to_tech = Strategic_Energy_Control
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2022
+		folder = {
+			name = industry_folder
+			position = { x = 28 y = 4 }
+		}
+
+		categories = {
+			industry
+			fuel
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 22
+			}
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
+		}
+	}
+
+	Strategic_Energy_Control = {
+
+		army_fuel_consumption_factor = -0.05
+		air_fuel_consumption_factor = -0.05
+		navy_fuel_consumption_factor = -0.05
+
+		enable_building = {
+			building = fuel_silo
+			level = 2
+		}
+
+		path = {
+			leads_to_tech = Priority_Allocation
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2024
+		folder = {
+			name = industry_folder
+			position = { x = 28 y = 6 }
+		}
+
+		categories = {
+			industry
+			fuel
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 24
+			}
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+		}
+	}
+
+	Priority_Allocation = {
+
+		base_fuel_gain_factor = 0.10
+		max_fuel_factor = 0.10
+
+		enable_building = {
+			building = synthetic_refinery
+			level = 3
+		}
+
+		path = {
+			leads_to_tech = Power_Grid_Protection
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2026
+		folder = {
+			name = industry_folder
+			position = { x = 28 y = 8 }
+		}
+
+		categories = {
+			industry
+			fuel
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 26
+			}
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	Power_Grid_Protection = {
+
+		base_fuel_gain_factor = 0.10
+		max_fuel_factor = 0.10
+		industry_air_damage_factor = -0.05
+		# factory_energy_consumption = -0.1
+
+		enable_building = {
+			building = fuel_silo
+			level = 3
+		}
+
+		research_cost = 2
+		start_year = 2028
+		folder = {
+			name = industry_folder
+			position = { x = 28 y = 10 }
+		}
+
+		categories = {
+			industry
+			fuel
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 28
+			}
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
 }
