@@ -746,8 +746,6 @@ technologies = {
 		enable_equipment_modules = {
 			engine_1_1x
 			engine_1_2x
-			engine_1_4x
-			engine_1_8x
 		}
 
 		path = {
@@ -755,11 +753,297 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		path = {
-			leads_to_tech = range_improvements
+			leads_to_tech = turboprop_engines1
 			research_cost_coeff = 1
 		}
 		path = {
 			leads_to_tech = aircraft_construction
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1
+		start_year = 1991
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = @1991 }
+		}
+
+		categories = {
+			air_equipment
+			plane_modules_tech
+			cat_air_engine
+			mio_cat_all_medium_aircraft_and_modules
+			mio_cat_all_light_aircraft_and_modules
+		}
+
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				num_of_military_factories < 15
+				factor = 3
+			}
+		}
+	}
+
+	engines2 = {
+		enable_equipment_modules = {
+			engine_2_1x
+			engine_2_2x
+		}
+
+		research_cost = 1
+		start_year = 2022
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = @2022 }
+		}
+
+		categories = {
+			air_equipment
+			plane_modules_tech
+			cat_air_engine
+			mio_cat_all_medium_aircraft_and_modules
+		}
+
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				has_tech = improved_medium_airframe
+				factor = 3
+			}
+		}
+	}
+
+	aircraft_construction = {
+		enable_equipment_modules = {
+			non_strategic_materials_small
+			non_strategic_materials_medium
+			non_strategic_materials_large
+		}
+
+		path = {
+			leads_to_tech = range_improvements
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1
+		start_year = 1991
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = -2 y = @1991 }
+		}
+
+		categories = {
+			air_equipment
+			plane_modules_tech
+			mio_cat_all_light_fighter_and_modules
+			mio_cat_all_cas_and_modules
+			mio_cat_all_naval_bomber_and_modules
+			mio_cat_all_medium_aircraft_and_modules
+			mio_cat_all_heavy_aircraft_and_modules
+			mio_cat_all_light_aircraft_and_modules
+		}
+
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	range_improvements = {
+		enable_equipment_modules = {
+			drop_tanks
+			refueling_probe
+		}
+
+		path = {
+			leads_to_tech = carbon_composites
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1
+		start_year = 2020
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = -2 y = @2020 }
+		}
+
+		categories = {
+			air_equipment
+			plane_modules_tech
+			mio_cat_all_light_fighter_and_modules
+			mio_cat_all_cas_and_modules
+			mio_cat_all_naval_bomber_and_modules
+			mio_cat_all_medium_aircraft_and_modules
+			mio_cat_all_heavy_aircraft_and_modules
+			mio_cat_all_light_aircraft_and_modules
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				is_major = yes
+				factor = 2
+			}
+			modifier = {
+				OR = {
+					tag = USA
+					tag = RUS
+				}
+				factor = 3
+			}
+		}
+	}
+
+	carbon_composites = {
+		enable_equipment_modules = {
+			carbon_composites_small
+			carbon_composites_medium
+			carbon_composites_large
+		}
+
+		research_cost = 1.5
+		start_year = 2024
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = -2 y = @2024 }
+		}
+
+		categories = {
+			air_equipment
+			plane_modules_tech
+			mio_cat_all_light_fighter_and_modules
+			mio_cat_all_cas_and_modules
+			mio_cat_all_medium_aircraft_and_modules
+			mio_cat_all_heavy_aircraft_and_modules
+			mio_cat_all_light_aircraft_and_modules
+		}
+
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				is_major = yes
+				factor = 3
+			}
+		}
+	}
+
+	turboprop_engines1 = {
+		enable_equipment_modules = {
+			turboprop_1_1x
+			turboprop_1_2x
+			turboprop_1_4x
+		}
+
+		path = {
+			leads_to_tech = turboprop_engines2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1
+		start_year = 1991
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 2 y = @1991 }
+		}
+
+		categories = {
+			air_equipment
+			plane_modules_tech
+			cat_air_engine
+			mio_cat_all_cas_and_modules
+			mio_cat_all_naval_bomber_and_modules
+			mio_cat_all_medium_aircraft_and_modules
+			mio_cat_all_heavy_aircraft_and_modules
+		}
+
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	turboprop_engines2 = {
+		enable_equipment_modules = {
+			turboprop_2_1x
+			turboprop_2_2x
+			turboprop_2_4x
+		}
+
+		path = {
+			leads_to_tech = turboprop_engines3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1
+		start_year = 2020
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 2 y = @2020 }
+		}
+
+		categories = {
+			air_equipment
+			plane_modules_tech
+			cat_air_engine
+			mio_cat_all_cas_and_modules
+			mio_cat_all_naval_bomber_and_modules
+			mio_cat_all_medium_aircraft_and_modules
+			mio_cat_all_heavy_aircraft_and_modules
+		}
+
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				has_tech = basic_medium_airframe
+				factor = 2
+			}
+		}
+	}
+
+	turboprop_engines3 = {
+		enable_equipment_modules = {
+			turboprop_3_1x
+			turboprop_3_2x
+			turboprop_3_4x
+		}
+
+		research_cost = 1.5
+		start_year = 2025
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 2 y = @2025 }
+		}
+
+		categories = {
+			air_equipment
+			plane_modules_tech
+			cat_air_engine
+			mio_cat_all_naval_bomber_and_modules
+			mio_cat_all_medium_aircraft_and_modules
+			mio_cat_all_heavy_aircraft_and_modules
+		}
+
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				is_major = yes
+				factor = 2
+			}
+		}
+	}
+
+	##################################################
+	##				TURBOFAN ENGINES				##
+	##################################################
+
+	turbofan_engines1 = {
+		enable_equipment_modules = {
+			turbofan_1_1x
+			turbofan_1_2x
+			turbofan_1_4x
+		}
+
+		path = {
+			leads_to_tech = turbofan_engines2
 			research_cost_coeff = 1
 		}
 
@@ -783,11 +1067,10 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
 			modifier = {
 				OR = {
 					has_tech = iw_small_airframe
-					has_tech = iw_medium_airframe
 					has_tech = iw_large_airframe
 				}
 				factor = 5
@@ -800,27 +1083,18 @@ technologies = {
 				num_of_military_factories < 10
 				factor = 0
 			}
-			modifier = {
-				date > "2020.1.1"
-				factor = 1.5
-			}
-			modifier = {
-				date > "2022.1.1"
-				factor = 3
-			}
 		}
 	}
 
-	engines2 = {
+	turbofan_engines2 = {
 		enable_equipment_modules = {
-			engine_2_1x
-			engine_2_2x
-			engine_2_4x
-			engine_2_8x
+			turbofan_2_1x
+			turbofan_2_2x
+			turbofan_2_4x
 		}
 
 		path = {
-			leads_to_tech = engines3
+			leads_to_tech = turbofan_engines3
 			research_cost_coeff = 1
 		}
 
@@ -864,16 +1138,15 @@ technologies = {
 		}
 	}
 
-	engines3 = {
+	turbofan_engines3 = {
 		enable_equipment_modules = {
-			engine_3_1x
-			engine_3_2x
-			engine_3_4x
-			engine_3_8x
+			turbofan_3_1x
+			turbofan_3_2x
+			turbofan_3_4x
 		}
 
 		path = {
-			leads_to_tech = engines4
+			leads_to_tech = turbofan_engines4
 			research_cost_coeff = 1
 		}
 
@@ -907,22 +1180,21 @@ technologies = {
 				factor = 0
 			}
 			modifier = {
-				date > "2025.1.1"
+				date > "2024.1.1"
 				factor = 1.5
 			}
 			modifier = {
-				date > "2027.1.1"
+				date > "2026.1.1"
 				factor = 3
 			}
 		}
 	}
 
-	engines4 = {
+	turbofan_engines4 = {
 		enable_equipment_modules = {
-			engine_4_1x
-			engine_4_2x
-			engine_4_4x
-			engine_4_8x
+			turbofan_4_1x
+			turbofan_4_2x
+			turbofan_4_4x
 		}
 
 		research_cost = 1.5
@@ -965,190 +1237,18 @@ technologies = {
 		}
 	}
 
-	aircraft_construction = {
-		enable_equipment_modules = {
-			non_strategic_materials_small
-			non_strategic_materials_medium
-			non_strategic_materials_large
-		}
-
-		research_cost = 1
-		start_year = 1991
-		folder = {
-			name = bba_air_techs_folder
-			position = { x = -2 y = @1991 }
-		}
-
-		categories = {
-			air_equipment
-			plane_modules_tech
-			mio_cat_all_light_fighter_and_modules
-			mio_cat_all_cas_and_modules
-			mio_cat_all_naval_bomber_and_modules
-			mio_cat_all_medium_aircraft_and_modules
-			mio_cat_all_heavy_aircraft_and_modules
-			mio_cat_all_light_aircraft_and_modules
-		}
-
-		ai_will_do = {
-			factor = 3
-		}
-	}
-
-	range_improvements = {
-		enable_equipment_modules = {
-			drop_tanks
-			fuel_tanks_small
-			fuel_tanks_medium
-			fuel_tanks_large
-		}
-
-		research_cost = 1
-		start_year = 2020
-		folder = {
-			name = bba_air_techs_folder
-			position = { x = -2 y = @2020 }
-		}
-
-		categories = {
-			air_equipment
-			plane_modules_tech
-			mio_cat_all_light_fighter_and_modules
-			mio_cat_all_cas_and_modules
-			mio_cat_all_naval_bomber_and_modules
-			mio_cat_all_medium_aircraft_and_modules
-			mio_cat_all_heavy_aircraft_and_modules
-			mio_cat_all_light_aircraft_and_modules
-		}
-
-		ai_will_do = {
-			factor = 5
-			modifier = {
-				is_major = yes
-				factor = 2
-			}
-			modifier = {
-				num_of_military_factories < 10
-				factor = 0
-			}
-			modifier = {
-				OR = {
-					tag = USA
-					tag = RUS
-				}
-				factor = 3
-			}
-		}
-	}
-
 	################################################
 	####			AIRCRAFT CANNONS			####
 	################################################
 
-	aircraft_rotary_cannon = {
+	aircraft_cannons = {
 		enable_equipment_modules = {
 			rotary_cannon
-		}
-
-		path = {
-			leads_to_tech = aircraft_revolver_cannon1
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1
-		start_year = 1991
-		folder = {
-			name = bba_air_techs_folder
-			position = { x = 0 y = @1991 }
-		}
-
-		categories = {
-			air_equipment
-			plane_modules_tech
-			cat_air_guns
-			mio_cat_all_light_fighter_and_modules
-			mio_cat_all_light_aircraft_and_modules
-		}
-
-		ai_will_do = {
-			factor = 2
-			modifier = {
-				has_tech = iw_small_airframe
-				factor = 3
-			}
-		}
-	}
-
-	aircraft_revolver_cannon1 = {
-		enable_equipment_modules = {
-			revolver_cannon_1
-		}
-
-		path = {
-			leads_to_tech = aircraft_revolver_cannon2
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1
-		start_year = 2020
-		folder = {
-			name = bba_air_techs_folder
-			position = { x = 0 y = @2020 }
-		}
-
-		categories = {
-			air_equipment
-			plane_modules_tech
-			cat_air_guns
-			mio_cat_all_light_fighter_and_modules
-			mio_cat_all_light_aircraft_and_modules
-		}
-
-		ai_will_do = {
-			factor = 2
-			modifier = {
-				has_tech = basic_small_airframe
-				factor = 3
-			}
-		}
-	}
-
-	aircraft_revolver_cannon2 = {
-		enable_equipment_modules = {
-			revolver_cannon_2
-		}
-
-		research_cost = 1.5
-		start_year = 2022
-		folder = {
-			name = bba_air_techs_folder
-			position = { x = 0 y = @2022 }
-		}
-
-		categories = {
-			air_equipment
-			plane_modules_tech
-			cat_air_guns
-			mio_cat_all_light_fighter_and_modules
-			mio_cat_all_light_aircraft_and_modules
-		}
-
-		ai_will_do = {
-			factor = 2
-			modifier = {
-				is_major = yes
-				factor = 2
-			}
-		}
-	}
-
-	aircraft_twin_cannon = {
-		enable_equipment_modules = {
 			gast_cannon
 		}
 
 		path = {
-			leads_to_tech = aircraft_autocannon1
+			leads_to_tech = aircraft_modern_cannons
 			research_cost_coeff = 1
 		}
 
@@ -1163,6 +1263,7 @@ technologies = {
 			air_equipment
 			plane_modules_tech
 			cat_air_guns
+			mio_cat_all_light_fighter_and_modules
 			mio_cat_all_cas_and_modules
 			mio_cat_all_light_aircraft_and_modules
 		}
@@ -1176,14 +1277,10 @@ technologies = {
 		}
 	}
 
-	aircraft_autocannon1 = {
+	aircraft_modern_cannons = {
 		enable_equipment_modules = {
-			autocannon_1
-		}
-
-		path = {
-			leads_to_tech = aircraft_autocannon2
-			research_cost_coeff = 1
+			revolver_cannon
+			autocannon
 		}
 
 		research_cost = 1
@@ -1197,6 +1294,7 @@ technologies = {
 			air_equipment
 			plane_modules_tech
 			cat_air_guns
+			mio_cat_all_light_fighter_and_modules
 			mio_cat_all_cas_and_modules
 			mio_cat_all_light_aircraft_and_modules
 		}
@@ -1206,35 +1304,6 @@ technologies = {
 			modifier = {
 				has_tech = basic_small_airframe
 				factor = 3
-			}
-		}
-	}
-
-	aircraft_autocannon2 = {
-		enable_equipment_modules = {
-			autocannon_2
-		}
-
-		research_cost = 1.5
-		start_year = 2022
-		folder = {
-			name = bba_air_techs_folder
-			position = { x = 0 y = @2022 }
-		}
-
-		categories = {
-			air_equipment
-			plane_modules_tech
-			cat_air_guns
-			mio_cat_all_cas_and_modules
-			mio_cat_all_light_aircraft_and_modules
-		}
-
-		ai_will_do = {
-			factor = 2
-			modifier = {
-				is_major = yes
-				factor = 2
 			}
 		}
 	}
@@ -1494,7 +1563,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		path = {
-			leads_to_tech = suicide_charge
+			leads_to_tech = air_sead
 			research_cost_coeff = 1
 		}
 
@@ -1554,6 +1623,44 @@ technologies = {
 			modifier = {
 				tag = RUS
 				factor = 3
+			}
+		}
+	}
+
+	air_sead = {
+		enable_equipment_modules = {
+			sead_pod
+		}
+
+		path = {
+			leads_to_tech = suicide_charge
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2020
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 2 y = @2020 }
+		}
+
+		categories = {
+			air_equipment
+			plane_modules_tech
+			mio_cat_all_cas_and_modules
+			mio_cat_all_medium_aircraft_and_modules
+			mio_cat_all_light_aircraft_and_modules
+		}
+
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				is_major = yes
+				factor = 2
+			}
+			modifier = {
+				has_war = yes
+				factor = 2
 			}
 		}
 	}
@@ -1964,10 +2071,10 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2024
+		start_year = 2025
 		folder = {
 			name = bba_air_techs_folder
-			position = { x = 2 y = @2024 }
+			position = { x = 2 y = @2025 }
 		}
 
 		categories = {
@@ -2039,7 +2146,7 @@ technologies = {
 		start_year = 2022
 		folder = {
 			name = bba_air_techs_folder
-			position = { x = 2 y = @1991 }
+			position = { x = 2 y = @2022 }
 		}
 
 		categories = {
