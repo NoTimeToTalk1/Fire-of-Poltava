@@ -2508,7 +2508,7 @@ guiTypes = {
 				clipping = no
 
 				size = {
-					width = 2640 height = 900
+					width = 2700 height = 900
 					min = { width = 100%% height = 100%% }
 				}
 
@@ -2538,6 +2538,18 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "airtech_year3"
+					position = { x = 35 y = 295 }
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 4 }
+					text = "2019"
+					maxWidth = 170
+					maxHeight = 32
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "airtech_year4"
 					position = { x = 35 y = 400 }
 					textureFile = ""
 					font = "hoi_36header"
@@ -2549,7 +2561,7 @@ guiTypes = {
 					Orientation = "UPPER_LEFT"
 				}
 				instantTextBoxType = {
-					name = "airtech_year4"
+					name = "airtech_year5"
 					position = { x = 35 y = 540 }
 					textureFile = ""
 					font = "hoi_36header"
@@ -2561,7 +2573,7 @@ guiTypes = {
 					Orientation = "UPPER_LEFT"
 				}
 				instantTextBoxType = {
-					name = "airtech_year5"
+					name = "airtech_year6"
 					position = { x = 35 y = 680 }
 					textureFile = ""
 					font = "hoi_36header"
@@ -2573,7 +2585,7 @@ guiTypes = {
 					Orientation = "UPPER_LEFT"
 				}
 				instantTextBoxType = {
-					name = "airtech_year6"
+					name = "airtech_year7"
 					position = { x = 35 y = 820 }
 					textureFile = ""
 					font = "hoi_36header"
@@ -2584,22 +2596,10 @@ guiTypes = {
 					format = left
 					Orientation = "UPPER_LEFT"
 				}
-				#instantTextBoxType = {
-				#	name = "airtech_year7"
-				#	position = { x = 35 y = 960 }
-				#	textureFile = ""
-				#	font = "hoi_36header"
-				#	borderSize = { x = 0 y = 4 }
-				#	text = "2032"
-				#	maxWidth = 170
-				#	maxHeight = 32
-				#	format = left
-				#	Orientation = "UPPER_LEFT"
-				#}
 
 				instantTextBoxType = {
 					name = "airtech_subtitle_airframe"
-					position = { x = 240 y = 110 }
+					position = { x = 290 y = 110 }
 					textureFile = ""
 					font = "hoi_33"
 					borderSize = { x = 0 y = 4 }
@@ -2612,7 +2612,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "airtech_subtitle_air_to_air"
-					position = { x = 935 y = 110 }
+					position = { x = 810 y = 110 }
 					textureFile = ""
 					font = "hoi_33"
 					borderSize = { x = 0 y = 4 }
@@ -2625,7 +2625,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "airtech_subtitle_ordnance"
-					position = { x = 1300 y = 110 }
+					position = { x = 1190 y = 110 }
 					textureFile = ""
 					font = "hoi_33"
 					borderSize = { x = 0 y = 4 }
@@ -2637,12 +2637,12 @@ guiTypes = {
 					pdx_tooltip = ""
 				}
 				instantTextBoxType = {
-					name = "airtech_subtitle_systems"
-					position = { x = 1760 y = 110 }
+					name = "airtech_subtitle_avionics"
+					position = { x = 1460 y = 110 }
 					textureFile = ""
 					font = "hoi_33"
 					borderSize = { x = 0 y = 4 }
-					text = "AIR_TITLE_SYSTEMS"
+					text = "AIR_TITLE_AVIONICS"
 					maxWidth = 300
 					maxHeight = 62
 					format = center
@@ -2651,7 +2651,7 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "airtech_subtitle_recon_naval"
-					position = { x = 2025 y = 110 }
+					position = { x = 1625 y = 110 }
 					textureFile = ""
 					font = "hoi_33"
 					borderSize = { x = 0 y = 4 }
@@ -2663,8 +2663,21 @@ guiTypes = {
 					pdx_tooltip = ""
 				}
 				instantTextBoxType = {
+					name = "airtech_subtitle_survivability"
+					position = { x = 2000 y = 110 }
+					textureFile = ""
+					font = "hoi_33"
+					borderSize = { x = 0 y = 4 }
+					text = "AIR_TITLE_SURVIVABILITY"
+					maxWidth = 300
+					maxHeight = 62
+					format = center
+					Orientation = "UPPER_LEFT"
+					pdx_tooltip = ""
+				}
+				instantTextBoxType = {
 					name = "airtech_subtitle_engines"
-					position = { x = 2350 y = 110 }
+					position = { x = 2360 y = 110 }
 					textureFile = ""
 					font = "hoi_33"
 					borderSize = { x = 0 y = 4 }
@@ -2673,10 +2686,11 @@ guiTypes = {
 					maxHeight = 62
 					format = center
 					Orientation = "UPPER_LEFT"
-					pdx_tooltip = "nav_bomber_equipment_desc"
+					pdx_tooltip = ""
 				}
 			}
 
+			### AIRFRAMES (20 ... 460) ###
 			gridboxtype = {
 				name = "iw_small_airframe_tree"
 				position = { x = 20 y = 32 }
@@ -2699,89 +2713,106 @@ guiTypes = {
 				format = "UP"
 			}
 
+			### AIR-TO-AIR (740 ... 960) ###
 			gridboxtype = {
-				name = "aircraft_rotary_cannon_tree"
-				position = { x = 760 y = 32 }
+				name = "aircraft_cannons_tree"
+				position = { x = 740 y = 32 }
 				size = { width = 200 height = 400 }
 				slotsize = { width = 70 height = 70 }
 				format = "UP"
 			}
-			gridboxtype = {
-				name = "aircraft_twin_cannon_tree"
-				position = { x = 860 y = 32 }
-				size = { width = 200 height = 400 }
-				slotsize = { width = 70 height = 70 }
-				format = "UP"
-			}
-			
 			gridboxtype = {
 				name = "radar_ata_missile1_tree"
-				position = { x = 1010 y = 32 }
+				position = { x = 860 y = 32 }
 				size = { width = 200 height = 400 }
 				slotsize = { width = 70 height = 70 }
 				format = "UP"
 			}
 			gridboxtype = {
 				name = "infrared_ata_missile1_tree"
-				position = { x = 1110 y = 32 }
+				position = { x = 960 y = 32 }
 				size = { width = 200 height = 400 }
 				slotsize = { width = 70 height = 70 }
 				format = "UP"
 			}
-			
+
+			### ORDNANCE (1100 ... 1240) ###
 			gridboxtype = {
 				name = "ats_missile_tree"
-				position = { x = 1160 y = 32 }
-				size = { width = 400 height = 400 }
-				slotsize = { width = 70 height = 70 }
-				format = "UP"
-			}
-
-			gridboxtype = {
-				name = "tactical_bombs_tree"
-				position = { x = 1300 y = 32 }
-				size = { width = 400 height = 400 }
-				slotsize = { width = 70 height = 70 }
-				format = "UP"
-			}
-
-			gridboxtype = {
-				name = "basic_avionics_tree"
-				position = { x = 1550 y = 32 }
-				size = { width = 400 height = 400 }
-				slotsize = { width = 70 height = 70 }
-				format = "UP"
-			}
-
-			gridboxtype = {
-				name = "survivability_studies_tree"
-				position = { x = 1830 y = 32 }
-				size = { width = 400 height = 400 }
-				slotsize = { width = 70 height = 70 }
-				format = "UP"
-			}
-
-			gridboxtype = {
-				name = "photo_reconnaisance_tree"
-				position = { x = 1970 y = 32 }
-				size = { width = 400 height = 400 }
-				slotsize = { width = 70 height = 70 }
-				format = "UP"
-			}
-
-			gridboxtype = {
-				name = "air_torpedoe_tree"
-				position = { x = 2080 y = 32 }
-				size = { width = 400 height = 400 }
-				slotsize = { width = 70 height = 70 }
-				format = "UP"
-			}
-
-			gridboxtype = {
-				name = "engines1_tree"
-				position = { x = 2420 y = 32 }
+				position = { x = 1100 y = 32 }
 				size = { width = 200 height = 400 }
 				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "tactical_bombs_tree"
+				position = { x = 1240 y = 32 }
+				size = { width = 200 height = 400 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+
+			### AVIONICS (1520 ... 1520) ###
+			gridboxtype = {
+				name = "basic_avionics_tree"
+				position = { x = 1520 y = 32 }
+				size = { width = 200 height = 400 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+
+			### RECON & NAVAL (1640 ... 1750) ###
+			gridboxtype = {
+				name = "photo_reconnaisance_tree"
+				position = { x = 1640 y = 32 }
+				size = { width = 200 height = 400 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "air_torpedoe_tree"
+				position = { x = 1750 y = 32 }
+				size = { width = 200 height = 400 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+
+			### SURVIVABILITY & CONSTRUCTION (1940 ... 2160) ###
+			gridboxtype = {
+				name = "survivability_studies_tree"
+				position = { x = 1940 y = 32 }
+				size = { width = 200 height = 400 }
+				slotsize = { width = 55 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "aircraft_construction_tree"
+				position = { x = 2150 y = 32 }
+				size = { width = 200 height = 900 }
+				slotsize = { width = 55 height = 70 }
+				format = "UP"
+			}
+
+			### ENGINES & AIRFRAME (2300 .. 2500) ###
+			gridboxtype = {
+				name = "engines1_tree"
+				position = { x = 2300 y = 32 }
+				size = { width = 200 height = 400 }
+				slotsize = { width = 55 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "turboprop_engines1_tree"
+				position = { x = 2400 y = 32 }
+				size = { width = 200 height = 400 }
+				slotsize = { width = 55 height = 70 }
+				format = "UP"
+			}
+			gridboxtype = {
+				name = "turbofan_engines1_tree"
+				position = { x = 2500 y = 32 }
+				size = { width = 200 height = 400 }
+				slotsize = { width = 55 height = 70 }
 				format = "UP"
 			}
 		}

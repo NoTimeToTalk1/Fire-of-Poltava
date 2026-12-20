@@ -3,6 +3,7 @@
 technologies = {
 
 	@1991 = 2
+	@2019 = 3
 	@2020 = 5
 	@2022 = 7
 	@2024 = 8
@@ -738,9 +739,126 @@ technologies = {
 
 ## AIR MODULES ##
 
-	############################################
-	##			ENGINES & AIRFRAME			####
-	############################################
+	####################################################
+	##				AIFRAME CONSTRUCTION			  ##
+	####################################################
+
+	aircraft_construction = {
+		enable_equipment_modules = {
+			non_strategic_materials_small
+			non_strategic_materials_medium
+			non_strategic_materials_large
+		}
+
+		path = {
+			leads_to_tech = range_improvements
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1
+		start_year = 1991
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = @1991 }
+		}
+
+		categories = {
+			air_equipment
+			plane_modules_tech
+			mio_cat_all_light_fighter_and_modules
+			mio_cat_all_cas_and_modules
+			mio_cat_all_naval_bomber_and_modules
+			mio_cat_all_medium_aircraft_and_modules
+			mio_cat_all_heavy_aircraft_and_modules
+			mio_cat_all_light_aircraft_and_modules
+		}
+
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	range_improvements = {
+		enable_equipment_modules = {
+			drop_tanks
+			refueling_probe
+		}
+
+		path = {
+			leads_to_tech = carbon_composites
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1
+		start_year = 2020
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = @2020 }
+		}
+
+		categories = {
+			air_equipment
+			plane_modules_tech
+			mio_cat_all_light_fighter_and_modules
+			mio_cat_all_cas_and_modules
+			mio_cat_all_naval_bomber_and_modules
+			mio_cat_all_medium_aircraft_and_modules
+			mio_cat_all_heavy_aircraft_and_modules
+			mio_cat_all_light_aircraft_and_modules
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				is_major = yes
+				factor = 2
+			}
+			modifier = {
+				OR = {
+					tag = USA
+					tag = RUS
+				}
+				factor = 3
+			}
+		}
+	}
+
+	carbon_composites = {
+		enable_equipment_modules = {
+			carbon_composites_small
+			carbon_composites_medium
+			carbon_composites_large
+		}
+
+		research_cost = 1.5
+		start_year = 2024
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = @2024 }
+		}
+
+		categories = {
+			air_equipment
+			plane_modules_tech
+			mio_cat_all_light_fighter_and_modules
+			mio_cat_all_cas_and_modules
+			mio_cat_all_medium_aircraft_and_modules
+			mio_cat_all_heavy_aircraft_and_modules
+			mio_cat_all_light_aircraft_and_modules
+		}
+
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				is_major = yes
+				factor = 3
+			}
+		}
+	}
+
+	##############################################
+	##					ENGINES					##
+	##############################################
 
 	engines1 = {
 		enable_equipment_modules = {
@@ -750,14 +868,6 @@ technologies = {
 
 		path = {
 			leads_to_tech = engines2
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = turboprop_engines1
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = aircraft_construction
 			research_cost_coeff = 1
 		}
 
@@ -814,119 +924,6 @@ technologies = {
 		}
 	}
 
-	aircraft_construction = {
-		enable_equipment_modules = {
-			non_strategic_materials_small
-			non_strategic_materials_medium
-			non_strategic_materials_large
-		}
-
-		path = {
-			leads_to_tech = range_improvements
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1
-		start_year = 1991
-		folder = {
-			name = bba_air_techs_folder
-			position = { x = -2 y = @1991 }
-		}
-
-		categories = {
-			air_equipment
-			plane_modules_tech
-			mio_cat_all_light_fighter_and_modules
-			mio_cat_all_cas_and_modules
-			mio_cat_all_naval_bomber_and_modules
-			mio_cat_all_medium_aircraft_and_modules
-			mio_cat_all_heavy_aircraft_and_modules
-			mio_cat_all_light_aircraft_and_modules
-		}
-
-		ai_will_do = {
-			factor = 3
-		}
-	}
-
-	range_improvements = {
-		enable_equipment_modules = {
-			drop_tanks
-			refueling_probe
-		}
-
-		path = {
-			leads_to_tech = carbon_composites
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1
-		start_year = 2020
-		folder = {
-			name = bba_air_techs_folder
-			position = { x = -2 y = @2020 }
-		}
-
-		categories = {
-			air_equipment
-			plane_modules_tech
-			mio_cat_all_light_fighter_and_modules
-			mio_cat_all_cas_and_modules
-			mio_cat_all_naval_bomber_and_modules
-			mio_cat_all_medium_aircraft_and_modules
-			mio_cat_all_heavy_aircraft_and_modules
-			mio_cat_all_light_aircraft_and_modules
-		}
-
-		ai_will_do = {
-			factor = 5
-			modifier = {
-				is_major = yes
-				factor = 2
-			}
-			modifier = {
-				OR = {
-					tag = USA
-					tag = RUS
-				}
-				factor = 3
-			}
-		}
-	}
-
-	carbon_composites = {
-		enable_equipment_modules = {
-			carbon_composites_small
-			carbon_composites_medium
-			carbon_composites_large
-		}
-
-		research_cost = 1.5
-		start_year = 2024
-		folder = {
-			name = bba_air_techs_folder
-			position = { x = -2 y = @2024 }
-		}
-
-		categories = {
-			air_equipment
-			plane_modules_tech
-			mio_cat_all_light_fighter_and_modules
-			mio_cat_all_cas_and_modules
-			mio_cat_all_medium_aircraft_and_modules
-			mio_cat_all_heavy_aircraft_and_modules
-			mio_cat_all_light_aircraft_and_modules
-		}
-
-		ai_will_do = {
-			factor = 3
-			modifier = {
-				is_major = yes
-				factor = 3
-			}
-		}
-	}
-
 	turboprop_engines1 = {
 		enable_equipment_modules = {
 			turboprop_1_1x
@@ -943,7 +940,7 @@ technologies = {
 		start_year = 1991
 		folder = {
 			name = bba_air_techs_folder
-			position = { x = 2 y = @1991 }
+			position = { x = 0 y = @1991 }
 		}
 
 		categories = {
@@ -977,7 +974,7 @@ technologies = {
 		start_year = 2020
 		folder = {
 			name = bba_air_techs_folder
-			position = { x = 2 y = @2020 }
+			position = { x = 0 y = @2020 }
 		}
 
 		categories = {
@@ -1010,7 +1007,7 @@ technologies = {
 		start_year = 2025
 		folder = {
 			name = bba_air_techs_folder
-			position = { x = 2 y = @2025 }
+			position = { x = 0 y = @2025 }
 		}
 
 		categories = {
@@ -1030,10 +1027,6 @@ technologies = {
 			}
 		}
 	}
-
-	##################################################
-	##				TURBOFAN ENGINES				##
-	##################################################
 
 	turbofan_engines1 = {
 		enable_equipment_modules = {
@@ -1746,10 +1739,10 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2020
+		start_year = 2019
 		folder = {
 			name = bba_air_techs_folder
-			position = { x = 0 y = @2020 }
+			position = { x = 0 y = @2019 }
 		}
 
 		categories = {
