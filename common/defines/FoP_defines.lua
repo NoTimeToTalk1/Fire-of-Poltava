@@ -43,7 +43,7 @@ NDefines.NCountry.SPECIAL_FORCES_CAP_BASE = 0.2					-- Max ammount of special fo
 NDefines.NCountry.SPECIAL_FORCES_CAP_MIN = 48					-- You can have a minimum of this many special forces battalions, regardless of the number of non-special forces battalions you have, this can also be modified by a country modifier
 
 
-NDefines.NProduction.CAPITULATE_STOCKPILES_RATIO = 0.15								-- How much equipment from deployed divisions will be transferred on capitulation
+NDefines.NProduction.CAPITULATE_STOCKPILES_RATIO = 0.25								-- How much equipment from deployed divisions will be transferred on capitulation
 
 
 NDefines.NBuildings.OWNER_CHANGE_EXTRA_SHARED_SLOTS_FACTOR = 1 	-- Scale factor of extra shared slots when state owner change.
