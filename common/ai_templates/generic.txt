@@ -12,8 +12,17 @@ infantry_generic = {
 		factor = 5
 	}
 
-	infantry_militia_bridge = {
+	infantry_militia_bridge_to_small = {
 		reinforce_prio = 0
+
+		enable = {
+			NOT = {
+				AND = {
+					date > 2021.6.1
+					num_of_military_factories > 8
+				}
+			}
+		}
 
 		upgrade_prio = {
 			factor = 0.5
@@ -40,6 +49,164 @@ infantry_generic = {
 
 		replace_at_match = 1.5
 		replace_with = infantry_small
+		target_min_match = 0.0
+	}
+
+	infantry_militia_bridge_to_medium = {
+		reinforce_prio = 0
+
+		enable = {
+			date > 2021.6.1
+			num_of_military_factories > 8
+			NOT = {
+				AND = {
+					has_tech = utility_vehicle
+					date > 2023.1.1
+					num_of_military_factories > 12
+				}
+			}
+		}
+
+		upgrade_prio = {
+			factor = 0.1
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 800 }
+			has_equipment = { artillery_equipment > 24 }
+		}
+
+		target_template = {
+			support = {
+				artillery = 1
+			}
+
+			regiments = {
+				militia = 6
+			}
+		}
+
+		replace_at_match = 1.5
+		replace_with = infantry_medium
+		target_min_match = 0.0
+	}
+
+	infantry_militia_bridge_to_mot_medium = {
+		reinforce_prio = 0
+
+		enable = {
+			has_tech = utility_vehicle
+			date > 2023.1.1
+			num_of_military_factories > 12
+			NOT = {
+				AND = {
+					date > 2023.6.1
+					num_of_military_factories > 22
+				}
+			}
+		}
+
+		upgrade_prio = {
+			factor = 0.1
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { motorized_equipment > 500 }
+			has_equipment = { artillery_equipment > 36 }
+		}
+
+		target_template = {
+			support = {
+				artillery = 1
+			}
+
+			regiments = {
+				militia = 6
+			}
+		}
+
+		replace_at_match = 1.5
+		replace_with = infantry_to_mot_medium
+		target_min_match = 0.0
+	}
+
+	infantry_militia_bridge_to_mot_full = {
+		reinforce_prio = 0
+
+		enable = {
+			has_tech = utility_vehicle
+			date > 2023.6.1
+			num_of_military_factories > 22
+			NOT = {
+				AND = {
+					has_tech = multicopter
+					has_tech = fpv_drone1
+					date > 2025.1.1
+					num_of_military_factories > 30
+				}
+			}
+		}
+
+		upgrade_prio = {
+			factor = 0.1
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1500 }
+			has_equipment = { motorized_equipment > 600 }
+			has_equipment = { artillery_equipment > 48 }
+		}
+
+		target_template = {
+			support = {
+				artillery = 1
+			}
+
+			regiments = {
+				militia = 6
+			}
+		}
+
+		replace_at_match = 1.5
+		replace_with = infantry_to_mot_full
+		target_min_match = 0.0
+	}
+
+	infantry_militia_bridge_to_mot_full_drone = {
+		reinforce_prio = 0
+
+		enable = {
+			has_tech = utility_vehicle
+			has_tech = multicopter
+			has_tech = fpv_drone1
+			date > 2025.1.1
+			num_of_military_factories > 30
+		}
+
+		upgrade_prio = {
+			factor = 0.1
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1500 }
+			has_equipment = { motorized_equipment > 600 }
+			has_equipment = { fpv_drone_equipment > 250 }
+			has_equipment = { multicopter_equipment > 40 }
+		}
+
+		target_template = {
+			support = {
+				artillery = 1
+			}
+
+			regiments = {
+				militia = 6
+			}
+		}
+
+		replace_at_match = 1.5
+		replace_with = infantry_to_mot_full_drone
 		target_min_match = 0.0
 	}
 
@@ -199,8 +366,10 @@ infantry_generic = {
 			modifier = {
 				factor = 25 # prio = 25 > 18
 				has_tech = utility_vehicle
+				has_tech = multicopter
+				has_tech = fpv_drone1
 				date > 2025.1.1
-				num_of_military_factories > 22
+				num_of_military_factories > 30
 			}
 		}
 
@@ -237,11 +406,20 @@ motorized_generic = {
 	role = motorized
 
 	upgrade_prio = {
-		factor = 2
+		factor = 1
 	}
 
-	motorized_militia_bridge = {
+	motorized_militia_bridge_to_small = {
 		reinforce_prio = 0
+
+		enable = {
+			NOT = {
+				AND = {
+					date > 2021.9.1
+					num_of_military_factories > 12
+				}
+			}
+		}
 
 		upgrade_prio = {
 			factor = 0.5
@@ -269,6 +447,122 @@ motorized_generic = {
 
 		replace_at_match = 1.5
 		replace_with = motorized_small
+		target_min_match = 0.0
+	}
+
+	motorized_militia_bridge_to_medium = {
+		reinforce_prio = 0
+
+		enable = {
+			date > 2021.9.1
+			num_of_military_factories > 12
+			NOT = {
+				AND = {
+					date > 2023.6.1
+					num_of_military_factories > 22
+				}
+			}
+		}
+
+		upgrade_prio = {
+			factor = 0.1
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { motorized_equipment > 300 }
+			has_equipment = { artillery_equipment > 36 }
+		}
+
+		target_template = {
+			support = {
+				mot_recon = 1
+			}
+
+			regiments = {
+				mot_militia = 6
+			}
+		}
+
+		replace_at_match = 1.5
+		replace_with = motorized_medium
+		target_min_match = 0.0
+	}
+
+	motorized_militia_bridge_to_full = {
+		reinforce_prio = 0
+
+		enable = {
+			date > 2023.6.1
+			num_of_military_factories > 22
+			NOT = {
+				AND = {
+					has_tech = multicopter
+					has_tech = fpv_drone1
+					date > 2025.1.1
+					num_of_military_factories > 30
+				}
+			}
+		}
+
+		upgrade_prio = {
+			factor = 0.1
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1500 }
+			has_equipment = { motorized_equipment > 500 }
+			has_equipment = { artillery_equipment > 48 }
+		}
+
+		target_template = {
+			support = {
+				mot_recon = 1
+			}
+
+			regiments = {
+				mot_militia = 6
+			}
+		}
+
+		replace_at_match = 1.5
+		replace_with = motorized_full
+		target_min_match = 0.0
+	}
+
+	motorized_militia_bridge_to_full_drone = {
+		reinforce_prio = 0
+
+		enable = {
+			has_tech = multicopter
+			has_tech = fpv_drone1
+			date > 2025.1.1
+			num_of_military_factories > 30
+		}
+
+		upgrade_prio = {
+			factor = 0.1
+		}
+
+		can_upgrade_in_field = {
+			has_equipment = { infantry_equipment > 1500 }
+			has_equipment = { motorized_equipment > 500 }
+			has_equipment = { fpv_drone_equipment > 250 }
+			has_equipment = { multicopter_equipment > 40 }
+		}
+
+		target_template = {
+			support = {
+				mot_recon = 1
+			}
+
+			regiments = {
+				mot_militia = 6
+			}
+		}
+
+		replace_at_match = 1.5
+		replace_with = motorized_full_drone
 		target_min_match = 0.0
 	}
 
@@ -387,8 +681,10 @@ motorized_generic = {
 
 			modifier = {
 				factor = 25
+				has_tech = multicopter
+				has_tech = fpv_drone1
 				date > 2025.1.1
-				num_of_military_factories > 22
+				num_of_military_factories > 30
 			}
 		}
 
@@ -544,8 +840,10 @@ mechanized_generic = {
 
 			modifier = {
 				factor = 25
+				has_tech = multicopter
+				has_tech = fpv_drone1
 				date > 2025.1.1
-				num_of_military_factories > 24
+				num_of_military_factories > 32
 			}
 		}
 
@@ -712,8 +1010,10 @@ armor_generic = {
 
 			modifier = {
 				factor = 25
+				has_tech = multicopter
+				has_tech = fpv_drone1
 				date > 2025.1.1
-				num_of_military_factories > 26
+				num_of_military_factories > 34
 			}
 		}
 
@@ -773,7 +1073,7 @@ garrison_generic = {
 			}
 
 			regiments = {
-				infantry = 4
+				militia = 4
 			}
 		}
 	}
@@ -789,11 +1089,14 @@ mountaineers_generic = {
 	role = mountaineers
 
 	upgrade_prio = {
-		factor = 2
+		factor = 1
 
 		modifier = {
 			factor = 0
-			num_of_military_factories < 6
+			OR = {
+				num_of_military_factories < 6
+				NOT = { ai_has_role_template = mountaineers }
+			}
 		}
 	}
 
@@ -913,8 +1216,10 @@ mountaineers_generic = {
 
 			modifier = {
 				factor = 25
+				has_tech = multicopter
+				has_tech = fpv_drone1
 				date > 2025.1.1
-				num_of_military_factories > 22
+				num_of_military_factories > 30
 			}
 		}
 
@@ -947,7 +1252,7 @@ marines_generic = {
 	role = marines
 
 	upgrade_prio = {
-		factor = 2
+		factor = 1
 
 		modifier = {
 			factor = 0
@@ -1074,8 +1379,10 @@ marines_generic = {
 
 			modifier = {
 				factor = 25
+				has_tech = multicopter
+				has_tech = fpv_drone1
 				date > 2025.1.1
-				num_of_military_factories > 24
+				num_of_military_factories > 32
 			}
 		}
 
@@ -1108,7 +1415,7 @@ paratroopers_generic = {
 	role = paratroopers
 
 	upgrade_prio = {
-		factor = 2
+		factor = 1
 
 		modifier = {
 			factor = 0
@@ -1199,8 +1506,10 @@ paratroopers_generic = {
 
 			modifier = {
 				factor = 20
+				has_tech = multicopter
+				has_tech = fpv_drone1
 				date > 2025.1.1
-				num_of_military_factories > 30
+				num_of_military_factories > 32
 			}
 		}
 
@@ -1233,7 +1542,7 @@ special_forces_generic = {
 	role = special_forces
 
 	upgrade_prio = {
-		factor = 2
+		factor = 1
 
 		modifier = {
 			factor = 0
@@ -1320,6 +1629,8 @@ special_forces_generic = {
 
 			modifier = {
 				factor = 20
+				has_tech = multicopter
+				has_tech = fpv_drone1
 				date > 2025.1.1
 				num_of_military_factories > 50
 			}

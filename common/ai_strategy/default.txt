@@ -62,13 +62,13 @@ default_unit_production = {
 	ai_strategy = {
 		type = role_ratio
 		id = armor
-		value = 2
+		value = 4
 	}
 
 	ai_strategy = {
 		type = role_ratio
 		id = infantry
-		value = 80
+		value = 75
 	}
 
 	#Air unit factors
@@ -106,19 +106,19 @@ default_unit_production = {
 	ai_strategy = {
 		type = unit_ratio
 		id = capital_ship
-		value = 10
+		value = 5
 	}
 
 	ai_strategy = {
 		type = unit_ratio
 		id = submarine
-		value = 10
+		value = 5
 	}
 
 	ai_strategy = {
 		type = unit_ratio
 		id = screen_ship
-		value = 40
+		value = 15
 	}
 
 	ai_strategy = {
@@ -136,13 +136,13 @@ default_unit_production = {
 	ai_strategy = {
 		type = equipment_production_factor
 		id = fighter
-		value = 35
+		value = 25
 	}
 
 	ai_strategy = {
 		type = equipment_production_factor
 		id = infantry
-		value = 40
+		value = 30
 	}
 
 	ai_strategy = {
@@ -154,7 +154,7 @@ default_unit_production = {
 	ai_strategy = {
 		type = equipment_production_factor
 		id = armor
-		value = 20
+		value = 25
 	}
 }
 
@@ -268,49 +268,79 @@ default_surplus_management = {
 	ai_strategy = {
 		type = equipment_production_surplus_management
 		id = infantry_equipment
-		value = 10
+		value = 3
 	}
 
 	ai_strategy = {
 		type = equipment_production_surplus_management
 		id = support_equipment
-		value = 5
+		value = 3
 	}
 
 	ai_strategy = {
 		type = equipment_production_surplus_management
 		id = artillery_equipment
-		value = 5
-	}
-
-	ai_strategy = {  # Potentially move into a "specialization" strategy
-		type = equipment_production_surplus_management
-		id = anti_air_equipment
 		value = 3
 	}
 
-	ai_strategy = {  # Potentially move into a "specialization" strategy
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = anti_air_equipment
+		value = 1
+	}
+
+	ai_strategy = {
 		type = equipment_production_surplus_management
 		id = anti_tank_equipment
-		value = 2
+		value = 1
+	}
+
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = motorized_equipment
+		value = 3
+	}
+
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = APC_equipment
+		value = 5
+	}
+
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = IFV_equipment
+		value = 5
+	}
+
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = sp_artillery_equipment
+		value = 4
+	}
+
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = rocket_artillery_equipment
+		value = 3
 	}
 
 	ai_strategy = {
 		type = equipment_production_surplus_management
 		id = fpv_drone_equipment
-		value = 3
+		value = 8
 	}
 
 	ai_strategy = {
 		type = equipment_production_surplus_management
 		id = multicopter_equipment
-		value = 2
+		value = 5
 	}
 
 	ai_strategy = {
 		type = equipment_production_surplus_management
 		id = convoy
-		value = 5
+		value = 1
 	}
 }
 
@@ -648,31 +678,31 @@ default_mobile_production = {
 	ai_strategy = {
 		type = role_ratio
 		id = mechanized
-		value = 2
+		value = 4
 	}
 }
 
 default_armored_production = {
 	enable = {
-		ai_wants_divisions > 49
+		ai_wants_divisions > 24
 	}
 	abort = {
-		ai_wants_divisions < 50
+		ai_wants_divisions < 25
 	}
 
 	ai_strategy = {
 		type = role_ratio
 		id = armor
-		value = 2
+		value = 3
 	}
 }
 
 highered_armored_production = {
 	enable = {
-		num_of_military_factories > 69
+		num_of_military_factories > 39
 	}
 	abort = {
-		num_of_military_factories < 70
+		num_of_military_factories < 40
 	}
 
 	ai_strategy = {
@@ -740,16 +770,19 @@ default_area_priority_non_africa = {
 
 default_stockpile_management = {
 	enable = {
-		num_divisions > 150
+		NOT = {
+			original_tag = RUS
+			original_tag = EUN
+		}
+		num_divisions > 50
 	}
-
 	abort = {
-		num_divisions < 130
+		num_divisions < 42
 	}
 
 	ai_strategy = {
 		type = equipment_stockpile_surplus_ratio
-		value = 35 # add this to default PRODUCTION_EQUIPMENT_SURPLUS_FACTOR
+		value = 15 # add this to default PRODUCTION_EQUIPMENT_SURPLUS_FACTOR
 	}
 }
 
@@ -1523,6 +1556,51 @@ default_produce_some_trucks_for_buffer = {
 	ai_strategy = {
 		type = equipment_production_min_factories_archetype
 		id = motorized_equipment
+		value = 1
+	}
+}
+
+default_produce_extra_trucks_for_conversion = {
+	enable = {
+		num_of_military_factories > 22
+		has_tech = utility_vehicle
+		has_equipment = { motorized_equipment < 3000 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = motorized_equipment
+		value = 2
+	}
+}
+
+default_produce_drones_for_conversion = {
+	enable = {
+		num_of_military_factories > 22
+		has_tech = fpv_drone1
+		has_equipment = { fpv_drone_equipment < 1000 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = fpv_drone_equipment
+		value = 1
+	}
+}
+
+default_produce_multicopters_for_conversion = {
+	enable = {
+		num_of_military_factories > 22
+		has_tech = multicopter
+		has_equipment = { multicopter_equipment < 250 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = multicopter_equipment
 		value = 1
 	}
 }
