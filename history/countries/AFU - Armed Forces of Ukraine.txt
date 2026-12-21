@@ -68,9 +68,6 @@ set_technology = {
 
 	basic_machine_tools = 1
 	electronic_mechanical_engineering = 1
-
-	basic_machine_tools = 1
-	electronic_mechanical_engineering = 1
 }
 
 if = {
@@ -83,12 +80,12 @@ if = {
 		parent_version = 0
 		model = AFU_main_battle_tank_entity
 		modules = {
-			loader_slot = manual_loading
 			main_armament_slot = tank_smoothbore_barrel_gen0
 			turret_type_slot = tank_two_man_turret
-			suspension_type_slot = tank_torsion_bar_suspension
-			armor_type_slot = tank_composite_armor_gen0
+			suspension_type_slot = tank_fcs_ir
+			armor_type_slot = tank_composite_armour_gen0
 			engine_type_slot = tank_diesel_engine_gen0
+			special_type_slot_1 = mbt_machine_gun
 		}
 		upgrades = {
 			tank_nsb_engine_upgrade = 1
@@ -99,17 +96,16 @@ if = {
 	create_equipment_variant = {
 		name = "BM 'Oplot'"
 		type = MBT_chassis_1
-		parent_version = 1
+		parent_version = 0
 		model = AFU_main_battle_tank_2_entity
 		modules = {
-			loader_slot = manual_loading
 			main_armament_slot = tank_smoothbore_barrel_gen1
 			turret_type_slot = tank_two_man_turret
-			suspension_type_slot = tank_torsion_bar_suspension
-			armor_type_slot = tank_composite_armor_gen0
-			engine_type_slot = tank_diesel_engine_gen0
-			special_type_slot_1 = reactive_armour
-			special_type_slot_2 = thermal_scope
+			suspension_type_slot = tank_fcs_thermal_1
+			armor_type_slot = tank_composite_armour_gen0
+			engine_type_slot = tank_diesel_engine_gen1
+			special_type_slot_1 = reactive_armour_2
+			special_type_slot_2 = soft_kill_aps
 		}
 		upgrades = {
 			tank_nsb_engine_upgrade = 1
@@ -125,10 +121,6 @@ if = {
 	set_technology = {
 		MBT0_chassis = 1
 		MBT1_chassis = 1
-		tank_diesel_engine_gen1 = 1
-		tank_steel_armor_gen1 = 1
-		tank_composite_armor_gen1 = 1
-		tank_rifled_barrel_gen1 = 1
 	}
 }
 
