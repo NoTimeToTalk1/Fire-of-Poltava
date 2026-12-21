@@ -58,14 +58,34 @@ shared_focus = {
 
 	completion_reward = {
 		KHA = {
-			all_unit_leader = {
-				add_temporary_buff_to_units = {
-					combat_offense = -0.15
-					combat_breakthrough = -0.15
-					org_damage_multiplier = 0.25
-					str_damage_multiplier = 0.25
-					cannot_retreat_while_attacking = 0.3
-					days = 60
+			random_owned_controlled_state = {
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+			}
+			random_owned_controlled_state = {
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+			}
+			random_owned_controlled_state = {
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+			}
+			random_owned_controlled_state = {
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+				}
+			}
+			random_owned_controlled_state = {
+				damage_building = {
+					type = arms_factory
+					damage = 1
 				}
 			}
 		}
@@ -791,12 +811,12 @@ shared_focus = {
 	completion_reward = {
 		add_war_support = 0.1
 		set_technology = {
-			tech_capellans_company = 1
+			afu_capellans_company = 1
 		}
 		add_units_to_division_template = {
 			template_name = "Special Regiment Azov"
 			support = {
-				capellans = 1
+				capellans = 0
 			}
 		}
 	}
@@ -2359,32 +2379,17 @@ shared_focus = {
 	prerequisite = { focus = AFU_special_decommunization_and_demilitarization_operation }
 
 	completion_reward = {
-		BVC = {
-			transfer_state = 1163
-			give_military_access = AFU
-			declare_war_on = {
-				target = BLR
-				type = annex_everything
-			}
-			add_ideas = AFU_fallen_pawn
-		}
 		AFU = {
 			declare_war_on = {
 				target = BLR
 				type = annex_everything
 			}
 			add_ideas = AFU_fallen_pawn
-			if = {
-				limit = {
-					is_in_faction = yes
-				}
-				add_to_faction = BVC
-			}
 		}
 		RUS = {
 			add_to_war = {
 				targeted_alliance = BLR
-				enemy = BVC
+				enemy = AFU
 				hostility_reason = asked_to_join
 			}
 		}

@@ -37,42 +37,42 @@ fop_admin_crisis_do_nothing = {
 }
 
 
-fop_desertion_accept = {
-	event_target:deserting_division = {
-		damage_unit = {
-			organization = 0.45
-			strength = 0.28
-		}
-	}
-	add_manpower = -60
-	add_war_support = -0.025
-}
-fop_try_stop_desertion = {
-	random_list = {
-		35 = {
-			modifier = {
-				add = agency_power
-				factor = 2.0
-			}
-			country_event = { id = fop_desertion.2 hours = 2 }
-		}
-		30 = {
-			modifier = {
-				add = agency_power
-				factor = 1.2
-			}
-			country_event = { id = fop_desertion.3 hours = 2 }
-		}
-		35 = {
-			modifier = {
-				factor = 1.7
-				subtract = agency_power
-				add = 12
-			}
-			country_event = { id = fop_desertion.4 hours = 2 }
-		}
-	}
-}
+#fop_desertion_accept = {
+	#event_target:deserting_division = {
+		#damage_unit = {
+			#organization = 0.45
+			#strength = 0.28
+		#}
+	#}
+	#add_manpower = -60
+	#add_war_support = -0.025
+#}
+#fop_try_stop_desertion = {
+	#random_list = {
+		#35 = {
+			#modifier = {
+				#add = agency_power
+				#factor = 2.0
+			#}
+			#country_event = { id = fop_desertion.2 hours = 2 }
+		#}
+		#30 = {
+			#modifier = {
+				#add = agency_power
+				#factor = 1.2
+			#}
+			#country_event = { id = fop_desertion.3 hours = 2 }
+		#}
+		#35 = {
+			#modifier = {
+				#factor = 1.7
+				#subtract = agency_power
+				#add = 12
+			#}
+			#country_event = { id = fop_desertion.4 hours = 2 }
+		#}
+	#}
+#}
 
 fop_select_terror_attack = {
 	random_list = {
@@ -483,16 +483,10 @@ fop_calculate_agency_power = {
         add_to_variable = { agency_power = op_bonus }
     }
     else = {
-        # Count special-forces divisions.
-        every_owned_division = {
-            limit = {
-                has_unit_category = category_special_forces
-            }
-            ROOT = {
-                add_to_variable = { agency_power = 10 }
-            }
-        }
-    }
+		ROOT = {
+			add_to_variable = { agency_power = 30 }
+		}
+	}
 
     clamp_variable = {
         var = agency_power
