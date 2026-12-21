@@ -1,12 +1,14 @@
 technologies = {
 
-	@1964 = 0
-	@1991 = 2
-	@2020 = 4
-	@2024 = 6
-	@2028 = 8
+	@1900 = 1
+	@1964 = 3
+	@1991 = 5
+	@2020 = 7
+	@2024 = 9
+	@2028 = 11
 
-	## MBT CHASSIS ##
+
+	## MBT CHASSIS (CHASSIS + TURRETS + BARRELS) ##
 
 	MBT0_chassis = {
 		enable_equipments = {
@@ -58,6 +60,8 @@ technologies = {
 			MBT_chassis_1
 		}
 		enable_equipment_modules = {
+			tank_rifled_barrel_gen1
+			tank_smoothbore_barrel_gen1
 			blow_out_panels
 		}
 
@@ -89,6 +93,8 @@ technologies = {
 			MBT_chassis_2
 		}
 		enable_equipment_modules = {
+			tank_rifled_barrel_gen2
+			tank_smoothbore_barrel_gen2
 			tank_bustle_autoloader_turret
 		}
 
@@ -150,6 +156,9 @@ technologies = {
 		enable_equipments = {
 			MBT_chassis_4
 		}
+		enable_equipment_modules = {
+			tank_smoothbore_barrel_gen3
+		}
 
 		research_cost = 3
 		start_year = 2028
@@ -171,13 +180,13 @@ technologies = {
 
 	## ENGINES ##
 
-	diesel_engine_tech1 = {
+	diesel_engine1 = {
 		enable_equipment_modules = {
 			tank_diesel_engine_gen1
 		}
 
 		path = {
-			leads_to_tech = diesel_engine_tech2
+			leads_to_tech = diesel_engine2
 			research_cost_coeff = 1
 		}
 
@@ -197,13 +206,13 @@ technologies = {
 		}
 	}
 
-	diesel_engine_tech2 = {
+	diesel_engine2 = {
 		enable_equipment_modules = {
 			tank_diesel_engine_gen2
 		}
 
 		path = {
-			leads_to_tech = diesel_engine_tech3
+			leads_to_tech = diesel_engine3
 			research_cost_coeff = 1
 		}
 
@@ -223,7 +232,7 @@ technologies = {
 		}
 	}
 
-	diesel_engine_tech3 = {
+	diesel_engine3 = {
 		enable_equipment_modules = {
 			tank_diesel_engine_gen3
 		}
@@ -244,13 +253,13 @@ technologies = {
 		}
 	}
 
-	gas_turbine_engine_tech1 = {
+	gas_turbine_engine1 = {
 		enable_equipment_modules = {
 			tank_gas_turbine_engine_gen1
 		}
 
 		path = {
-			leads_to_tech = gas_turbine_engine_tech2
+			leads_to_tech = gas_turbine_engine2
 			research_cost_coeff = 1
 		}
 
@@ -270,13 +279,13 @@ technologies = {
 		}
 	}
 
-	gas_turbine_engine_tech2 = {
+	gas_turbine_engine2 = {
 		enable_equipment_modules = {
 			tank_gas_turbine_engine_gen2
 		}
 
 		path = {
-			leads_to_tech = gas_turbine_engine_tech3
+			leads_to_tech = gas_turbine_engine3
 			research_cost_coeff = 1
 		}
 
@@ -296,7 +305,7 @@ technologies = {
 		}
 	}
 
-	gas_turbine_engine_tech3 = {
+	gas_turbine_engine3 = {
 		enable_equipment_modules = {
 			tank_gas_turbine_engine_gen3
 		}
@@ -317,7 +326,7 @@ technologies = {
 		}
 	}
 
-	hybrid_engine_tech1 = {
+	hybrid_engine = {
 		enable_equipment_modules = {
 			tank_hybrid_engine_gen1
 		}
@@ -338,9 +347,9 @@ technologies = {
 		}
 	}
 
-	## ARMOR ##
+	## ARMOUR ##
 
-	tank_steel_armor_tech1 = {
+	tank_steel_armor = {
 		enable_equipment_modules = {
 			tank_steel_armor_gen1
 		}
@@ -361,13 +370,13 @@ technologies = {
 		}
 	}
 
-	tank_composite_armor_tech1 = {
+	tank_composite_armor1 = {
 		enable_equipment_modules = {
 			tank_composite_armor_gen1
 		}
 
 		path = {
-			leads_to_tech = tank_composite_armor_tech2
+			leads_to_tech = tank_composite_armor2
 			research_cost_coeff = 1
 		}
 
@@ -387,7 +396,7 @@ technologies = {
 		}
 	}
 
-	tank_composite_armor_tech2 = {
+	tank_composite_armor2 = {
 		enable_equipment_modules = {
 			tank_composite_armor_gen2
 		}
@@ -408,212 +417,16 @@ technologies = {
 		}
 	}
 
-	## BARRELS ##
+	## SYSTEMS, FCS & PROTECTION ##
 
-	tank_rifled_barrel_tech1 = {
-		enable_equipment_modules = {
-			tank_rifled_barrel_gen1
-		}
-
-		path = {
-			leads_to_tech = tank_rifled_barrel_tech2
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
-		start_year = 1991
-		folder = {
-			name = nsb_armour_folder
-			position = { x = @1991 y = 0 }
-		}
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		categories = {
-			armor
-		}
-	}
-
-	tank_rifled_barrel_tech2 = {
-		enable_equipment_modules = {
-			tank_rifled_barrel_gen2
-		}
-
-		research_cost = 2
-		start_year = 2020
-		folder = {
-			name = nsb_armour_folder
-			position = { x = @2020 y = 0 }
-		}
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		categories = {
-			armor
-		}
-	}
-
-	tank_smoothbore_barrel_tech1 = {
-		enable_equipment_modules = {
-			tank_smoothbore_barrel_gen1
-		}
-
-		path = {
-			leads_to_tech = tank_smoothbore_barrel_tech2
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
-		start_year = 1991
-		folder = {
-			name = nsb_armour_folder
-			position = { x = @1991 y = 0 }
-		}
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		categories = {
-			armor
-		}
-	}
-
-	tank_smoothbore_barrel_tech2 = {
-		enable_equipment_modules = {
-			tank_smoothbore_barrel_gen2
-		}
-
-		path = {
-			leads_to_tech = tank_smoothbore_barrel_tech3
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 2020
-		folder = {
-			name = nsb_armour_folder
-			position = { x = @2020 y = 0 }
-		}
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		categories = {
-			armor
-		}
-	}
-
-	tank_smoothbore_barrel_tech3 = {
-		enable_equipment_modules = {
-			tank_smoothbore_barrel_gen3
-		}
-
-		research_cost = 2.5
-		start_year = 2028
-		folder = {
-			name = nsb_armour_folder
-			position = { x = @2028 y = 0 }
-		}
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		categories = {
-			armor
-		}
-	}
-
-	## FCS & OPTICS ##
-
-	tank_fcs_tech1 = {
+	tank_systems1 = {
 		enable_equipment_modules = {
 			tank_fcs_thermal_1
-		}
-
-		path = {
-			leads_to_tech = tank_fcs_tech2
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
-		start_year = 1991
-		folder = {
-			name = nsb_armour_folder
-			position = { x = @1991 y = 0 }
-		}
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		categories = {
-			armor
-		}
-	}
-
-	tank_fcs_tech2 = {
-		enable_equipment_modules = {
-			tank_fcs_hunter_killer
-		}
-
-		path = {
-			leads_to_tech = tank_fcs_tech3
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 2020
-		folder = {
-			name = nsb_armour_folder
-			position = { x = @2020 y = 0 }
-		}
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		categories = {
-			armor
-		}
-	}
-
-	tank_fcs_tech3 = {
-		enable_equipment_modules = {
-			tank_fcs_bms_ai
-		}
-
-		research_cost = 2.5
-		start_year = 2024
-		folder = {
-			name = nsb_armour_folder
-			position = { x = @2024 y = 0 }
-		}
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		categories = {
-			armor
-		}
-	}
-
-	## SPECIAL PROTECTION & WARFARE ##
-
-	tank_era_tech1 = {
-		enable_equipment_modules = {
 			reactive_armour_1
 		}
 
 		path = {
-			leads_to_tech = tank_era_tech2
+			leads_to_tech = tank_systems2
 			research_cost_coeff = 1
 		}
 
@@ -625,7 +438,7 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
 		}
 
 		categories = {
@@ -633,87 +446,21 @@ technologies = {
 		}
 	}
 
-	tank_era_tech2 = {
+	tank_systems2 = {
 		enable_equipment_modules = {
+			tank_fcs_hunter_killer
 			reactive_armour_2
-		}
-
-		research_cost = 2
-		start_year = 2020
-		folder = {
-			name = nsb_armour_folder
-			position = { x = @2020 y = 0 }
-		}
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		categories = {
-			armor
-		}
-	}
-
-	tank_antidrone_tech1 = {
-		enable_equipment_modules = {
 			mangal_cope_cage
 			tsar_mangal_barn
-		}
-
-		path = {
-			leads_to_tech = tank_ew_tech1
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1
-		start_year = 2020
-		folder = {
-			name = nsb_armour_folder
-			position = { x = @2020 y = 0 }
-		}
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		categories = {
-			armor
-		}
-	}
-
-	tank_ew_tech1 = {
-		enable_equipment_modules = {
-			tank_ew_system
-			mbt_rcws
-		}
-
-		research_cost = 2
-		start_year = 2024
-		folder = {
-			name = nsb_armour_folder
-			position = { x = @2024 y = 0 }
-		}
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		categories = {
-			armor
-		}
-	}
-
-	tank_aps_tech1 = {
-		enable_equipment_modules = {
 			soft_kill_aps
 		}
 
 		path = {
-			leads_to_tech = tank_aps_tech2
+			leads_to_tech = tank_systems3
 			research_cost_coeff = 1
 		}
 
-		research_cost = 1.5
+		research_cost = 2
 		start_year = 2020
 		folder = {
 			name = nsb_armour_folder
@@ -721,7 +468,7 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
 		}
 
 		categories = {
@@ -729,8 +476,11 @@ technologies = {
 		}
 	}
 
-	tank_aps_tech2 = {
+	tank_systems3 = {
 		enable_equipment_modules = {
+			tank_fcs_bms_ai
+			tank_ew_system
+			mbt_rcws
 			hard_kill_aps
 		}
 
@@ -742,7 +492,7 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
 		}
 
 		categories = {
@@ -781,7 +531,7 @@ technologies = {
 		start_year = 1900
 		folder = {
 			name = nsb_armour_folder
-			position = { x = @1964 y = 0 }
+			position = { x = @1900 y = 0 }
 		}
 
 		ai_will_do = {
@@ -1162,7 +912,7 @@ technologies = {
 		start_year = 1900
 		folder = {
 			name = nsb_armour_folder
-			position = { x = @1964 y = 0 }
+			position = { x = @1900 y = 0 }
 		}
 
 		ai_will_do = {
