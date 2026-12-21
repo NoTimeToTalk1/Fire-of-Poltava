@@ -1,11 +1,11 @@
 technologies = {
 
 	@1900 = 1
-	@1964 = 3
-	@1991 = 5
-	@2020 = 7
-	@2024 = 9
-	@2028 = 11
+	@ac = 2
+	@1991 = 3
+	@2020 = 5
+	@2024 = 7
+	@2028 = 9
 
 
 	## MBT CHASSIS (CHASSIS + TURRETS + BARRELS) ##
@@ -23,8 +23,8 @@ technologies = {
 			tank_rifled_barrel_gen0
 			tank_smoothbore_barrel_gen0
 			tank_diesel_engine_gen0
-			tank_steel_armor_gen0
-			tank_composite_armor_gen0
+			tank_steel_armour_gen0
+			tank_composite_armour_gen0
 			tank_fcs_ir
 			mbt_machine_gun
 			smoke_launcher
@@ -38,14 +38,18 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1964
+		start_year = 1991
 		folder = {
 			name = nsb_armour_folder
-			position = { x = @1964 y = 0 }
+			position = { x = @1991 y = 0 }
 		}
 
 		ai_will_do = {
 			factor = 2
+			modifier = {
+				factor = 2
+				num_of_military_factories > 8
+			}
 		}
 
 		categories = {
@@ -79,6 +83,14 @@ technologies = {
 
 		ai_will_do = {
 			factor = 2
+			modifier = {
+				factor = 2
+				num_of_military_factories > 10
+			}
+			modifier = {
+				factor = 2
+				date > "2020.1.1"
+			}
 		}
 
 		categories = {
@@ -111,7 +123,19 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 2
+			factor = 1.5
+			modifier = {
+				factor = 2
+				num_of_military_factories > 15
+			}
+			modifier = {
+				factor = 2
+				date > "2020.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2022.1.1"
+			}
 		}
 
 		categories = {
@@ -142,7 +166,19 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 2
+			factor = 1.5
+			modifier = {
+				factor = 2
+				num_of_military_factories > 20
+			}
+			modifier = {
+				factor = 2
+				date > "2024.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2025.1.1"
+			}
 		}
 
 		categories = {
@@ -168,7 +204,19 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 2
+			factor = 1.5
+			modifier = {
+				factor = 2
+				num_of_military_factories > 25
+			}
+			modifier = {
+				factor = 2
+				date > "2028.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2029.1.1"
+			}
 		}
 
 		categories = {
@@ -198,7 +246,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+			modifier = {
+				factor = 0.2
+				NOT = { has_tech = MBT0_chassis }
+			}
+			modifier = {
+				factor = 2
+				date > "2020.1.1"
+			}
 		}
 
 		categories = {
@@ -224,7 +280,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+			modifier = {
+				factor = 2
+				date > "2020.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2022.1.1"
+			}
 		}
 
 		categories = {
@@ -245,7 +309,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+			modifier = {
+				factor = 2
+				date > "2024.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2026.1.1"
+			}
 		}
 
 		categories = {
@@ -271,7 +343,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 0.8
+			modifier = {
+				factor = 0.2
+				NOT = { has_tech = MBT1_chassis }
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 15
+			}
 		}
 
 		categories = {
@@ -297,7 +377,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 0.8
+			modifier = {
+				factor = 2
+				date > "2020.1.1"
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 20
+			}
 		}
 
 		categories = {
@@ -318,7 +406,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 0.8
+			modifier = {
+				factor = 2
+				date > "2024.1.1"
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 25
+			}
 		}
 
 		categories = {
@@ -339,7 +435,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 0.5
+			modifier = {
+				factor = 2
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 2
+				date > "2028.1.1"
+			}
 		}
 
 		categories = {
@@ -349,9 +453,9 @@ technologies = {
 
 	## ARMOUR ##
 
-	tank_steel_armor = {
+	tank_steel_armour = {
 		enable_equipment_modules = {
-			tank_steel_armor_gen1
+			tank_steel_armour_gen1
 		}
 
 		research_cost = 1.5
@@ -362,7 +466,11 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 0.8
+			modifier = {
+				factor = 0.2
+				NOT = { has_tech = MBT0_chassis }
+			}
 		}
 
 		categories = {
@@ -370,13 +478,13 @@ technologies = {
 		}
 	}
 
-	tank_composite_armor1 = {
+	tank_composite_armour1 = {
 		enable_equipment_modules = {
-			tank_composite_armor_gen1
+			tank_composite_armour_gen1
 		}
 
 		path = {
-			leads_to_tech = tank_composite_armor2
+			leads_to_tech = tank_composite_armour2
 			research_cost_coeff = 1
 		}
 
@@ -388,7 +496,19 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+			modifier = {
+				factor = 0.2
+				NOT = { has_tech = MBT1_chassis }
+			}
+			modifier = {
+				factor = 2
+				date > "2020.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2022.1.1"
+			}
 		}
 
 		categories = {
@@ -396,9 +516,9 @@ technologies = {
 		}
 	}
 
-	tank_composite_armor2 = {
+	tank_composite_armour2 = {
 		enable_equipment_modules = {
-			tank_composite_armor_gen2
+			tank_composite_armour_gen2
 		}
 
 		research_cost = 2.5
@@ -409,7 +529,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+			modifier = {
+				factor = 2
+				date > "2024.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2026.1.1"
+			}
 		}
 
 		categories = {
@@ -439,6 +567,14 @@ technologies = {
 
 		ai_will_do = {
 			factor = 2
+			modifier = {
+				factor = 0.2
+				NOT = { has_tech = MBT0_chassis }
+			}
+			modifier = {
+				factor = 2
+				date > "2020.1.1"
+			}
 		}
 
 		categories = {
@@ -469,6 +605,14 @@ technologies = {
 
 		ai_will_do = {
 			factor = 2
+			modifier = {
+				factor = 2
+				date > "2020.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2022.1.1"
+			}
 		}
 
 		categories = {
@@ -493,6 +637,14 @@ technologies = {
 
 		ai_will_do = {
 			factor = 2
+			modifier = {
+				factor = 2
+				date > "2024.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2026.1.1"
+			}
 		}
 
 		categories = {
@@ -507,10 +659,6 @@ technologies = {
 		enable_equipments = {
 			motorized_equipment_0
 		}
-
-		#enable_equipment_modules = {
-		#	tank_wheeled_suspension
-		#}
 
 		enable_subunits = {
 			motorized
@@ -603,7 +751,7 @@ technologies = {
 		}
 
 		path = {
-			leads_to_tech = utility_vehicle3
+			leads_to_tech = NSB_utility_vehicle3
 			research_cost_coeff = 1
 		}
 
@@ -733,7 +881,7 @@ technologies = {
 		}
 
 		path = {
-			leads_to_tech = armored_car2
+			leads_to_tech = NSB_armored_car2
 			research_cost_coeff = 1
 		}
 
@@ -741,7 +889,7 @@ technologies = {
 		start_year = 1991
 		folder = {
 			name = nsb_armour_folder
-			position = { x = @1991 y = 4 }
+			position = { x = @ac y = 4 }
 		}
 
 		ai_will_do = {
@@ -774,7 +922,7 @@ technologies = {
 		}
 
 		path = {
-			leads_to_tech = armored_car3
+			leads_to_tech = NSB_armored_car3
 			research_cost_coeff = 1
 		}
 
@@ -808,14 +956,14 @@ technologies = {
 		}
 	}
 
-	NSB_armored_car3_nsb = {
+	NSB_armored_car3 = {
 
 		enable_equipments = {
 			armored_car_equipment_3
 		}
 
 		path = {
-			leads_to_tech = armored_car4
+			leads_to_tech = NSB_armored_car4
 			research_cost_coeff = 1
 		}
 
@@ -946,7 +1094,11 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+			modifier = {
+				factor = 2
+				date > "2020.1.1"
+			}
 		}
 
 		categories = {
@@ -975,7 +1127,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+			modifier = {
+				factor = 2
+				date > "2020.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2022.1.1"
+			}
 		}
 
 		categories = {
@@ -1004,7 +1164,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+			modifier = {
+				factor = 2
+				date > "2024.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2026.1.1"
+			}
 		}
 
 		categories = {
@@ -1028,7 +1196,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+			modifier = {
+				factor = 2
+				date > "2028.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2030.1.1"
+			}
 		}
 
 		categories = {
@@ -1059,7 +1235,11 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+			modifier = {
+				factor = 2
+				date > "2020.1.1"
+			}
 		}
 
 		categories = {
@@ -1088,7 +1268,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+			modifier = {
+				factor = 2
+				date > "2020.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2022.1.1"
+			}
 		}
 
 		categories = {
@@ -1117,7 +1305,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+			modifier = {
+				factor = 2
+				date > "2024.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2026.1.1"
+			}
 		}
 
 		categories = {
@@ -1141,7 +1337,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+			modifier = {
+				factor = 2
+				date > "2028.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2030.1.1"
+			}
 		}
 
 		categories = {

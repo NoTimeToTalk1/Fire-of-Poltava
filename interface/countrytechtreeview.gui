@@ -657,7 +657,7 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "nsb_armour_folder"
-			position = { x = 0 y = -150 }
+			position = { x = 0 y = 45 }
 			size = { width = 100%% height = 100%% }
 			margin = { top = 13 left = 13 bottom = 24 right = 25 }
 			drag_scroll = { left middle }
@@ -676,7 +676,7 @@ guiTypes = {
 				clipping = no
 
 				size = {
-					width = 3200 height = 900
+					width = 1860 height = 900
 					min = { width = 100%% height = 100%% }
 				}
 
@@ -700,7 +700,19 @@ guiTypes = {
 
 					instantTextBoxType = {
 						name = "armour_year1"
-						position = { x = 0 y = 160 }
+						position = { x = 0 y = 5 }
+						textureFile = ""
+						font = "hoi_36header"
+						borderSize = { x = 0 y = 0 }
+						text = "1900"
+						maxWidth = 80
+						maxHeight = 32
+						format = left
+						Orientation = "UPPER_LEFT"
+					}
+					instantTextBoxType = {
+						name = "armour_year2"
+						position = { x = 0 y = 145 }
 						textureFile = ""
 						font = "hoi_36header"
 						borderSize = { x = 0 y = 0 }
@@ -711,20 +723,8 @@ guiTypes = {
 						Orientation = "UPPER_LEFT"
 					}
 					instantTextBoxType = {
-						name = "armour_year2"
-						position = { x = 0 y = 300 }
-						textureFile = ""
-						font = "hoi_36header"
-						borderSize = { x = 0 y = 0 }
-						text = "1991"
-						maxWidth = 80
-						maxHeight = 32
-						format = left
-						Orientation = "UPPER_LEFT"
-					}
-					instantTextBoxType = {
 						name = "armour_year3"
-						position = { x = 0 y = 440 }
+						position = { x = 0 y = 285 }
 						textureFile = ""
 						font = "hoi_36header"
 						borderSize = { x = 0 y = 0 }
@@ -736,7 +736,7 @@ guiTypes = {
 					}
 					instantTextBoxType = {
 						name = "armour_year4"
-						position = { x = 0 y = 580 }
+						position = { x = 0 y = 425 }
 						textureFile = ""
 						font = "hoi_36header"
 						borderSize = { x = 0 y = 0 }
@@ -748,7 +748,7 @@ guiTypes = {
 					}
 					instantTextBoxType = {
 						name = "armour_year5"
-						position = { x = 0 y = 720 }
+						position = { x = 0 y = 565 }
 						textureFile = ""
 						font = "hoi_36header"
 						borderSize = { x = 0 y = 0 }
@@ -760,7 +760,7 @@ guiTypes = {
 					}
 					#instantTextBoxType = {
 					#	name = "armour_year6"
-					#	position = { x = 0 y = 860 }
+					#	position = { x = 0 y = 705 }
 					#	textureFile = ""
 					#	font = "hoi_36header"
 					#	borderSize = { x = 0 y = 0 }
@@ -772,11 +772,11 @@ guiTypes = {
 					#}
 					#instantTextBoxType = {
 					#	name = "armour_year7"
-					#	position = { x = 0 y = 1000 }
+					#	position = { x = 0 y = 845 }
 					#	textureFile = ""
 					#	font = "hoi_36header"
 					#	borderSize = { x = 0 y = 0 }
-					#	text = "2028"
+					#	text = "2032"
 					#	maxWidth = 80
 					#	maxHeight = 32
 					#	format = left
@@ -793,44 +793,33 @@ guiTypes = {
 				origo = upper_left
 
 				instantTextBoxType = {
-					name = "armour_subtitle_MBT"
-					position = { x = 170 y = 50 }
-					font = "hoi_33"
-					borderSize = { x = 0 y = 0 }
-					text = "Main Battle Tank"
-					maxWidth = 150
-					maxHeight = 62
-					format = left
-					Orientation = "UPPER_LEFT"
-				}
-				instantTextBoxType = {
 					name = "armour_subtitle_UV"
-					position = { x = 440 y = 50 }
+					position = { x = 95 y = 50 }
 					font = "hoi_33"
 					borderSize = { x = 0 y = 0 }
-					text = "Utility Vehicle"
-					maxWidth = 150
+					text = "ARMOUR_TITLE_UV"
+					maxWidth = 200
 					maxHeight = 62
 					format = left
 					Orientation = "UPPER_LEFT"
 				}
 				instantTextBoxType = {
 					name = "armour_subtitle_AC"
-					position = { x = 720 y = 50 }
+					position = { x = 320 y = 160 }
 					font = "hoi_33"
 					borderSize = { x = 0 y = 0 }
-					text = "Armoured Car"
-					maxWidth = 150
+					text = "ARMOUR_TITLE_AC"
+					maxWidth = 200
 					maxHeight = 62
 					format = left
 					Orientation = "UPPER_LEFT"
 				}
 				instantTextBoxType = {
 					name = "armour_subtitle_APC"
-					position = { x = 980 y = 50 }
+					position = { x = 540 y = 160 }
 					font = "hoi_33"
 					borderSize = { x = 0 y = 0 }
-					text = "Armoured Personnel Carrier"
+					text = "ARMOUR_TITLE_APC"
 					maxWidth = 200
 					maxHeight = 62
 					format = left
@@ -838,10 +827,21 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "armour_subtitle_IFV"
-					position = { x = 1280 y = 50 }
+					position = { x = 880 y = 160 }
 					font = "hoi_33"
 					borderSize = { x = 0 y = 0 }
-					text = "Infantry Fighting Vehicle"
+					text = "ARMOUR_TITLE_IFV"
+					maxWidth = 200
+					maxHeight = 62
+					format = left
+					Orientation = "UPPER_LEFT"
+				}
+				instantTextBoxType = {
+					name = "armour_subtitle_MBT"
+					position = { x = 1060 y = 160 }
+					font = "hoi_33"
+					borderSize = { x = 0 y = 0 }
+					text = "ARMOUR_TITLE_MBT"
 					maxWidth = 200
 					maxHeight = 62
 					format = left
@@ -849,33 +849,33 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "armour_subtitle_engine"
-					position = { x = 1570 y = 50 }
+					position = { x = 1360 y = 660 }
 					font = "hoi_33"
 					borderSize = { x = 0 y = 0 }
-					text = "Engines"
-					maxWidth = 150
+					text = "ARMOUR_TITLE_ENGINE"
+					maxWidth = 200
 					maxHeight = 62
 					format = left
 					Orientation = "UPPER_LEFT"
 				}
 				instantTextBoxType = {
 					name = "armour_subtitle_armour"
-					position = { x = 1915 y = 50 }
+					position = { x = 1585 y = 160 }
 					font = "hoi_33"
 					borderSize = { x = 0 y = 0 }
-					text = "Armour"
-					maxWidth = 150
+					text = "ARMOUR_TITLE_ARMOUR"
+					maxWidth = 200
 					maxHeight = 62
 					format = left
 					Orientation = "UPPER_LEFT"
 				}
 				instantTextBoxType = {
-					name = "armour_subtitle_barrels"
-					position = { x = 2215 y = 50 }
+					name = "armour_subtitle_system"
+					position = { x = 1720 y = 160 }
 					font = "hoi_33"
 					borderSize = { x = 0 y = 0 }
-					text = "Barrels"
-					maxWidth = 150
+					text = "ARMOUR_TITLE_SYSTEM"
+					maxWidth = 200
 					maxHeight = 62
 					format = left
 					Orientation = "UPPER_LEFT"
@@ -884,69 +884,69 @@ guiTypes = {
 
 			gridboxtype = {
 				name = "NSB_utility_vehicle_tree"
-				position = { x = 650 y = 175 }
-				size = { width = 80% height = 80% }
-				slotsize = { width = 70 height = 70 }
+				position = { x = 200 y = 0 }
+				size = { width = 200 height = 200 }
+				slotsize = { width = 55 height = 70 }
 				format = "LEFT"
 			}
 			gridboxtype = {
 				name = "NSB_AFV_tree"
-				position = { x = 1200 y = 175 }
-				size = { width = 80% height = 80% }
-				slotsize = { width = 70 height = 70 }
+				position = { x = 785 y = 0 }
+				size = { width = 200 height = 200 }
+				slotsize = { width = 55 height = 70 }
 				format = "LEFT"
 			}
 
 			gridboxtype = {
 				name = "MBT0_chassis_tree"
-				position = { x = 250 y = 175 }
-				size = { width = 80% height = 80% }
-				slotsize = { width = 70 height = 70 }
+				position = { x = 1150 y = 0 }
+				size = { width = 200 height = 200 }
+				slotsize = { width = 55 height = 70 }
 				format = "LEFT"
 			}
 
 			gridboxtype = {
-				name = "diesel_engine_tech1_tree"
-				position = { x = 1550 y = 175 }
-				size = { width = 80% height = 80% }
-				slotsize = { width = 70 height = 70 }
+				name = "diesel_engine1_tree"
+				position = { x = 1350 y = 0 }
+				size = { width = 200 height = 200 }
+				slotsize = { width = 55 height = 70 }
 				format = "LEFT"
 			}
 			gridboxtype = {
-				name = "gas_turbine_engine_tech1_tree"
-				position = { x = 1650 y = 175 }
-				size = { width = 80% height = 80% }
-				slotsize = { width = 70 height = 70 }
+				name = "hybrid_engine_tree"
+				position = { x = 1425 y = 0 }
+				size = { width = 200 height = 200 }
+				slotsize = { width = 55 height = 70 }
 				format = "LEFT"
 			}
 			gridboxtype = {
-				name = "hybrid_engine_tech1_tree"
-				position = { x = 1750 y = 175 }
-				size = { width = 80% height = 80% }
-				slotsize = { width = 70 height = 70 }
-				format = "LEFT"
-			}
-
-			gridboxtype = {
-				name = "tank_steel_armor_tech1_tree"
-				position = { x = 1950 y = 175 }
-				size = { width = 80% height = 80% }
-				slotsize = { width = 70 height = 70 }
-				format = "LEFT"
-			}
-			gridboxtype = {
-				name = "tank_composite_armor_tech1_tree"
-				position = { x = 2050 y = 175 }
-				size = { width = 80% height = 80% }
-				slotsize = { width = 70 height = 70 }
+				name = "gas_turbine_engine1_tree"
+				position = { x = 1500 y = 0 }
+				size = { width = 200 height = 200 }
+				slotsize = { width = 55 height = 70 }
 				format = "LEFT"
 			}
 
 			gridboxtype = {
-				name = "tank_systems_tech1_tree"
-				position = { x = 2250 y = 175 }
-				size = { width = 80% height = 80% }
-				slotsize = { width = 70 height = 70 }
+				name = "tank_steel_armour_tree"
+				position = { x = 1650 y = 0 }
+				size = { width = 200 height = 200 }
+				slotsize = { width = 55 height = 70 }
+				format = "LEFT"
+			}
+			gridboxtype = {
+				name = "tank_composite_armour1_tree"
+				position = { x = 1650 y = 0 }
+				size = { width = 200 height = 200 }
+				slotsize = { width = 55 height = 70 }
+				format = "LEFT"
+			}
+
+			gridboxtype = {
+				name = "tank_systems1_tree"
+				position = { x = 1800 y = 0 }
+				size = { width = 70 height = 200 }
+				slotsize = { width = 55 height = 70 }
 				format = "LEFT"
 			}
 		}
