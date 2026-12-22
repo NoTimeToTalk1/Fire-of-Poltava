@@ -1,7 +1,7 @@
 #####-------------------------------------------------------> Modified by NoTimeToTalk
 
 technologies = {
-	
+
 	@1900 = 0
 	@1991 = 2
 	@2019 = 6
@@ -21,11 +21,11 @@ technologies = {
 		}
 
 		path = {
-			leads_to_tech = tech_engineers
+			leads_to_tech = tech_recon
 			research_cost_coeff = 1
 		}
 		path = {
-			leads_to_tech = tech_recon
+			leads_to_tech = tech_engineers
 			research_cost_coeff = 1
 		}
 		path = {
@@ -37,17 +37,17 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		path = {
-			leads_to_tech = tech_military_police
+			leads_to_tech = tech_maintenance_company
 			research_cost_coeff = 1
 		}
 		path = {
 			leads_to_tech = tech_signal_company
 			research_cost_coeff = 1
 		}
-		path = {
-			leads_to_tech = tech_maintenance_company
-			research_cost_coeff = 1
-		}
+		#path = {
+		#	leads_to_tech = tech_military_police
+		#	research_cost_coeff = 1
+		#}
 
 		research_cost = 1.0
 		start_year = 1991
@@ -78,14 +78,19 @@ technologies = {
 		}
 	}
 
-	tech_engineers = {
+	tech_recon = {
 
 		enable_subunits = {
-			engineer
+			recon
+			mot_recon
+			AC_recon
+			IFV_recon
+			#drone_recon
+			#helicopter_recon
 		}
 
 		path = {
-			leads_to_tech = tech_engineers2
+			leads_to_tech = tech_recon2
 			research_cost_coeff = 1
 		}
 
@@ -97,8 +102,231 @@ technologies = {
 		}
 
 		categories = {
+			recon_tech
 			support_tech
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 2
+				num_of_military_factories > 25
+			}
+			modifier = {
+				factor = 1.2
+				date > "2020.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2021.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2022.1.1"
+			}
+			modifier = {
+				factor = 10
+				date > "2023.1.1"
+			}
+		}
+	}
+
+	tech_recon2 = {
+
+		#category_recon = {
+		#	recon = 2
+		#}
+		recon = {
+			recon = 2
+		}
+		mot_recon = {
+			recon = 2.5
+		}
+		AC_recon = {
+			recon = 3
+		}
+		IFV_recon = {
+			recon = 2.5
+		}
+		drone_recon = {
+			recon = 2
+		}
+		helicopter_recon = {
+			recon = 2
+		}
+
+		path = {
+			leads_to_tech = tech_recon3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2022
+		folder = {
+			name = support_folder
+			position = { x = 0 y = @2022 }
+		}
+
+		categories = {
+			recon_tech
+			support_tech
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.2
+				date > "2023.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2024.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2025.1.1"
+			}
+		}
+	}
+
+	tech_recon3 = {
+
+		#category_recon = {
+		#	recon = 2
+		#}
+		recon = {
+			recon = 2
+		}
+		mot_recon = {
+			recon = 2.5
+		}
+		AC_recon = {
+			recon = 3
+		}
+		IFV_recon = {
+			recon = 2.5
+		}
+		drone_recon = {
+			recon = 2
+		}
+		helicopter_recon = {
+			recon = 2
+		}
+
+		path = {
+			leads_to_tech = tech_recon4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2025
+		folder = {
+			name = support_folder
+			position = { x = 0 y = @2025 }
+		}
+
+		categories = {
+			recon_tech
+			support_tech
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.2
+				date > "2026.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2027.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	tech_recon4 = {
+
+		#category_recon = {
+		#	recon = 2
+		#}
+		recon = {
+			recon = 2
+		}
+		mot_recon = {
+			recon = 2.5
+		}
+		AC_recon = {
+			recon = 3
+		}
+		IFV_recon = {
+			recon = 2.5
+		}
+		drone_recon = {
+			recon = 2
+		}
+		helicopter_recon = {
+			recon = 2
+		}
+
+		research_cost = 2
+		start_year = 2028
+		folder = {
+			name = support_folder
+			position = { x = 0 y = @2028 }
+		}
+
+		categories = {
+			recon_tech
+			support_tech
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.2
+				date > "2028.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2029.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2030.1.1"
+			}
+		}
+	}
+
+	tech_engineers = {
+
+		enable_subunits = {
+			engineer
+			armored_engineer
+			assault_engineer
+		}
+
+		path = {
+			leads_to_tech = tech_engineers2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.25
+		start_year = 2019
+		folder = {
+			name = support_folder
+			position = { x = 2 y = @2019 }
+		}
+
+		categories = {
 			engineers_tech
+			support_tech
 		}
 
 		ai_will_do = {
@@ -106,7 +334,7 @@ technologies = {
 
 			modifier = {
 				factor = 2
-				OR = { is_major = yes num_of_military_factories > 59 }
+				num_of_military_factories > 25
 			}
 			modifier = {
 				factor = 1.2
@@ -141,6 +369,25 @@ technologies = {
 				attack = 0.1
 			}
 		}
+		armored_engineer = {
+			entrenchment = 1
+			battalion_mult = {
+				category = category_all_armor
+				entrenchment = 0.10
+				add = yes
+			}
+			fort = {
+				defence = 0.05
+				attack = 0.1
+			}
+		}
+		assault_engineer = {
+			entrenchment = 1
+			fort = {
+				defence = 0.05
+				attack = 0.15
+			}
+		}
 
 		path = {
 			leads_to_tech = tech_engineers3
@@ -151,12 +398,12 @@ technologies = {
 		start_year = 2022
 		folder = {
 			name = support_folder
-			position = { x = 0 y = @2022 }
+			position = { x = 2 y = @2022 }
 		}
 
 		categories = {
-			support_tech
 			engineers_tech
+			support_tech
 		}
 
 		ai_will_do = {
@@ -199,6 +446,41 @@ technologies = {
 				attack = 0.05
 			}
 		}
+		armored_engineer = {
+			entrenchment = 1
+			battalion_mult = {
+				category = category_all_armor
+				entrenchment = 0.10
+				add = yes
+			}
+			river = {
+				attack = 0.1
+				defence = 0.05
+			}
+			fort = {
+				defence = 0.05
+				attack = 0.05
+			}
+			urban = {
+				defence = 0.05
+				attack = 0.05
+			}
+		}
+		assault_engineer = {
+			entrenchment = 1
+			river = {
+				attack = 0.1
+				defence = 0.05
+			}
+			fort = {
+				defence = 0.05
+				attack = 0.1
+			}
+			urban = {
+				defence = 0.05
+				attack = 0.1
+			}
+		}
 
 		path = {
 			leads_to_tech = tech_engineers4
@@ -209,12 +491,12 @@ technologies = {
 		start_year = 2025
 		folder = {
 			name = support_folder
-			position = { x = 0 y = @2025 }
+			position = { x = 2 y = @2025 }
 		}
 
 		categories = {
-			support_tech
 			engineers_tech
+			support_tech
 		}
 
 		ai_will_do = {
@@ -257,17 +539,52 @@ technologies = {
 				attack = 0.1
 			}
 		}
+		armored_engineer = {
+			entrenchment = 2
+			battalion_mult = {
+				category = category_all_armor
+				entrenchment = 0.10
+				add = yes
+			}
+			river = {
+				attack = 0.1
+				defence = 0.05
+			}
+			fort = {
+				defence = 0.05
+				attack = 0.05
+			}
+			urban = {
+				defence = 0.1
+				attack = 0.1
+			}
+		}
+		assault_engineer = {
+			entrenchment = 1
+			river = {
+				attack = 0.1
+				defence = 0.05
+			}
+			fort = {
+				defence = 0.05
+				attack = 0.1
+			}
+			urban = {
+				defence = 0.05
+				attack = 0.15
+			}
+		}
 
 		research_cost = 2
 		start_year = 2028
 		folder = {
 			name = support_folder
-			position = { x = 0 y = @2028 }
+			position = { x = 2 y = @2028 }
 		}
 
 		categories = {
-			support_tech
 			engineers_tech
+			support_tech
 		}
 
 		ai_will_do = {
@@ -288,220 +605,19 @@ technologies = {
 		}
 	}
 
-	tech_recon = {
+	tech_field_hospital = {
+
+		dependencies = {
+			utility_vehicle1 = 1
+		}
 
 		enable_subunits = {
-			recon
-			mot_recon
-			AC_recon
-			IFV_recon
+			field_hospital
+			#helicopter_field_hospital
 		}
 
 		path = {
-			leads_to_tech = tech_recon2
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.25
-		start_year = 2019
-		folder = {
-			name = support_folder
-			position = { x = 2 y = @2019 }
-		}
-
-		categories = {
-			support_tech
-			recon_tech
-		}
-
-		ai_will_do = {
-			factor = 1.5
-
-			modifier = {
-				factor = 2
-				OR = { is_major = yes num_of_military_factories > 59 }
-			}
-			modifier = {
-				factor = 1.2
-				date > "2020.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2021.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2022.1.1"
-			}
-			modifier = {
-				factor = 10
-				date > "2023.1.1"
-			}
-		}
-	}
-
-	tech_recon2 = {
-
-		#category_recon = {
-		#	recon = 2
-		#}
-		recon = {
-			recon = 2
-		}
-		mot_recon = {
-			recon = 2.5
-		}
-		AC_recon = {
-			recon = 3
-		}
-		IFV_recon = {
-			recon = 2.5
-		}
-
-		path = {
-			leads_to_tech = tech_recon3
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
-		start_year = 2022
-		folder = {
-			name = support_folder
-			position = { x = 2 y = @2022 }
-		}
-
-		categories = {
-			support_tech
-			recon_tech
-		}
-
-		ai_will_do = {
-			factor = 1.5
-
-			modifier = {
-				factor = 1.2
-				date > "2023.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2024.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2025.1.1"
-			}
-		}
-	}
-
-	tech_recon3 = {
-
-		#category_recon = {
-		#	recon = 2
-		#}
-		recon = {
-			recon = 2
-		}
-		mot_recon = {
-			recon = 2.5
-		}
-		AC_recon = {
-			recon = 3
-		}
-		IFV_recon = {
-			recon = 2.5
-		}
-
-		path = {
-			leads_to_tech = tech_recon4
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 2025
-		folder = {
-			name = support_folder
-			position = { x = 2 y = @2025 }
-		}
-
-		categories = {
-			support_tech
-			recon_tech
-		}
-
-		ai_will_do = {
-			factor = 1.5
-
-			modifier = {
-				factor = 1.2
-				date > "2026.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2027.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2028.1.1"
-			}
-		}
-	}
-
-	tech_recon4 = {
-
-		#category_recon = {
-		#	recon = 2
-		#}
-		recon = {
-			recon = 2
-		}
-		mot_recon = {
-			recon = 2.5
-		}
-		AC_recon = {
-			recon = 3
-		}
-		IFV_recon = {
-			recon = 2.5
-		}
-
-		research_cost = 2
-		start_year = 2028
-		folder = {
-			name = support_folder
-			position = { x = 2 y = @2028 }
-		}
-
-		categories = {
-			support_tech
-			recon_tech
-		}
-
-		ai_will_do = {
-			factor = 1.5
-
-			modifier = {
-				factor = 1.2
-				date > "2028.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2029.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2030.1.1"
-			}
-		}
-	}
-
-	tech_military_police = {
-
-		enable_subunits = {
-			military_police
-		}
-
-		path = {
-			leads_to_tech = tech_military_police2
+			leads_to_tech = tech_field_hospital2
 			research_cost_coeff = 1
 		}
 
@@ -513,341 +629,24 @@ technologies = {
 		}
 
 		categories = {
-			support_tech
-			military_police_tech
-		}
-
-		ai_will_do = {
-			factor = 0.75
-			###MAYBE ADD LAWS DEPENDANCY LIKE THE MORE TOTALITARIAN POLICE THE MORE WANNABILITY TO DO THIS TECH
-			modifier = {
-				factor = 5
-				tag = KHA
-			}
-			modifier = {
-				factor = 5
-				has_war = yes
-			}
-			modifier = {
-				factor = 3
-				check_variable = { occupied_countries^num > 0 }
-			}
-			modifier = {
-				factor = 2
-				check_variable = { occupied_countries^num > 1 }
-			}
-		}
-	}
-
-	tech_military_police2 = {
-
-		military_police = {
-			suppression_factor = 0.1
-		}
-
-		path = {
-			leads_to_tech = tech_military_police3
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
-		start_year = 2022
-		folder = {
-			name = support_folder
-			position = { x = 4 y = @2022 }
-		}
-
-		categories = {
-			support_tech
-			military_police_tech
-		}
-
-		ai_will_do = {
-			factor = 0.75
-
-			modifier = {
-				factor = 3
-				check_variable = { occupied_countries^num > 0 }
-			}
-			modifier = {
-				factor = 2
-				check_variable = { occupied_countries^num > 1 }
-			}
-		}
-	}
-
-	tech_military_police3 = {
-
-		military_police = {
-			suppression_factor = 0.1
-		}
-
-		path = {
-			leads_to_tech = tech_military_police4
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 2025
-		folder = {
-			name = support_folder
-			position = { x = 4 y = @2025 }
-		}
-
-		categories = {
-			support_tech
-			military_police_tech
-		}
-
-		ai_will_do = {
-			factor = 0.75
-
-			modifier = {
-				factor = 3
-				check_variable = { occupied_countries^num > 0 }
-			}
-			modifier = {
-				factor = 2
-				check_variable = { occupied_countries^num > 1 }
-			}
-		}
-	}
-
-	tech_military_police4 = {
-
-		military_police = {
-			suppression_factor = 0.1
-		}
-
-		research_cost = 2
-		start_year = 2028
-		folder = {
-			name = support_folder
-			position = { x = 4 y = @2028 }
-		}
-
-		categories = {
-			support_tech
-			military_police_tech
-		}
-
-		ai_will_do = {
-			factor = 0.75
-
-			modifier = {
-				factor = 3
-				check_variable = { occupied_countries^num > 0 }
-			}
-
-			modifier = {
-				factor = 2
-				check_variable = { occupied_countries^num > 1 }
-			}
-		}
-	}
-
-	tech_maintenance_company = {
-
-		enable_subunits = {
-			maintenance_company
-		}
-
-		path = {
-			leads_to_tech = tech_maintenance_company2
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.25
-		start_year = 2019
-		folder = {
-			name = support_folder
-			position = { x = 6 y = @2019 }
-		}
-
-		categories = {
-			support_tech
-			maintenance_company_tech
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 1.2
-				date > "2020.1.1"
-			}
-			modifier = {
-				factor = 1.2
-				date > "2021.1.1"
-			}
-			modifier = {
-				factor = 1.2
-				date > "2022.1.1"
-			}
-		}
-	}
-
-	tech_maintenance_company2 = {
-
-		maintenance_company = {
-			reliability_factor = 0.05
-			equipment_capture_factor = 0.05
-		}
-
-		#enable_equipment_modules = {
-		#	easy_maintenance
-		#}
-
-		path = {
-			leads_to_tech = tech_maintenance_company3
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
-		start_year = 2022
-		folder = {
-			name = support_folder
-			position = { x = 6 y = @2022 }
-		}
-
-		categories = {
-			support_tech
-			maintenance_company_tech
-		}
-
-		ai_will_do = {
-			factor = 1.5
-
-			modifier = {
-				factor = 1.2
-				date > "2023.1.1"
-			}
-			modifier = {
-				factor = 1.2
-				date > "2024.1.1"
-			}
-			modifier = {
-				factor = 1.2
-				date > "2025.1.1"
-			}
-		}
-	}
-
-	tech_maintenance_company3 = {
-
-		maintenance_company = {
-			reliability_factor = 0.05
-			equipment_capture_factor = 0.05
-		}
-
-		path = {
-			leads_to_tech = tech_maintenance_company4
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 2025
-		folder = {
-			name = support_folder
-			position = { x = 6 y = @2025 }
-		}
-
-		categories = {
-			support_tech
-			maintenance_company_tech
-		}
-
-		ai_will_do = {
-			factor = 1.5
-
-			modifier = {
-				factor = 1.2
-				date > "2026.1.1"
-			}
-			modifier = {
-				factor = 1.2
-				date > "2027.1.1"
-			}
-			modifier = {
-				factor = 1.2
-				date > "2028.1.1"
-			}
-		}
-	}
-
-	tech_maintenance_company4 = {
-
-		maintenance_company = {
-			reliability_factor = 0.03
-			battalion_mult = {
-				category = category_all_armor
-				equipment_capture_factor = 0.01
-				add = yes
-			}
-		}
-
-		research_cost = 2
-		start_year = 2028
-		folder = {
-			name = support_folder
-			position = { x = 6 y = @2028 }
-		}
-
-		categories = {
-			support_tech
-			maintenance_company_tech
-		}
-
-		ai_will_do = {
-			factor = 1.5
-
-			modifier = {
-				factor = 1.2
-				date > "2028.1.1"
-			}
-			modifier = {
-				factor = 1.2
-				date > "2029.1.1"
-			}
-			modifier = {
-				factor = 1.2
-				date > "2030.1.1"
-			}
-		}
-	}
-
-	tech_field_hospital = {
-
-		enable_subunits = {
-			field_hospital
-		}
-
-		path = {
-			leads_to_tech = tech_field_hospital2
-			research_cost_coeff = 1
-		}
-
-		dependencies = {
-			utility_vehicle1 = 1
-		}
-
-		research_cost = 1.25
-		start_year = 2019
-		folder = {
-			name = support_folder
-			position = { x = 8 y = @2019 }
-		}
-
-		categories = {
-			support_tech
 			hospital_tech
+			support_tech
 			motorized_equipment
+
 			mio_cat_tech_all_motorized_mechanized
 		}
 
 		ai_will_do = {
 			factor = 1
 
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 2
+				has_manpower < 150000
+			}
 			modifier = {
 				factor = 1.2
 				date > "2020.1.1"
@@ -869,6 +668,10 @@ technologies = {
 			casualty_trickleback = 0.10
 			experience_loss_factor = -0.10
 		}
+		helicopter_field_hospital = {
+			casualty_trickleback = 0.10
+			experience_loss_factor = -0.10
+		}
 
 		path = {
 			leads_to_tech = tech_field_hospital3
@@ -879,19 +682,24 @@ technologies = {
 		start_year = 2022
 		folder = {
 			name = support_folder
-			position = { x = 8 y = @2022 }
+			position = { x = 4 y = @2022 }
 		}
 
 		categories = {
-			support_tech
 			hospital_tech
+			support_tech
 			motorized_equipment
+
 			mio_cat_tech_all_motorized_mechanized
 		}
 
 		ai_will_do = {
 			factor = 1.5
 
+			modifier = {
+				factor = 2
+				has_manpower < 150000
+			}
 			modifier = {
 				factor = 1.2
 				date > "2023.1.1"
@@ -913,6 +721,10 @@ technologies = {
 			casualty_trickleback = 0.10
 			experience_loss_factor = -0.10
 		}
+		helicopter_field_hospital = {
+			casualty_trickleback = 0.10
+			experience_loss_factor = -0.10
+		}
 
 		path = {
 			leads_to_tech = tech_field_hospital4
@@ -923,19 +735,24 @@ technologies = {
 		start_year = 2025
 		folder = {
 			name = support_folder
-			position = { x = 8 y = @2025 }
+			position = { x = 4 y = @2025 }
 		}
 
 		categories = {
-			support_tech
 			hospital_tech
+			support_tech
 			motorized_equipment
+
 			mio_cat_tech_all_motorized_mechanized
 		}
 
 		ai_will_do = {
 			factor = 1.5
 
+			modifier = {
+				factor = 2
+				has_manpower < 150000
+			}
 			modifier = {
 				factor = 1.2
 				date > "2026.1.1"
@@ -957,24 +774,33 @@ technologies = {
 			casualty_trickleback = 0.10
 			experience_loss_factor = -0.10
 		}
+		helicopter_field_hospital = {
+			casualty_trickleback = 0.10
+			experience_loss_factor = -0.10
+		}
 
 		research_cost = 2
 		start_year = 2028
 		folder = {
 			name = support_folder
-			position = { x = 8 y = @2028 }
+			position = { x = 4 y = @2028 }
 		}
 
 		categories = {
-			support_tech
 			hospital_tech
+			support_tech
 			motorized_equipment
+
 			mio_cat_tech_all_motorized_mechanized
 		}
 
 		ai_will_do = {
 			factor = 1.5
 
+			modifier = {
+				factor = 2
+				has_manpower < 150000
+			}
 			modifier = {
 				factor = 1.2
 				date > "2028.1.1"
@@ -992,8 +818,14 @@ technologies = {
 
 	tech_logistics_company = {
 
+		dependencies = {
+			utility_vehicle1 = 1
+		}
+
 		enable_subunits = {
 			logistics_company
+			logistics_battalion
+			#helicopter_logistics
 		}
 
 		path = {
@@ -1001,27 +833,32 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		dependencies = {
-			utility_vehicle1 = 1
-		}
-
 		research_cost = 1.25
 		start_year = 2019
 		folder = {
 			name = support_folder
-			position = { x = 10 y = @2019 }
+			position = { x = 6 y = @2019 }
 		}
 
 		categories = {
-			support_tech
 			logistics_tech
+			support_tech
 			motorized_equipment
+
 			mio_cat_tech_all_motorized_mechanized
 		}
 
 		ai_will_do = {
 			factor = 2.5
 
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 22
+			}
 			modifier = {
 				factor = 1.2
 				date > "2020.1.1"
@@ -1047,6 +884,14 @@ technologies = {
 			supply_consumption_factor = -0.1
 			fuel_consumption_factor = -0.05
 		}
+		logistics_battalion = {
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+		}
+		helicopter_logistics = {
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+		}
 		no_supply_grace = 8
 
 		path = {
@@ -1058,19 +903,24 @@ technologies = {
 		start_year = 2022
 		folder = {
 			name = support_folder
-			position = { x = 10 y = @2022 }
+			position = { x = 6 y = @2022 }
 		}
 
 		categories = {
-			support_tech
 			logistics_tech
+			support_tech
 			motorized_equipment
+
 			mio_cat_tech_all_motorized_mechanized
 		}
 
 		ai_will_do = {
 			factor = 1.5
 
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 22
+			}
 			modifier = {
 				factor = 1.2
 				date > "2023.1.1"
@@ -1092,6 +942,14 @@ technologies = {
 			supply_consumption_factor = -0.1
 			fuel_consumption_factor = -0.05
 		}
+		logistics_battalion = {
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+		}
+		helicopter_logistics = {
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+		}
 		no_supply_grace = 8
 
 		path = {
@@ -1103,19 +961,24 @@ technologies = {
 		start_year = 2025
 		folder = {
 			name = support_folder
-			position = { x = 10 y = @2025 }
+			position = { x = 6 y = @2025 }
 		}
 
 		categories = {
-			support_tech
 			logistics_tech
+			support_tech
 			motorized_equipment
+
 			mio_cat_tech_all_motorized_mechanized
 		}
 
 		ai_will_do = {
 			factor = 1.5
 
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 26
+			}
 			modifier = {
 				factor = 1.2
 				date > "2026.1.1"
@@ -1137,25 +1000,38 @@ technologies = {
 			supply_consumption_factor = -0.1
 			fuel_consumption_factor = -0.05
 		}
+		logistics_battalion = {
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+		}
+		helicopter_logistics = {
+			supply_consumption_factor = -0.1
+			fuel_consumption_factor = -0.05
+		}
 		no_supply_grace = 8
 
 		research_cost = 2
 		start_year = 2028
 		folder = {
 			name = support_folder
-			position = { x = 10 y = @2028 }
+			position = { x = 6 y = @2028 }
 		}
 
 		categories = {
-			support_tech
 			logistics_tech
+			support_tech
 			motorized_equipment
+
 			mio_cat_tech_all_motorized_mechanized
 		}
 
 		ai_will_do = {
 			factor = 1.5
 
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 30
+			}
 			modifier = {
 				factor = 1.2
 				date > "2028.1.1"
@@ -1171,7 +1047,247 @@ technologies = {
 		}
 	}
 
+	tech_maintenance_company = {
+
+		dependencies = {
+			utility_vehicle1 = 1
+		}
+
+		enable_subunits = {
+			maintenance_company
+			maintenance_battalion
+		}
+
+		path = {
+			leads_to_tech = tech_maintenance_company2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.25
+		start_year = 2019
+		folder = {
+			name = support_folder
+			position = { x = 8 y = @2019 }
+		}
+
+		categories = {
+			maintenance_company_tech
+			support_tech
+			motorized_equipment
+
+			mio_cat_tech_all_motorized_mechanized
+		}
+
+		ai_will_do = {
+			factor = 1
+
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 12
+			}
+			modifier = {
+				factor = 1.8
+				num_of_military_factories > 24
+			}
+			modifier = {
+				factor = 1.2
+				date > "2020.1.1"
+			}
+			modifier = {
+				factor = 1.2
+				date > "2021.1.1"
+			}
+			modifier = {
+				factor = 1.2
+				date > "2022.1.1"
+			}
+		}
+	}
+
+	tech_maintenance_company2 = {
+
+		maintenance_company = {
+			reliability_factor = 0.05
+			equipment_capture_factor = 0.05
+		}
+		maintenance_battalion = {
+			reliability_factor = 0.05
+			equipment_capture_factor = 0.05
+		}
+
+		#enable_equipment_modules = {
+		#	easy_maintenance
+		#}
+
+		path = {
+			leads_to_tech = tech_maintenance_company3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2022
+		folder = {
+			name = support_folder
+			position = { x = 8 y = @2022 }
+		}
+
+		categories = {
+			maintenance_company_tech
+			support_tech
+			motorized_equipment
+
+			mio_cat_tech_all_motorized_mechanized
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 14
+			}
+			modifier = {
+				factor = 1.8
+				num_of_military_factories > 26
+			}
+			modifier = {
+				factor = 1.2
+				date > "2023.1.1"
+			}
+			modifier = {
+				factor = 1.2
+				date > "2024.1.1"
+			}
+			modifier = {
+				factor = 1.2
+				date > "2025.1.1"
+			}
+		}
+	}
+
+	tech_maintenance_company3 = {
+
+		maintenance_company = {
+			reliability_factor = 0.05
+			equipment_capture_factor = 0.05
+		}
+		maintenance_battalion = {
+			reliability_factor = 0.05
+			equipment_capture_factor = 0.05
+		}
+
+		path = {
+			leads_to_tech = tech_maintenance_company4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2025
+		folder = {
+			name = support_folder
+			position = { x = 8 y = @2025 }
+		}
+
+		categories = {
+			maintenance_company_tech
+			support_tech
+			motorized_equipment
+
+			mio_cat_tech_all_motorized_mechanized
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 16
+			}
+			modifier = {
+				factor = 1.8
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 1.2
+				date > "2026.1.1"
+			}
+			modifier = {
+				factor = 1.2
+				date > "2027.1.1"
+			}
+			modifier = {
+				factor = 1.2
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	tech_maintenance_company4 = {
+
+		maintenance_company = {
+			reliability_factor = 0.03
+			battalion_mult = {
+				category = category_all_armor
+				equipment_capture_factor = 0.01
+				add = yes
+			}
+		}
+		maintenance_battalion = {
+			reliability_factor = 0.03
+			battalion_mult = {
+				category = category_all_armor
+				equipment_capture_factor = 0.01
+				add = yes
+			}
+		}
+
+		research_cost = 2
+		start_year = 2028
+		folder = {
+			name = support_folder
+			position = { x = 8 y = @2028 }
+		}
+
+		categories = {
+			maintenance_company_tech
+			support_tech
+			motorized_equipment
+
+			mio_cat_tech_all_motorized_mechanized
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 18
+			}
+			modifier = {
+				factor = 1.8
+				num_of_military_factories > 35
+			}
+			modifier = {
+				factor = 1.2
+				date > "2028.1.1"
+			}
+			modifier = {
+				factor = 1.2
+				date > "2029.1.1"
+			}
+			modifier = {
+				factor = 1.2
+				date > "2030.1.1"
+			}
+		}
+	}
+
 	tech_signal_company = {
+
+		dependencies = {
+			utility_vehicle1 = 1
+			command_and_control = 1
+		}
 
 		enable_subunits = {
 			signal_company
@@ -1182,27 +1298,33 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		dependencies = {
-			utility_vehicle1 = 1
-			command_and_control = 1
-		}
-
 		research_cost = 1.25
 		start_year = 2019
 		folder = {
 			name = support_folder
-			position = { x = 12 y = @2019 }
+			position = { x = 10 y = @2019 }
 		}
 
 		categories = {
-			support_tech
 			signal_company_tech
+			support_tech
 			electronics
+			motorized_equipment
+
+			mio_cat_tech_all_motorized_mechanized
 		}
 
 		ai_will_do = {
 			factor = 1.5
 
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 12
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 24
+			}
 			modifier = {
 				factor = 1.2
 				date > "2020.1.1"
@@ -1233,18 +1355,29 @@ technologies = {
 		start_year = 2022
 		folder = {
 			name = support_folder
-			position = { x = 12 y = @2022 }
+			position = { x = 10 y = @2022 }
 		}
 
 		categories = {
-			support_tech
 			signal_company_tech
+			support_tech
 			electronics
+			motorized_equipment
+
+			mio_cat_tech_all_motorized_mechanized
 		}
 
 		ai_will_do = {
 			factor = 1.5
 
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 14
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 26
+			}
 			modifier = {
 				factor = 1.2
 				date > "2023.1.1"
@@ -1275,18 +1408,29 @@ technologies = {
 		start_year = 2025
 		folder = {
 			name = support_folder
-			position = { x = 12 y = @2025 }
+			position = { x = 10 y = @2025 }
 		}
 
 		categories = {
-			support_tech
 			signal_company_tech
+			support_tech
 			electronics
+			motorized_equipment
+
+			mio_cat_tech_all_motorized_mechanized
 		}
 
 		ai_will_do = {
 			factor = 1.5
 
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 16
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 30
+			}
 			modifier = {
 				factor = 1.2
 				date > "2026.1.1"
@@ -1312,18 +1456,29 @@ technologies = {
 		start_year = 2028
 		folder = {
 			name = support_folder
-			position = { x = 12 y = @2028 }
+			position = { x = 10 y = @2028 }
 		}
 
 		categories = {
-			support_tech
 			signal_company_tech
+			support_tech
 			electronics
+			motorized_equipment
+
+			mio_cat_tech_all_motorized_mechanized
 		}
 
 		ai_will_do = {
 			factor = 1.5
 
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 18
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 35
+			}
 			modifier = {
 				factor = 1.2
 				date > "2028.1.1"
@@ -1334,6 +1489,250 @@ technologies = {
 			}
 			modifier = {
 				factor = 1.2
+				date > "2030.1.1"
+			}
+		}
+	}
+
+	tech_military_police = { # Change into ELECTRONIC WARFARE later
+
+		dependencies = {
+			utility_vehicle1 = 1
+			command_and_control = 1
+		}
+
+		enable_subunits = {
+			military_police
+		}
+
+		path = {
+			leads_to_tech = tech_military_police2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.25
+		start_year = 2019
+		folder = {
+			name = support_folder
+			position = { x = 12 y = @2019 }
+		}
+
+		categories = {
+			military_police_tech
+			support_tech
+			electronics
+			motorized_equipment
+
+			mio_cat_tech_all_motorized_mechanized
+		}
+
+		ai_will_do = {
+			factor = 1
+
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 12
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 25
+			}
+			modifier = {
+				factor = 2
+				date > "2022.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2023.1.1"
+			}
+		}
+	}
+
+	tech_military_police2 = {
+
+		cas_damage_reduction = 0.03
+		coordination_bonus = 0.02
+
+		military_police = {
+			recon = 0.5
+			initiative = 0.04
+			battalion_mult = {
+				category = category_all_infantry
+				defense = 0.03
+			}
+			battalion_mult = {
+				category = category_all_armor
+				defense = 0.03
+			}
+		}
+
+		path = {
+			leads_to_tech = tech_military_police3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2022
+		folder = {
+			name = support_folder
+			position = { x = 12 y = @2022 }
+		}
+
+		categories = {
+			military_police_tech
+			support_tech
+			electronics
+			motorized_equipment
+
+			mio_cat_tech_all_motorized_mechanized
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 14
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 28
+			}
+			modifier = {
+				factor = 1.2
+				date > "2023.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2024.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2025.1.1"
+			}
+		}
+	}
+
+	tech_military_police3 = {
+
+		cas_damage_reduction = 0.03
+		coordination_bonus = 0.02
+
+		military_police = {
+			recon = 0.5
+			initiative = 0.04
+			battalion_mult = {
+				category = category_all_infantry
+				defense = 0.03
+			}
+			battalion_mult = {
+				category = category_all_armor
+				defense = 0.03
+			}
+		}
+
+		path = {
+			leads_to_tech = tech_military_police4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2025
+		folder = {
+			name = support_folder
+			position = { x = 12 y = @2025 }
+		}
+
+		categories = {
+			military_police_tech
+			support_tech
+			electronics
+			motorized_equipment
+
+			mio_cat_tech_all_motorized_mechanized
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 16
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 32
+			}
+			modifier = {
+				factor = 1.2
+				date > "2026.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2027.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	tech_military_police4 = {
+
+		cas_damage_reduction = 0.03
+		coordination_bonus = 0.02
+
+		military_police = {
+			recon = 0.5
+			initiative = 0.04
+			battalion_mult = {
+				category = category_all_infantry
+				defense = 0.03
+			}
+			battalion_mult = {
+				category = category_all_armor
+				defense = 0.03
+			}
+		}
+
+		research_cost = 2
+		start_year = 2028
+		folder = {
+			name = support_folder
+			position = { x = 12 y = @2028 }
+		}
+
+		categories = {
+			military_police_tech
+			support_tech
+			electronics
+			motorized_equipment
+
+			mio_cat_tech_all_motorized_mechanized
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 18
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 35
+			}
+			modifier = {
+				factor = 1.2
+				date > "2028.1.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2029.1.1"
+			}
+			modifier = {
+				factor = 2
 				date > "2030.1.1"
 			}
 		}

@@ -44,12 +44,18 @@ default_unit_production = {
 	ai_strategy = {
 		type = role_ratio
 		id = mountaineers
-		value = 4
+		value = 0
 	}
 
 	ai_strategy = {
 		type = role_ratio
 		id = marines
+		value = 0
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = special_forces
 		value = 0
 	}
 
@@ -100,19 +106,19 @@ default_unit_production = {
 	ai_strategy = {
 		type = unit_ratio
 		id = capital_ship
-		value = 10
+		value = 5
 	}
 
 	ai_strategy = {
 		type = unit_ratio
 		id = submarine
-		value = 10
+		value = 5
 	}
 
 	ai_strategy = {
 		type = unit_ratio
 		id = screen_ship
-		value = 40
+		value = 15
 	}
 
 	ai_strategy = {
@@ -130,7 +136,7 @@ default_unit_production = {
 	ai_strategy = {
 		type = equipment_production_factor
 		id = fighter
-		value = 35
+		value = 25
 	}
 
 	ai_strategy = {
@@ -277,22 +283,64 @@ default_surplus_management = {
 		value = 5
 	}
 
-	ai_strategy = {  # Potentially move into a "specialization" strategy
+	ai_strategy = {
 		type = equipment_production_surplus_management
 		id = anti_air_equipment
 		value = 3
 	}
 
-	ai_strategy = {  # Potentially move into a "specialization" strategy
+	ai_strategy = {
 		type = equipment_production_surplus_management
 		id = anti_tank_equipment
+		value = 3
+	}
+
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = motorized_equipment
+		value = 3
+	}
+
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = APC_equipment
+		value = 1
+	}
+
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = IFV_equipment
+		value = 1
+	}
+
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = sp_artillery_equipment
 		value = 2
 	}
 
 	ai_strategy = {
 		type = equipment_production_surplus_management
-		id = convoy
+		id = rocket_artillery_equipment
+		value = 2
+	}
+
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = fpv_drone_equipment
 		value = 5
+	}
+
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = multicopter_equipment
+		value = 5
+	}
+
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = convoy
+		value = 1
 	}
 }
 
@@ -525,47 +573,6 @@ default_pp_spend_amount = {
 	}
 }
 
-default_paratroopers_production = {
-	enable = {
-		ai_wants_divisions >  12 #Massively decreasing the amount of paratroopers the AI wants
-	}
-	abort = {
-		ai_wants_divisions < 13 #Massively decreasing the amount of paratroopers the AI wants
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = paratroopers
-		value = 0
-	}
-}
-
-default_major_SF_para = {
-	enable = {
-		is_major = yes
-		has_tech = special_forces_paratroopers
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = {
-		type = role_ratio
-		id = paratroopers
-		value = 4
-	}
-}
-
-default_major_SF_marines = {
-	enable = {
-		is_major = yes
-		has_tech = special_forces_marines
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = {
-		type = role_ratio
-		id = marines
-		value = 2
-	}
-}
-
 build_patrol_bombers = {
 	enable = {
 		has_dlc = "By Blood Alone"
@@ -606,41 +613,52 @@ default_garrison_production = {
 	# }
 }
 
-default_mountaineers_production = {
-	enable = {
-		ai_wants_divisions > 11 #Decreasing the amount of mountaineers the AI wants
-	}
-	abort = {
-		ai_wants_divisions < 12 #Decreasing the amount of mountaineers the AI wants
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = mountaineers
-		value = 3
-	}
-}
-
-default_marines_production = {
-	enable = {
-		ai_wants_divisions > 49
-	}
-	abort = {
-		ai_wants_divisions < 50
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = marines
-		value = 0
-	}
-
-	ai_strategy = {
-		type = role_ratio
-		id = infantry
-		value = 0
-	}
-}
+### TRANSFERED TO SEPARATE FILE
+#default_mountaineers_production = {
+#	enable = {
+#		ai_wants_divisions > 11 #Decreasing the amount of mountaineers the AI wants
+#	}
+#	abort = {
+#		ai_wants_divisions < 12 #Decreasing the amount of mountaineers the AI wants
+#	}
+#
+#	ai_strategy = {
+#		type = role_ratio
+#		id = mountaineers
+#		value = 3
+#	}
+#}
+#
+#default_marines_production = {
+#	enable = {
+#		ai_wants_divisions > 49
+#	}
+#	abort = {
+#		ai_wants_divisions < 50
+#	}
+#
+#	ai_strategy = {
+#		type = role_ratio
+#		id = marines
+#		value = 0
+#	}
+#
+#}
+#
+#default_paratroopers_production = {
+#	enable = {
+#		ai_wants_divisions >  12 #Massively decreasing the amount of paratroopers the AI wants
+#	}
+#	abort = {
+#		ai_wants_divisions < 13 #Massively decreasing the amount of paratroopers the AI wants
+#	}
+#
+#	ai_strategy = {
+#		type = role_ratio
+#		id = paratroopers
+#		value = 0
+#	}
+#}
 
 default_mobile_production = {
 	enable = {
@@ -653,32 +671,38 @@ default_mobile_production = {
 
 	ai_strategy = {
 		type = role_ratio
-		id = mobile
+		id = motorized
 		value = 2
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = mechanized
+		value = 4
 	}
 }
 
 default_armored_production = {
 	enable = {
-		ai_wants_divisions > 49
+		ai_wants_divisions > 24
 	}
 	abort = {
-		ai_wants_divisions < 50
+		ai_wants_divisions < 25
 	}
 
 	ai_strategy = {
 		type = role_ratio
 		id = armor
-		value = 2
+		value = 3
 	}
 }
 
 highered_armored_production = {
 	enable = {
-		num_of_military_factories > 69
+		num_of_military_factories > 39
 	}
 	abort = {
-		num_of_military_factories < 70
+		num_of_military_factories < 40
 	}
 
 	ai_strategy = {
@@ -732,35 +756,33 @@ default_area_priority = {
 	}
 }
 
-default_railway_gun_management = {
-	enable = {
-		num_divisions > 150
-		is_major = yes
-		has_dlc = "No Step Back"
-	}
-	abort = {
-		num_divisions < 120
-	}
+default_area_priority_non_africa = {
+    enable = {
+        NOT = { capital_scope = { is_on_continent = africa } }
+    }
 
-	ai_strategy = { # This will add the specified value to the RAILWAY_GUN_PRODUCTION_BASE_DIVISIONS_RATIO_PERCENT define and use that as the desired railway guns / divisions ratio (in %)
-		type = railway_gun_divisions_ratio
-		value = 4
-	}
-
+    ai_strategy = {
+        type = area_priority
+        id = africa
+        value = -70
+    }
 }
 
 default_stockpile_management = {
 	enable = {
-		num_divisions > 150
+		NOT = {
+			original_tag = RUS
+			original_tag = EUN
+		}
+		num_divisions > 50
 	}
-
 	abort = {
-		num_divisions < 130
+		num_divisions < 42
 	}
 
 	ai_strategy = {
 		type = equipment_stockpile_surplus_ratio
-		value = 35 # add this to default PRODUCTION_EQUIPMENT_SURPLUS_FACTOR
+		value = 15 # add this to default PRODUCTION_EQUIPMENT_SURPLUS_FACTOR
 	}
 }
 
@@ -903,25 +925,31 @@ DEFAULT_template_design = {
 
 	ai_strategy = {
 		type = template_prio
-		id = light_armor
-		value = 50
+		id = APC
+		value = 20
 	}
 
 	ai_strategy = {
 		type = template_prio
-		id = medium_armor
-		value = -10
+		id = IFV
+		value = 20
 	}
 
 	ai_strategy = {
 		type = template_prio
-		id = heavy_armor
+		id = main_battle_tank
+		value = 20
+	}
+
+	ai_strategy = {
+		type = template_prio
+		id = paratrooper
 		value = -50
 	}
 
 	ai_strategy = {
 		type = template_prio
-		id = paratroopers
+		id = special_forces
 		value = -50
 	}
 
@@ -940,8 +968,8 @@ DEFAULT_midlate_template_design = {
 
 	ai_strategy = {
 		type = template_prio
-		id = mechanized
-		value = 10
+		id = APC
+		value = 15
 	}
 
 	ai_strategy = {
@@ -952,31 +980,25 @@ DEFAULT_midlate_template_design = {
 
 	ai_strategy = {
 		type = template_prio
-		id = light_armor
-		value = 10
+		id = IFV
+		value = 30
 	}
 
 	ai_strategy = {
 		type = template_prio
-		id = medium_armor
-		value = 20
-	}
-
-	ai_strategy = {
-		type = template_prio
-		id = modern_armor
+		id = main_battle_tank
 		value = 50
 	}
 
 	ai_strategy = {
 		type = template_prio
-		id = heavy_armor
-		value = 10
+		id = paratrooper
+		value = -50
 	}
 
 	ai_strategy = {
 		type = template_prio
-		id = paratroopers
+		id = special_forces
 		value = -50
 	}
 
@@ -1153,7 +1175,7 @@ ask_foreign_manpower_as_major = {
 	ai_strategy = {
 		type = asking_foreign_garrison
 		value = 100
-		# id = USA # id is optionnal. If it is filled, the value will just apply for this country. If not, the value will apply for all countries.
+		# id = RUS # id is optionnal. If it is filled, the value will just apply for this country. If not, the value will apply for all countries.
 	}
 }
 
@@ -1277,19 +1299,6 @@ default_build_a_nav_facility = {
 	}
 }
 
-# TODO MANU or THOMAS
-default_build_a_gun_emplacement = {
-	enable = {
-		is_major = yes
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = {
-		type = build_building
-		id = mega_gun_emplacement
-		value = 1
-	}
-}
-
 default_build_a_lw_facility = {
 	enable = {
 		is_major = yes
@@ -1311,7 +1320,7 @@ default_build_a_lw_facility = {
 
 default_build_an_air_facility = {
 	allowed = {
-		NOT = { original_tag = GER } # Germany uses own strat
+		always = yes
 	}
 	enable = {
 
@@ -1551,6 +1560,51 @@ default_produce_some_trucks_for_buffer = {
 	}
 }
 
+default_produce_extra_trucks_for_conversion = {
+	enable = {
+		num_of_military_factories > 22
+		has_tech = utility_vehicle
+		has_equipment = { motorized_equipment < 3000 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = motorized_equipment
+		value = 2
+	}
+}
+
+default_produce_drones_for_conversion = {
+	enable = {
+		num_of_military_factories > 22
+		has_tech = fpv_drone1
+		has_equipment = { fpv_drone_equipment < 1000 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = fpv_drone_equipment
+		value = 1
+	}
+}
+
+default_produce_multicopters_for_conversion = {
+	enable = {
+		num_of_military_factories > 22
+		has_tech = multicopter
+		has_equipment = { multicopter_equipment < 250 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = multicopter_equipment
+		value = 1
+	}
+}
+
 default_produce_floating_harbors = {
 	enable = {
 		has_war = yes
@@ -1569,7 +1623,7 @@ default_produce_floating_harbors = {
 # Build some rockets (simple strats to have a minimum production at least )
 if_we_can_build_v1_rockets_we_want_rockets = {
 	enable = {
-		has_tech = short_range_ballistic_missiles
+		is_special_project_completed = sp:sp_rockets_flying_bomb
 	}
 	abort_when_not_enabled = yes
 
@@ -1582,25 +1636,37 @@ if_we_can_build_v1_rockets_we_want_rockets = {
 
 if_we_can_build_v2_rockets_we_want_v2_rockets = {
 	enable = {
-		has_tech = precision_guided_ballistic
+		is_special_project_completed = sp:sp_rockets_ballistic_missile
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = equipment_production_min_factories_archetype
-		id = guided_missile_equipment
+		id = ballistic_missile_equipment
 		value = 1
 	}
 }
 if_we_can_build_sams_we_want_sams = {
 	enable = {
-		has_tech = operational_ballistic_system
+		is_special_project_completed = sp:sp_rockets_ground_to_air_missile
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = equipment_production_min_factories_archetype
-		id = guided_missile_equipment
+		id = sam_missile_equipment
+		value = 1
+	}
+}
+if_we_can_build_nuclear_missiles_we_want_nuclear_missiles = {
+	enable = {
+		is_special_project_completed = sp:sp_nuclear_warheads
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = nuclear_missile_equipment
 		value = 1
 	}
 }

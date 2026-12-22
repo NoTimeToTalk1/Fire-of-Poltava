@@ -18,11 +18,8 @@ technologies = {
 
 		enable_subunits = {
 			motorized
-		}
-		enable_subunits = {
-			mot_anti_tank_brigade
-			mot_artillery_brigade
-			mot_anti_air_brigade
+			mot_militia
+			mot_fire_support
 		}
 
 		path = {
@@ -40,6 +37,10 @@ technologies = {
 			name = armour_folder
 			position = { x = 0 y = @1900 }
 		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 1 y = 0 }
+		}
 
 		ai_will_do = {
 			factor = 100
@@ -48,7 +49,8 @@ technologies = {
 		categories = {
 			motorized_equipment
 			armor
-			UV
+
+			mio_cat_tech_all_motorized_mechanized
 		}
 	}
 
@@ -73,33 +75,31 @@ technologies = {
 			position = { x = 0 y = @1991 }
 		}
 		folder = {
+			name = nsb_armour_folder
+			position = { x = 3 y = 0 }
+		}
+		folder = {
 			name = support_folder
-			position = { x = 7 y = 9 }
+			position = { x = 3 y = 9 }
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 12
 
 			modifier = {
-				factor = 2
-				date > "2020.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2021.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2022.1.1"
+				factor = 1.5
+				num_of_military_factories > 10
 			}
 		}
 
 		categories = {
+			motorized_equipment
 			armor
-			UV
+
+			mio_cat_tech_all_motorized_mechanized
 		}
 	}
-	
+
 	utility_vehicle2 = {
 
 		truck_attrition_factor = -0.05
@@ -120,30 +120,36 @@ technologies = {
 			name = armour_folder
 			position = { x = 0 y = @2020 }
 		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 5 y = 0 }
+		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3.5
 
 			modifier = {
-				factor = 2
-				date > "2020.1.1"
+				factor = 1.5
+				date > "2020.6.1"
 			}
 			modifier = {
-				factor = 2
-				date > "2021.1.1"
+				factor = 1.5
+				date > "2021.6.1"
 			}
 			modifier = {
-				factor = 2
-				date > "2022.1.1"
+				factor = 1.5
+				num_of_military_factories > 12
 			}
 		}
 
 		categories = {
+			motorized_equipment
 			armor
-			UV
+
+			mio_cat_tech_all_motorized_mechanized
 		}
 	}
-	
+
 	utility_vehicle3 = {
 
 		truck_attrition_factor = -0.05
@@ -164,30 +170,36 @@ technologies = {
 			name = armour_folder
 			position = { x = 0 y = @2024 }
 		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 7 y = 0 }
+		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3.5
 
 			modifier = {
-				factor = 2
+				factor = 1.5
 				date > "2024.1.1"
 			}
 			modifier = {
-				factor = 2
+				factor = 1.5
 				date > "2025.1.1"
 			}
 			modifier = {
-				factor = 2
-				date > "2026.1.1"
+				factor = 1.5
+				num_of_military_factories > 14
 			}
 		}
 
 		categories = {
+			motorized_equipment
 			armor
-			UV
+
+			mio_cat_tech_all_motorized_mechanized
 		}
 	}
-	
+
 	utility_vehicle4 = {
 
 		truck_attrition_factor = -0.1
@@ -203,27 +215,33 @@ technologies = {
 			name = armour_folder
 			position = { x = 0 y = @2028 }
 		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 9 y = 0 }
+		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3.5
 
 			modifier = {
-				factor = 2
+				factor = 1.5
 				date > "2028.1.1"
 			}
 			modifier = {
-				factor = 2
+				factor = 1.5
 				date > "2029.1.1"
 			}
 			modifier = {
-				factor = 2
-				date > "2030.1.1"
+				factor = 1.5
+				num_of_military_factories > 16
 			}
 		}
 
 		categories = {
+			motorized_equipment
 			armor
-			UV
+
+			mio_cat_tech_all_motorized_mechanized
 		}
 	}
 
@@ -233,6 +251,7 @@ technologies = {
 
 		enable_subunits = {
 			armored_car
+			special_forces
 		}
 
 		enable_equipments = {
@@ -250,27 +269,29 @@ technologies = {
 			name = armour_folder
 			position = { x = 2 y = @1991 }
 		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 2 y = 4 }
+		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
 
 			modifier = {
-				factor = 2
-				date > "2020.1.1"
+				factor = 0.5
+				num_of_military_factories < 12
 			}
 			modifier = {
-				factor = 2
-				date > "2021.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2022.1.1"
+				factor = 1.5
+				num_of_military_factories > 25
 			}
 		}
 
 		categories = {
+			cat_armored_cars
 			armor
-			AC
+
+			mio_cat_tech_all_motorized_mechanized
 		}
 	}
 
@@ -291,27 +312,33 @@ technologies = {
 			name = armour_folder
 			position = { x = 2 y = @2020 }
 		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 5 y = 4 }
+		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.2
 
 			modifier = {
-				factor = 2
-				date > "2020.1.1"
+				factor = 0.5
+				num_of_military_factories < 15
 			}
 			modifier = {
-				factor = 2
+				factor = 1.5
+				num_of_military_factories > 35
+			}
+			modifier = {
+				factor = 1.5
 				date > "2021.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2022.1.1"
 			}
 		}
 
 		categories = {
+			cat_armored_cars
 			armor
-			AC
+
+			mio_cat_tech_all_motorized_mechanized
 		}
 	}
 
@@ -332,27 +359,33 @@ technologies = {
 			name = armour_folder
 			position = { x = 2 y = @2024 }
 		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 7 y = 4 }
+		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.2
 
 			modifier = {
-				factor = 2
-				date > "2024.1.1"
+				factor = 0.5
+				num_of_military_factories < 18
 			}
 			modifier = {
-				factor = 2
-				date > "2025.1.1"
+				factor = 1.5
+				num_of_military_factories > 40
 			}
 			modifier = {
-				factor = 2
-				date > "2026.1.1"
+				factor = 1.5
+				date > "2024.6.1"
 			}
 		}
 
 		categories = {
+			cat_armored_cars
 			armor
-			AC
+
+			mio_cat_tech_all_motorized_mechanized
 		}
 	}
 
@@ -368,27 +401,33 @@ technologies = {
 			name = armour_folder
 			position = { x = 2 y = @2028 }
 		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 9 y = 4 }
+		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.2
 
 			modifier = {
-				factor = 2
-				date > "2028.1.1"
+				factor = 0.5
+				num_of_military_factories < 20
 			}
 			modifier = {
-				factor = 2
-				date > "2029.1.1"
+				factor = 1.5
+				num_of_military_factories > 45
 			}
 			modifier = {
-				factor = 2
-				date > "2030.1.1"
+				factor = 1.5
+				date > "2028.6.1"
 			}
 		}
 
 		categories = {
+			cat_armored_cars
 			armor
-			AC
+
+			mio_cat_tech_all_motorized_mechanized
 		}
 	}
 
@@ -403,13 +442,10 @@ technologies = {
 		}
 
 		enable_subunits = {
-			APC
+			main_battle_tank
 			IFV
+			APC
 		}
-
-		#enable_equipment_modules = {
-		#	tank_half_track_suspension
-		#}
 
 		path = {
 			leads_to_tech = APC1
@@ -432,12 +468,23 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 100
+			factor = 35
+
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 6
+			}
 		}
 
 		categories = {
-			armor
+			APC
+			IFV
 			AFV
+			armor
+
+			mio_cat_tech_light_armor_and_modules
+			mio_cat_tech_medium_armor_and_modules
+			mio_cat_tech_all_armor_and_modules
 		}
 	}
 
@@ -462,13 +509,25 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 8
+
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 18
+			}
 		}
 
 		categories = {
-			armor
-			AFV
 			APC
+			AFV
+			armor
+
+			mio_cat_tech_light_armor_and_modules
+			mio_cat_tech_all_armor_and_modules
 		}
 	}
 
@@ -491,13 +550,33 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 12
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 20
+			}
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
 		}
 
 		categories = {
-			armor
-			AFV
 			APC
+			AFV
+			armor
+
+			mio_cat_tech_light_armor_and_modules
+			mio_cat_tech_all_armor_and_modules
 		}
 	}
 
@@ -520,13 +599,33 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 14
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 24
+			}
+			modifier = {
+				factor = 1.5
+				date > "2024.1.1"
+			}
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
 		}
 
 		categories = {
-			armor
-			AFV
 			APC
+			AFV
+			armor
+
+			mio_cat_tech_light_armor_and_modules
+			mio_cat_tech_all_armor_and_modules
 		}
 	}
 
@@ -544,13 +643,33 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 16
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 28
+			}
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
 		}
 
 		categories = {
-			armor
-			AFV
 			APC
+			AFV
+			armor
+
+			mio_cat_tech_light_armor_and_modules
+			mio_cat_tech_all_armor_and_modules
 		}
 	}
 
@@ -575,16 +694,28 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 9
+
+			modifier = {
+				factor = 0.25
+				num_of_military_factories < 12
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 20
+			}
 		}
 
 		categories = {
-			armor
-			AFV
 			IFV
+			AFV
+			armor
+
+			mio_cat_tech_medium_armor_and_modules
+			mio_cat_tech_all_armor_and_modules
 		}
 	}
-	
+
 	IFV2 = {
 
 		enable_equipments = {
@@ -604,13 +735,33 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3
+
+			modifier = {
+				factor = 0.25
+				num_of_military_factories < 14
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 24
+			}
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
 		}
 
 		categories = {
-			armor
-			AFV
 			IFV
+			AFV
+			armor
+
+			mio_cat_tech_medium_armor_and_modules
+			mio_cat_tech_all_armor_and_modules
 		}
 	}
 
@@ -633,13 +784,33 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3
+
+			modifier = {
+				factor = 0.25
+				num_of_military_factories < 16
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 28
+			}
+			modifier = {
+				factor = 1.5
+				date > "2024.1.1"
+			}
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
 		}
 
 		categories = {
-			armor
-			AFV
 			IFV
+			AFV
+			armor
+
+			mio_cat_tech_medium_armor_and_modules
+			mio_cat_tech_all_armor_and_modules
 		}
 	}
 
@@ -657,13 +828,33 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3
+
+			modifier = {
+				factor = 0.25
+				num_of_military_factories < 18
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 32
+			}
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
 		}
 
 		categories = {
-			armor
-			AFV
 			IFV
+			AFV
+			armor
+
+			mio_cat_tech_medium_armor_and_modules
+			mio_cat_tech_all_armor_and_modules
 		}
 	}
 
@@ -688,13 +879,25 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 9
+
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 14
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 24
+			}
 		}
 
 		categories = {
-			armor
-			AFV
 			MBT
+			AFV
+			armor
+
+			mio_cat_tech_heavy_armor_and_modules
+			mio_cat_tech_all_armor_and_modules
 		}
 	}
 
@@ -717,16 +920,40 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3
+
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 16
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 26
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 45
+			}
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
 		}
 
 		categories = {
-			armor
-			AFV
 			MBT
+			AFV
+			armor
+
+			mio_cat_tech_heavy_armor_and_modules
+			mio_cat_tech_all_armor_and_modules
 		}
 	}
-	
+
 	MBT3 = {
 
 		enable_equipments = {
@@ -746,16 +973,40 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3
+
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 18
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 50
+			}
+			modifier = {
+				factor = 1.5
+				date > "2024.1.1"
+			}
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
 		}
 
 		categories = {
-			armor
-			AFV
 			MBT
+			AFV
+			armor
+
+			mio_cat_tech_heavy_armor_and_modules
+			mio_cat_tech_all_armor_and_modules
 		}
 	}
-	
+
 	MBT4 = {
 
 		enable_equipments = {
@@ -770,13 +1021,37 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3
+
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 20
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 35
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 55
+			}
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
 		}
 
 		categories = {
-			armor
-			AFV
 			MBT
+			AFV
+			armor
+
+			mio_cat_tech_heavy_armor_and_modules
+			mio_cat_tech_all_armor_and_modules
 		}
 	}
 }

@@ -20,7 +20,7 @@ add_ideas = {
 	## Laws
 	fop_conscription_service_by_requirement
 	fop_training_basic
-	fop_supervision_strict_rules
+	fop_supervsion_strict_rules
 	fop_press_freedom_censored
 	fop_security_regulated_police
 
@@ -37,7 +37,7 @@ add_ideas = {
 }
 
 # Starting tech
-set_technology = { basic_train = 1
+set_technology = {
 	infantry_weapons = 1
 	infantry_weapons1 = 1
 	support_weapons = 1
@@ -50,7 +50,6 @@ set_technology = { basic_train = 1
 	tech_support = 1
 	tech_engineers = 1
 	tech_recon = 1
-	tech_military_police = 1
 	
 	mortar = 1
     mortar1 = 1
@@ -63,12 +62,9 @@ set_technology = { basic_train = 1
     utility_vehicle = 1
     utility_vehicle1 = 1
 	armored_car1 = 1
-	AFV = 1
-    IFV1 = 1
-    APC1 = 1
 
-	basic_machine_tools = 1
-	electronic_mechanical_engineering = 1
+
+
 
 	basic_machine_tools = 1
 	electronic_mechanical_engineering = 1
@@ -78,22 +74,18 @@ if = {
 	limit = {
 		has_dlc = "No Step Back"
 	}
-	set_technology = {
-		MBT0_chassis = 1
-		MBT1_chassis = 1
-	}
 	create_equipment_variant = {
 		name = "T-64"
 		type = MBT_chassis_0
 		parent_version = 0
 		model = AFU_main_battle_tank_entity
 		modules = {
-			loader_slot = manual_loading
 			main_armament_slot = tank_smoothbore_barrel_gen0
 			turret_type_slot = tank_two_man_turret
-			suspension_type_slot = tank_torsion_bar_suspension
-			armor_type_slot = tank_composite_armor_gen0
+			suspension_type_slot = tank_fcs_ir
+			armor_type_slot = tank_composite_armour_gen0
 			engine_type_slot = tank_diesel_engine_gen0
+			special_type_slot_1 = mbt_machine_gun
 		}
 		upgrades = {
 			tank_nsb_engine_upgrade = 1
@@ -104,17 +96,16 @@ if = {
 	create_equipment_variant = {
 		name = "BM 'Oplot'"
 		type = MBT_chassis_1
-		parent_version = 1
+		parent_version = 0
 		model = AFU_main_battle_tank_2_entity
 		modules = {
-			loader_slot = manual_loading
 			main_armament_slot = tank_smoothbore_barrel_gen1
 			turret_type_slot = tank_two_man_turret
-			suspension_type_slot = tank_torsion_bar_suspension
-			armor_type_slot = tank_composite_armor_gen0
-			engine_type_slot = tank_diesel_engine_gen0
-			special_type_slot_1 = reactive_armour
-			special_type_slot_2 = thermal_scope
+			suspension_type_slot = tank_fcs_thermal_1
+			armor_type_slot = tank_composite_armour_gen0
+			engine_type_slot = tank_diesel_engine_gen1
+			special_type_slot_1 = reactive_armour_2
+			special_type_slot_2 = soft_kill_aps
 		}
 		upgrades = {
 			tank_nsb_engine_upgrade = 1
@@ -127,13 +118,9 @@ if = {
 	limit = {
 		has_dlc = "No Step Back"
 	}
-	set_technology = { basic_train = 1
+	set_technology = {
 		MBT0_chassis = 1
 		MBT1_chassis = 1
-		diesel_engine_tech1 = 1
-		tank_steel_armor_tech1 = 1
-		tank_composite_armor_tech1 = 1
-		tank_rifled_barrel_tech1 = 1
 	}
 }
 
@@ -143,7 +130,7 @@ if = {
 			has_dlc = "No Step Back"
 		}
 	}
-	set_technology = { basic_train = 1
+	set_technology = {
 		MBT1 = 1
 	}
 }
@@ -153,42 +140,6 @@ set_politics = {
 	last_election = "2019.1.1"
 	election_frequency = 60
 	elections_allowed = no
-}
-
-set_party_name = { 
-	ideology = authoritarianism
-    long_name = "AFU Administration"
-	name = "Armed Forces of Ukraine Administration" 
-}
-
-set_party_name = { 
-	ideology = ultranationalism
-    long_name = "Azov"
-	name = "National Corps - Azov" 
-}
-	
-set_party_name = { 
-	ideology = oligarchism
-    long_name = "Vidrodzhennya"
-	name = "Revival" 
-}
-	
-set_party_name = { 
-	ideology = conservatism
-    long_name = "Partiya Vil`nyh Democrativ"
-	name = "Party of Free Democrats" 
-}
-	
-set_party_name = { 
-	ideology = liberalism
-    long_name = "Liberal'na Partiya Ukrayiny'"
-	name = "Liberal Party of Ukraine" 
-}
-	
-set_party_name = { 
-	ideology = social_democracy
-    long_name = "Hromads`ka Platforma"
-	name = "Civiс Platform" 
 }
 
 set_popularities = {
@@ -249,7 +200,10 @@ recruit_character = AFU_kyrilenko
 recruit_character = AFU_zhdanov
 recruit_character = AFU_nesterenko
 recruit_character = AFU_kuts
+recruit_character = AFU_lukashik
+recruit_character = AFU_poltorak
 recruit_character = AFU_tsigikal
+recruit_character = AFU_krasnook
 recruit_character = AFU_moskalyov
 recruit_character = AFU_suhanov
 recruit_character = AFU_maistrenko

@@ -34,9 +34,16 @@ NDefines.NCountry.MAX_WAR_SUPPORT = 1.0							-- max war support
 
 NDefines.NCountry.INTEL_FROM_ALLIANCE_FACTOR = 0.5				-- Multiplied to the difference between a country intel and the maximum value in the alliance to compute the amount of intel that flows from the alliance to that country. 0 means no alliance contribution, 1 means a country intel's is the same as the max in the alliance.
 
+NDefines.NCountry.MAJOR_IC_RATIO = 3							-- difference in total factories needed to be considered major with respect to other nation
+NDefines.NCountry.MAJOR_MIN_FACTORIES = 30						-- need at least these many factories to become a major
+NDefines.NCountry.MIN_MAJOR_COUNTRIES = 10						-- MIN_MAJOR_COUNTRIES countries with most factories will be considered as major countries
+NDefines.NCountry.ADDITIONAL_MAJOR_COUNTRIES_IC_RATIO = 0.5		-- Countries will also be considered major when having more factories that the average of top MIN_MAJOR_COUNTRIES countries' factories times ADDITIONAL_MAJOR_COUNTRIES_IC_RATIO
+
 NDefines.NCountry.SPECIAL_FORCES_CAP_BASE = 0.2					-- Max ammount of special forces battalions is total number of non-special forces battalions multiplied by this and modified by a country modifier
 NDefines.NCountry.SPECIAL_FORCES_CAP_MIN = 48					-- You can have a minimum of this many special forces battalions, regardless of the number of non-special forces battalions you have, this can also be modified by a country modifier
 
+
+NDefines.NProduction.CAPITULATE_STOCKPILES_RATIO = 0.50								-- How much equipment from deployed divisions will be transferred on capitulation
 
 
 NDefines.NBuildings.OWNER_CHANGE_EXTRA_SHARED_SLOTS_FACTOR = 1 	-- Scale factor of extra shared slots when state owner change.
@@ -52,6 +59,9 @@ NDefines.NMilitary.CORPS_COMMANDER_ARMIES_CAP = -1				-- how many armies a corps
 NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 12				-- how many divisions a field marshall is limited to. 0 = inf, < 0 = blocked
 NDefines.NMilitary.FIELD_MARSHAL_ARMIES_CAP = 3					-- how many armies a field marshall is limited to. 0 = inf, < 0 = blocked
 
+NDefines.NMilitary.MAX_DIVISION_SUPPORT_HEIGHT = 8				-- Max height of support in division designer.
+NDefines.NMilitary.MAX_REGIMENTAL_SUPPORT_HEIGHT = 2			-- Max height of regimental supports in division designer.
+
 NDefines.NMilitary.UNIT_EXP_LEVELS = { 0.1, 0.3, 0.75, 0.9 }	-- Experience needed to progress to the next level
 
 NDefines.NMilitary.EQUIPMENT_COMBAT_LOSS_FACTOR = 0.50			-- % of equipment lost to strength ratio in combat, so some % is returned if below 1
@@ -63,6 +73,20 @@ NDefines.NAir.AIR_REGION_SUPERIORITY_PIXEL_SCALE = 0.02			-- air superiority sca
 
 
 NDefines.NNavy.NAVAL_RANGE_TO_INGAME_DISTANCE = 0.24			-- Scale the ship stats "naval_range" to the ingame distance
+
+
+
+-- Calculating wanted nr of divisions
+NDefines.NAI.WANTED_UNITS_INDUSTRY_FACTOR = 1.00				-- How many units a country wants is partially based on how much military industry that is available
+NDefines.NAI.WANTED_UNITS_MANPOWER_DIVISOR = 42000				-- Normalizing divisor for AI manpower. (for each x max available manpower, they want one division)
+NDefines.NAI.WANTED_UNITS_WEIGHT_FRONTS_WANT = 0.20				-- Weight of front needs when computing final nr wanted units
+NDefines.NAI.WANTED_UNITS_WEIGHT_FACTORIES = 0.50				-- Weight of military factories when computing final nr wanted units
+NDefines.NAI.WANTED_UNITS_WEIGHT_MANPOWER = 0.25				-- Weight of manpower availability when computing final nr wanted units
+-- End of calculating wanted nr of divisions
+NDefines.NAI.WANTED_UNITS_MAX_WANTED_CAP = 150					-- Maximum wanted divisions for a country. This can be exceeded by certain hardcoded multipliers, but not by base calculation logic.
+NDefines.NAI.MIN_FIELD_STRENGTH_TO_BUILD_UNITS = 0.85			-- Cancel unit production if below this to get resources out to units in the field
+NDefines.NAI.MIN_MANPOWER_TO_BUILD_UNITS = 0.85					-- Cancel unit production if below this to get resources out to units in the field
+NDefines.NAI.PRODUCTION_EQUIPMENT_SURPLUS_FACTOR = 0.75			-- Base value for how much of currently used equipment the AI will at least strive to have in stock
 
 
 

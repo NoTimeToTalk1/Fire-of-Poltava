@@ -528,12 +528,26 @@ country_event = { #Territorial Defence Forces
 			priority = 0
 			template_counter = 0
 			regiments = {
-				regular_infantry = { x = 0 y = 0 }
-				regular_infantry = { x = 0 y = 1 }
-				regular_infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+				infantry = { x = 3 y = 0 }
+				infantry = { x = 3 y = 1 }
+				infantry = { x = 3 y = 2 }
+				infantry = { x = 4 y = 0 }
+				infantry = { x = 4 y = 1 }
+				infantry = { x = 4 y = 2 }
 			}
 			support = {
-				military_police = { x = 0 y = 0 }
+				logistics_company = { x = 0 y = 0 }
+				signal_company = { x = 0 y = 1 }
+				anti_air = { x = 0 y = 2 }
 			}
 			override_model = UKR_Militia_Bat_0_entity
 		}
@@ -557,11 +571,11 @@ country_event = { #Special Operations Forces
 			division_names_group = UKR_INF_01
 			priority = 2
 			regiments = {
-				afu_sof = { x = 0 y = 0 }
-				afu_sof = { x = 0 y = 1 }
-				afu_sof = { x = 0 y = 2 }
-				afu_sof = { x = 1 y = 0 }
-				afu_sof = { x = 1 y = 1 }
+				special_forces = { x = 0 y = 0 }
+				special_forces = { x = 0 y = 1 }
+				special_forces = { x = 0 y = 2 }
+				special_forces = { x = 1 y = 0 }
+				special_forces = { x = 1 y = 1 }
 			}
 			support = {
 				maintenance_company = { x = 0 y = 0 }
@@ -661,18 +675,18 @@ country_event = { #oh fuck
         OR = {
             DPR = {
                 has_war_with = AFU
-                surrender_progress > 0.6
+                surrender_progress > 0.65
             }
             LPR = {
                 has_war_with = AFU
-                surrender_progress > 0.6
+                surrender_progress > 0.65
             }
         }
     }
 
     immediate = {
 		AFU = {
-			country_event = { id = afu.19 days = 14 }
+			country_event = { id = afu.19 days = 7 }
 		}
     }
 

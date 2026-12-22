@@ -1,0 +1,712 @@
+# options for map_icon_category:
+# For land units: infantry,armored,other
+# For sea units: ship,transport,uboat
+
+sub_units = {
+
+##################################################
+##########         LEG INFANTRY         ##########
+##################################################
+
+	infantry = {
+		abbreviation = "INF"
+		sprite = infantry
+		map_icon_category = infantry
+
+		priority = 1000
+		ai_priority = 200
+		active = yes
+
+		type = {
+			infantry
+		}
+
+		group = infantry
+
+		categories = {
+			category_front_line
+			category_light_infantry
+			category_all_infantry
+			category_army
+		}
+
+		combat_width = 2
+
+		#Size Definitions
+		max_strength = 30
+		max_organisation = 60
+		default_morale = 0.3
+		manpower = 100
+
+		#Misc Abilities
+		training_time = 90
+		suppression = 2.0
+		weight = 0.5
+		supply_consumption = 0.06
+
+		transport = infantry_equipment
+
+		essential = {
+			infantry_equipment
+		}
+
+		need = {
+			infantry_equipment = 100
+			#anti_air_equipment = 3 #set in techs instead
+		}
+	}
+
+	militia = {
+		abbreviation = "MIL"
+		sprite = infantry
+		map_icon_category = infantry
+		
+		priority = 599
+		ai_priority = 200
+		active = yes
+
+		type = {
+			infantry
+		}
+		
+		group = infantry
+		
+		categories = {
+			category_front_line
+			category_light_infantry
+			category_all_infantry
+			category_army
+		}
+		
+		combat_width = 2
+		
+		#Size Definitions
+		max_strength = 20
+		max_organisation = 45
+		default_morale = 0.2
+		manpower = 75
+
+		#Misc Abilities
+		training_time = 40
+		suppression = 1.5
+		weight = 0.5
+		supply_consumption = 0.05
+
+		# Lower training & heavy weapon organic firepower than regulars
+		soft_attack = -0.10
+		hard_attack = -0.20
+		breakthrough = -0.20
+
+		essential = {
+			infantry_equipment
+		}
+
+		need = {
+			infantry_equipment = 75
+		}
+
+		# Terrain bonuses
+		# Militias excel at defending
+		hills = {
+			attack = 0.05
+			defence = 0.15
+		}
+		forest = {
+			attack = 0.05
+			defence = 0.15
+		}
+		mountain = {
+			attack = 0.05
+			defence = 0.15
+		}
+		urban = {
+			attack = 0.10
+			defence = 0.25
+		}
+	}
+
+	penal_battalion = {
+		abbreviation = "PEN"
+		sprite = infantry
+		map_icon_category = infantry
+		
+		priority = 400 #600
+		ai_priority = 150 #200
+		active = no
+
+		type = {
+			infantry
+		}
+
+		group = infantry
+
+		categories = {
+			category_front_line
+			category_light_infantry
+			category_all_infantry
+			category_army
+		}
+
+		combat_width = 2
+
+		#Size Definitions
+		max_strength = 15 #25 (HP)
+		max_organisation = 70 #60 -> Lower HP but higher Org: They should keep fighting longer
+		default_morale = 0.4 #0.3 (Recovery) -> Easy to get more punishees
+		manpower = 75 #100 -> Usually no more than 75
+
+		#Misc Abilities
+		training_time = 45 #90 -> Already trained
+		suppression = 0.5 #1.5 -> Not for suppression roles
+		weight = 0.5
+		supply_consumption = 0.05 #0.07 -> Don't need that much supply, and they have lower HP
+
+		# Expendable assault troops: poor defense & training, kept pushing by Org
+		soft_attack = -0.10
+		hard_attack = -0.25
+		defense = -0.20
+
+		essential = {
+			infantry_equipment
+		}
+
+		need = {
+			infantry_equipment = 75 #100 -> Same ratio as regular Infantry			
+		}
+	}
+
+	cavalry = {
+		abbreviation = "CAV"
+		sprite = cavalry
+		map_icon_category = other
+		priority = 599
+		ai_priority = 200
+		active = no
+		cavalry = yes
+
+		type = {
+			infantry
+		}
+		
+		group = mobile
+		
+		categories = {
+			category_front_line
+			category_cavalry
+			category_all_infantry
+			category_army
+		}
+		
+		combat_width = 2
+		
+		#Size Definitions
+		max_organisation = 60
+		max_strength = 25
+		default_morale = 0.3
+		manpower = 100
+
+		#Misc Abilities
+		maximum_speed = 0.6
+		training_time = 100
+		weight = 0.5
+		supply_consumption = 0.06
+		suppression = 2.0
+
+		essential = {
+			infantry_equipment
+		}
+
+		need = {
+			infantry_equipment = 100
+		}
+
+		forest = {
+			attack = -0.05
+		}
+		hills = {
+			attack = -0.05
+		}
+		mountain = {
+			attack = -0.1
+			movement = -0.05
+		}
+		urban = {
+			attack = -0.1
+		}
+		amphibious = {
+			attack = -0.4
+		}
+	}
+
+##################################################
+##########      MOTORIZED INFANTRY      ##########
+##################################################
+
+	motorized = {
+		abbreviation = "MOT"
+		sprite = motorized
+		map_icon_category = infantry
+
+		priority = 1253
+		ai_priority = 200
+		active = no
+
+		type = {
+			motorized
+		}
+
+		group = mobile
+
+		categories = {
+			category_front_line
+			category_light_infantry
+			category_all_infantry
+			category_army
+		}
+
+		combat_width = 2
+
+		#Size Definitions
+		max_strength = 30
+		max_organisation = 60
+		default_morale = 0.30
+		manpower = 125
+
+		#Misc Abilities
+		training_time = 90
+		suppression = 2.0
+		weight = 0.75
+		supply_consumption = 0.10
+
+		# this is what moves us and sets speed
+		transport = motorized_equipment
+
+		essential = {
+			infantry_equipment
+			motorized_equipment
+		}
+
+		need = {
+			infantry_equipment = 100
+			motorized_equipment = 15
+			#anti_air_equipment = 3 #set in techs instead
+		}
+
+		forest = {
+			attack = -0.2
+			movement = -0.4
+		}
+		hills = {
+			attack = -0.1
+			movement = -0.15
+		}
+		mountain = {
+			attack = -0.35
+			movement = -0.4
+		}
+		marsh = {
+			attack = -0.15
+			movement = -0.35
+		}
+		urban = {
+			attack = -0.15
+		}
+		river = {
+			attack = -0.25
+			movement = -0.25
+		}
+		amphibious = {
+			attack = -0.35
+		}
+	}
+
+	mot_militia = {
+		abbreviation = "MMIL"
+		sprite = motorized
+		map_icon_category = infantry
+
+		ai_priority = 598
+		priority = 150
+		active = no
+
+		type = {
+			motorized
+		}
+
+		group = mobile
+
+		categories = {
+			category_front_line
+			category_light_infantry
+			category_all_infantry
+			category_army
+		}
+
+		combat_width = 2
+
+		#Size Definitions
+		max_strength = 15
+		max_organisation = 45
+		default_morale = 0.2
+		manpower = 75
+
+		#Misc Abilities
+		training_time = 40
+		suppression = 1.5
+		weight = 0.75
+		supply_consumption = 0.075
+		
+		# Lower training & heavy weapon organic firepower than regulars
+		soft_attack = -0.10
+		hard_attack = -0.20
+		breakthrough = -0.20
+
+		transport = motorized_equipment
+
+		essential = {
+			infantry_equipment
+			motorized_equipment
+		}
+
+		need = {
+			infantry_equipment = 75
+			motorized_equipment = 10
+		}
+
+		forest = {
+			attack = -0.25
+			movement = -0.4
+		}
+		mountain = {
+			attack = -0.3
+			defence = -0.15
+			movement = -0.35
+		}
+		marsh = {
+			attack = -0.2
+			movement = -0.35
+		}
+		urban = {
+			defence = 0.10
+		}
+	}
+
+##################################################
+##########       SPECIAL INFANTRY       ##########
+##################################################
+
+	special_forces = {
+		abbreviation = "SOF"
+		sprite = infantry
+		map_icon_category = infantry
+		special_forces = yes
+
+		priority = 605
+		ai_priority = 200
+		active = no
+
+		type = {
+			motorized
+		}
+
+		group = infantry
+
+		categories = {
+			category_front_line
+			category_all_infantry
+			category_army
+			category_special_forces
+		}
+
+		combat_width = 2
+
+		#Size Definitions
+		max_strength = 30
+		max_organisation = 75
+		default_morale = 0.45
+		manpower = 100
+
+		#Misc Abilities
+		training_time = 175
+		suppression = 3.5
+		weight = 0.75
+		supply_consumption = 0.12
+		recon = 1.5
+
+		# Elite combat efficiency
+		soft_attack = 0.15
+		defense = 0.15
+		breakthrough = 0.25
+
+		transport = armored_car_equipment
+
+		essential = {
+			infantry_equipment
+			support_equipment
+			armored_car_equipment
+		}
+
+		need = {
+			infantry_equipment = 100
+			support_equipment = 40
+			armored_car_equipment = 15
+		}
+
+		forest = {
+			attack = 0.10
+			defence = 0.15
+		}
+		urban = {
+			attack = 0.20
+			defence = 0.20
+			movement = 0.10
+		}
+		fort = {
+			attack = 0.20
+		}
+		river = {
+			attack = 0.15
+		}
+		desert = {
+			movement = 0.10
+		}
+	}
+
+	paratrooper = {
+		abbreviation = "PAR"
+		sprite = infantry
+		map_icon_category = infantry
+		special_forces = yes
+
+		priority = 602
+		ai_priority = 200
+		active = yes
+
+		type = {
+			infantry
+		}
+		
+		group = infantry
+		
+		categories = {
+			category_front_line
+			category_all_infantry
+			category_army
+			category_special_forces
+		}
+		
+		combat_width = 2
+		
+		#Size Definitions
+		max_strength = 25
+		max_organisation = 70
+		default_morale = 0.4
+		manpower = 100
+
+		#Misc Abilities
+		training_time = 160
+		suppression = 1.5
+		weight = 0.45
+		supply_consumption = 0.05
+		breakthrough = 0.15
+		maximum_speed = 0.05
+
+		can_be_parachuted = yes
+
+		essential = {
+			infantry_equipment
+			support_equipment
+		}
+
+		need = {
+			infantry_equipment = 100
+			support_equipment = 15
+		}
+
+		fort = {
+			attack = 0.15
+		}
+
+		urban = {
+			attack = 0.15
+			defence = 0.15
+			movement = 0.10
+		}
+	}
+
+	marine = {
+		abbreviation = "MRN"
+		sprite = infantry
+		map_icon_category = infantry
+		special_forces = yes
+		marines = yes
+		#can_exfiltrate_from_coast = yes
+
+		priority = 601
+		ai_priority = 200
+		active = yes
+
+		type = {
+			infantry
+		}
+
+		group = infantry
+
+		categories = {
+			category_front_line
+			category_all_infantry
+			category_army
+			category_special_forces
+		}
+
+		combat_width = 2
+
+		#Size Definitions
+		max_strength = 30
+		max_organisation = 70
+		default_morale = 0.4
+		manpower = 100
+
+		#Misc Abilities
+		training_time = 160
+		suppression = 1.5
+		weight = 0.5
+		supply_consumption = 0.05
+		breakthrough = 0.25
+		maximum_speed = 0.05
+
+		transport = infantry_equipment
+
+		essential = {
+			infantry_equipment
+			support_equipment
+		}
+
+		need = {
+			infantry_equipment = 100
+			support_equipment = 10
+		}
+
+		marsh = {
+			attack = 0.25
+			movement = 0.15
+		}
+		river = {
+			attack = 0.50
+			movement = 0.25
+		}
+		amphibious = {
+			attack = 0.75
+		}
+	}
+
+	mountaineers = { #rangers/jagers
+		abbreviation = "MTN"
+		sprite = infantry
+		map_icon_category = infantry
+		special_forces = yes
+		mountaineers = yes
+
+		priority = 601
+		ai_priority = 200
+		active = yes
+
+		type = {
+			infantry
+		}
+
+		group = infantry
+
+		categories = {
+			category_front_line
+			category_all_infantry
+			category_army
+			category_special_forces
+		}
+
+		combat_width = 2
+
+		#Size Definitions
+		max_strength = 30
+		max_organisation = 70
+		default_morale = 0.4
+		manpower = 100
+
+		#Misc Abilities
+		training_time = 160
+		suppression = 1.5
+		weight = 0.5
+		supply_consumption = 0.05
+		breakthrough = 0.20
+		maximum_speed = 0.10
+
+		transport = infantry_equipment
+
+		essential = {
+			infantry_equipment
+			support_equipment
+		}
+
+		need = {
+			infantry_equipment = 100
+			support_equipment = 15
+		}
+
+		forest = {
+			attack = 0.10
+			defence = 0.15
+			movement = 0.15
+		}
+		hills = {
+			attack = 0.20
+			defence = 0.15
+			movement = 0.15
+		}
+		mountain = {
+			attack = 0.40
+			defence = 0.20
+			movement = 0.20
+		}
+	}
+	
+##################################################
+##########            OTHERS            ##########
+##################################################
+
+	fake_intel_unit = {
+		sprite = infantry
+		map_icon_category = infantry
+
+		priority = 0
+		ai_priority = 0
+		active = no
+
+		type = {
+			infantry
+		}
+
+		group = infantry
+
+		categories = {
+			category_army
+		}
+
+		combat_width = 1
+
+		#Size Definitions
+		max_strength = 1
+		max_organisation = 100
+		default_morale = 0.3
+		manpower = 0
+
+		#Misc Abilities
+		training_time = 90
+		suppression = 1
+		weight = 0.5
+		supply_consumption = 0.0
+
+		need = {
+			infantry_equipment = 1
+		}
+	}
+}

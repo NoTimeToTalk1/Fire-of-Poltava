@@ -3292,10 +3292,23 @@ shared_focus = {
 	}
 
 	completion_reward = {
-		add_ideas = fop_commercial_policy_heavy_protectionism
-		swap_ideas = {
-			remove_idea = DPR_new_economic_course_1
-			add_idea = DPR_new_economic_course_2
+		if = {
+			limit = {
+				has_idea = DPR_new_economic_course_1
+			}
+			swap_ideas = {
+				remove_idea = DPR_new_economic_course_1
+				add_idea = DPR_new_economic_course_2
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = DPR_new_economic_course_2
+			}
+			swap_ideas = {
+				remove_idea = DPR_new_economic_course_2
+				add_idea = DPR_new_economic_course_3
+			}
 		}
 	}
 }
@@ -3315,9 +3328,23 @@ shared_focus = {
 	}
 
 	completion_reward = {
-		swap_ideas = {
-			remove_idea = DPR_new_economic_course_2
-			add_idea = DPR_new_economic_course_3
+		if = {
+			limit = {
+				has_idea = DPR_new_economic_course_1
+			}
+			swap_ideas = {
+				remove_idea = DPR_new_economic_course_1
+				add_idea = DPR_new_economic_course_2
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = DPR_new_economic_course_2
+			}
+			swap_ideas = {
+				remove_idea = DPR_new_economic_course_2
+				add_idea = DPR_new_economic_course_3
+			}
 		}
 	}
 }
@@ -3359,6 +3386,7 @@ shared_focus = {
 	}
 
 	completion_reward = {
+		add_ideas = fop_commercial_policy_heavy_protectionism
 		swap_ideas = {
 			remove_idea = DPR_new_economic_course_3
 			add_idea = DPR_new_economic_course_4

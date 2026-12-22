@@ -1,515 +1,1639 @@
-#####-------------------------------------------------------> Modified by MihaVar
+#####-------------------------------------------------------> Modified by Orig (Cleaned by AI)
 
 technologies = {
 
 	### ROOT ###
+
 	electronic_mechanical_engineering = {
-		start_year = 1991
-		research_cost = 1
-		
-		research_speed_factor = 0.05
-		
-		enable_equipment_modules = { 
-			ship_fire_control_system_0
-			ship_torpedo_data_computer_0
+
+		research_speed_factor = 0.03
+
+		path = {
+			leads_to_tech = telecommunication_improvements
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = enhanced_radar
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = makeshift_pcb
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = standardisation_of_servers
+			research_cost_coeff = 1
 		}
 
-		folder = { name = electronics_folder position = { x = 0 y = 0 } }
-		categories = { electronics }
+		research_cost = 1
+		start_year = 1991
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 0 }
+		}
 
-		path = { leads_to_tech = telecommunication_improvements }
-		path = { leads_to_tech = enhanced_radar }
-		path = { leads_to_tech = makeshift_pcb }
-        path = { leads_to_tech = standardisation_of_servers }
+		categories = {
+			electronics
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
 	}
+
+	### TELECOMMUNICATION COLUMN ###
 
 	telecommunication_improvements = {
-		start_year = 2020
-		research_cost = 1
 
-		enable_equipment_modules = { 
-			tank_radio_1
-			radio_navigation_1
-		}
+		initiative_factor = 0.02
+		research_speed_factor = 0.02
 
-		initiative_factor = 0.05
-		research_speed_factor = 0.05
-
-		folder = { name = electronics_folder position = { x = 0 y = 2 } }
-		categories = { electronics telecommunication }
 		path = {
 			leads_to_tech = network_3g
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2020
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 2 }
+		}
+
+		categories = {
+			electronics
+			telecommunication
+		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
 		}
 	}
-	
-	network_3g = {
-		start_year = 2023
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 0 y = 4 } }
-		categories = { electronics telecommunication }
-		
-		initiative_factor = 0.05
 
-		path = { leads_to_tech = internet_bandwidth }
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (3G in 2023)
+	network_3g = {
+
+		initiative_factor = 0.02
+
+		path = {
+			leads_to_tech = internet_bandwidth
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2023
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 4 }
+		}
+
+		categories = {
+			electronics
+			telecommunication
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2023.6.1"
+			}
+		}
 	}
 
 	internet_bandwidth = {
-		start_year = 2026
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 0 y = 6 } }
-		categories = { electronics telecommunication }
-		
-		initiative_factor = 0.05
 
-		path = { leads_to_tech = network_4g }
+		initiative_factor = 0.02
+		coordination_bonus = 0.01
+
+		path = {
+			leads_to_tech = network_4g
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 6 }
+		}
+
+		categories = {
+			electronics
+			telecommunication
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
 	}
 
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (4G in 2028)
 	network_4g = {
-		start_year = 2028
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 0 y = 8 } }
-		categories = { electronics telecommunication }
-		
-		initiative_factor = 0.05
 
-		path = { leads_to_tech = network_5g }
+		initiative_factor = 0.02
+
+		path = {
+			leads_to_tech = network_5g
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2028
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 8 }
+		}
+
+		categories = {
+			electronics
+			telecommunication
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
 	}
 
 	network_5g = {
+
+		initiative_factor = 0.03
+		coordination_bonus = 0.02
+
+		research_cost = 1.5
 		start_year = 2030
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 0 y = 10 } }
-		
-		initiative_factor = 0.05
-		
-		categories = { electronics telecommunication }
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 10 }
+		}
+
+		categories = {
+			electronics
+			telecommunication
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2030.1.1"
+			}
+		}
 	}
 
-	###############
-	# RADAR COLUMN
-	###############
-	
+	### RADAR COLUMN ###
+
 	enhanced_radar = {
-		start_year = 2020
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 2 y = 3 } }
-		categories = { 
-			electronics
-			radar_tech 
-			}
 
 		coordination_bonus = 0.01
+		static_anti_air_hit_chance_factor = 0.05
 
 		enable_building = {
 			building = radar_station
 			level = 1
 		}
 
+		path = {
+			leads_to_tech = increased_bandwidth
+			research_cost_coeff = 1
+		}
 
-		path = { leads_to_tech = increased_bandwidth }
+		research_cost = 1.5
+		start_year = 2020
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 3 }
+		}
+
+		categories = {
+			electronics
+			radar_tech
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 20
+			}
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+		}
 	}
 
 	increased_bandwidth = {
-		start_year = 2023
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 2 y = 5 } }
-		categories = { 
-			electronics
-			radar_tech 
-			}
+
+		static_anti_air_hit_chance_factor = 0.05
+		air_intercept_efficiency = 0.03
 
 		enable_building = {
 			building = radar_station
 			level = 2
 		}
 
-		enable_equipment_modules = { 
-			ship_radar_1
-			tank_radio_2
-			radio_navigation_2
+		path = {
+			leads_to_tech = broader_cover
+			research_cost_coeff = 1
 		}
 
-		path = { leads_to_tech = broader_cover }
+		research_cost = 1.5
+		start_year = 2023
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 5 }
+		}
+
+		categories = {
+			electronics
+			radar_tech
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 24
+			}
+			modifier = {
+				factor = 1.5
+				date > "2023.6.1"
+			}
+		}
 	}
 
 	broader_cover = {
-		start_year = 2026
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 2 y = 7 } }
-		categories = { 
-			electronics
-			radar_tech 
-			}
+
+		static_anti_air_hit_chance_factor = 0.05
+		air_intercept_efficiency = 0.03
 
 		enable_building = {
 			building = radar_station
 			level = 3
 		}
 
-		enable_equipment_modules = { 
-			ship_radar_2
+		path = {
+			leads_to_tech = satellite_radars
+			research_cost_coeff = 1
 		}
 
-		path = { leads_to_tech = satellite_radars }
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 7 }
+		}
+
+		categories = {
+			electronics
+			radar_tech
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 28
+			}
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
 	}
 
 	satellite_radars = {
-		start_year = 2030
-		research_cost = 1
-		
+
+		static_anti_air_hit_chance_factor = 0.05
+		recon_factor = 0.05
+
 		enable_building = {
 			building = radar_station
 			level = 4
 		}
 
-		enable_equipment_modules = { 
-			ship_radar_3
-			air_air_radar_1
-			tank_radio_3
-			air_ground_radar_1
+		research_cost = 2
+		start_year = 2030
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 9 }
 		}
 
-		folder = { name = electronics_folder position = { x = 2 y = 9 } }
-		categories = { 
+		categories = {
 			electronics
-			radar_tech 
-			}
+			radar_tech
+		}
 
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 35
+			}
+			modifier = {
+				factor = 1.5
+				date > "2030.1.1"
+			}
+		}
 	}
 
-	############################
-	# PCB MAIN
-	############################
+	### PCB MAIN ###
 
 	makeshift_pcb = {
+
+		production_factory_efficiency_gain_factor = 0.02
+
+		artillery_equipment = {
+			reliability = 0.03
+		}
+		motorized_equipment = {
+			reliability = 0.03
+		}
+
+		path = {
+			leads_to_tech = basic_pcbs
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
 		start_year = 2020
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 4 y = 2 } }
-		
-		enable_equipment_modules = {
-			bomb_sights_1
-		}
-		
-
-		artillery = { 
-			reliability = 0.05
-		}
-		motorized = { 
-			reliability = 0.05
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 2 }
 		}
 
+		categories = {
+			electronics
+			computing
+		}
 
+		ai_will_do = {
+			factor = 2.5
 
-		path = { leads_to_tech = basic_pcbs }
-		categories = { electronics computing }
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+		}
 	}
 
 	basic_pcbs = {
-		start_year = 2023
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 4 y = 4 } }
 
-		enable_equipment_modules = {
-			stabilizer
-			bomb_sights_2
-			ship_fire_control_system_1
+		research_speed_factor = 0.02
+		production_factory_efficiency_gain_factor = 0.02
+
+		path = {
+			leads_to_tech = improved_industrial_pcb
+			research_cost_coeff = 1
 		}
-		path = { leads_to_tech = improved_industrial_pcb }
-		path = { leads_to_tech = hdi_pcbs }
-		categories = { electronics computing }
+		path = {
+			leads_to_tech = hdi_pcbs
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2023
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 4 }
+		}
+
+		categories = {
+			electronics
+			computing
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2023.6.1"
+			}
+		}
 	}
 
 	hdi_pcbs = {
+
+		research_speed_factor = 0.02
+		coordination_bonus = 0.01
+
+		path = {
+			leads_to_tech = four_layer_pcbs
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
 		start_year = 2026
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 4 y = 6 } }
-
-		enable_equipment_modules = { 
-			ship_fire_control_system_2
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 6 }
 		}
-	
-		path = { leads_to_tech = four_layer_pcbs }
-		categories = { electronics computing }
+
+		categories = {
+			electronics
+			computing
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
 	}
 
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (4-layer PCBs in 2028 after HDI, originally DLC-module only)
 	four_layer_pcbs = {
-		start_year = 2028
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 4 y = 8 } }
-		
-		enable_equipment_modules = { 
-			ship_fire_control_system_3
+
+		research_speed_factor = 0.02
+
+		path = {
+			leads_to_tech = futuristic_pcbs
+			research_cost_coeff = 1
 		}
-		path = { leads_to_tech = futuristic_pcbs }
-		categories = { electronics computing }
+
+		research_cost = 1.5
+		start_year = 2028
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 8 }
+		}
+
+		categories = {
+			electronics
+			computing
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
 	}
 
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (Originally gave nuclear_production_factor for PCBs)
 	futuristic_pcbs = {
+
+		research_speed_factor = 0.03
+
+		research_cost = 2
 		start_year = 2030
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 4 y = 10 } }
-		categories = { electronics computing }
-		
-        nuclear_production_factor = 0.02
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 10 }
+		}
+
+		categories = {
+			electronics
+			computing
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2030.1.1"
+			}
+		}
 	}
 
-	############################
-	# INDUSTRIAL PCB BRANCH
-	############################
+	### INDUSTRIAL PCB BRANCH ###
 
 	improved_industrial_pcb = {
-		start_year = 2026
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 6 y = 6 } }
-		
-		industrial_capacity_factory = 0.05
-		industrial_capacity_dockyard = 0.05
 
-		path = { leads_to_tech = advanced_industrial_pcb }
-		categories = { electronics computing }
+		industrial_capacity_factory = 0.03
+		industrial_capacity_dockyard = 0.03
+
+		path = {
+			leads_to_tech = advanced_industrial_pcb
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 6 }
+		}
+
+		categories = {
+			electronics
+			computing
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
 	}
 
 	advanced_industrial_pcb = {
-		start_year = 2028
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 6 y = 8 } }
-		
-		industrial_capacity_factory = 0.05
-		industrial_capacity_dockyard = 0.05
 
-		path = { leads_to_tech = accelerated_industrial_pcb }
-		categories = { electronics computing }
+		industrial_capacity_factory = 0.03
+		industrial_capacity_dockyard = 0.03
+
+		path = {
+			leads_to_tech = accelerated_industrial_pcb
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2028
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 8 }
+		}
+
+		categories = {
+			electronics
+			computing
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
 	}
 
 	accelerated_industrial_pcb = {
-		start_year = 2030
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 6 y = 10 } }
-		categories = { electronics computing }
-		
-		industrial_capacity_factory = 0.05
-		industrial_capacity_dockyard = 0.05
 
+		industrial_capacity_factory = 0.04
+		industrial_capacity_dockyard = 0.04
+
+		research_cost = 2
+		start_year = 2030
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 10 }
+		}
+
+		categories = {
+			electronics
+			computing
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2030.1.1"
+			}
+		}
 	}
 
-	############################
-	# SERVERS ROOT
-	############################
+	### SERVERS ROOT ###
 
 	standardisation_of_servers = {
-		start_year = 2020
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 10 y = 2 } }
 
-		path = { leads_to_tech = upgraded_servers }
-		path = { leads_to_tech = basic_cybersecurity }
-		path = { leads_to_tech = computer_military_usage }
-		categories = { electronics computing }
+		research_speed_factor = 0.02
+
+		path = {
+			leads_to_tech = upgraded_servers
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = basic_cybersecurity
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = computer_military_usage
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2020
+		folder = {
+			name = electronics_folder
+			position = { x = 10 y = 2 }
+		}
+
+		categories = {
+			electronics
+			computing
+		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+		}
 	}
 
 	upgraded_servers = {
-		start_year = 2023
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 10 y = 4 } }
 
-		path = { leads_to_tech = advanced_computing }
-		path = { leads_to_tech = rule_ai }
-		path = { leads_to_tech = vr_1 }
-		categories = { electronics computing }
+		research_speed_factor = 0.02
+		decryption = 0.5
+
+		path = {
+			leads_to_tech = advanced_computing
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = rule_ai
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = vr_1
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2023
+		folder = {
+			name = electronics_folder
+			position = { x = 10 y = 4 }
+		}
+
+		categories = {
+			electronics
+			computing
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2023.6.1"
+			}
+		}
 	}
 
-	############################
-	# SUPERCOMPUTERS
-	############################
+	### SUPERCOMPUTERS ###
 
 	advanced_computing = {
-		start_year = 2026
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 10 y = 6 } }
 
-		path = { leads_to_tech = supercomputer_standard }
-		categories = { electronics computing }
-		
-		research_speed_factor = 0.05
-		factory_energy_consumption = 0.01
+		research_speed_factor = 0.03
+		# factory_energy_consumption = 0.01
+
+		path = {
+			leads_to_tech = supercomputer_standard
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = electronics_folder
+			position = { x = 10 y = 6 }
+		}
+
+		categories = {
+			electronics
+			computing
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
 	}
 
 	supercomputer_standard = {
-		start_year = 2028
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 10 y = 8 } }
 
-		path = { leads_to_tech = supercomputer_advanced }
-		categories = { electronics computing }
-		
-		research_speed_factor = 0.05
-		factory_energy_consumption = 0.01
+		research_speed_factor = 0.03
+		# factory_energy_consumption = 0.01
+
+		path = {
+			leads_to_tech = supercomputer_advanced
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2028
+		folder = {
+			name = electronics_folder
+			position = { x = 10 y = 8 }
+		}
+
+		categories = {
+			electronics
+			computing
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
 	}
 
 	supercomputer_advanced = {
+
+		research_speed_factor = 0.03
+		# factory_energy_consumption = 0.01
+
+		research_cost = 2
 		start_year = 2030
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 10 y = 10 } }
-		categories = { electronics computing }
-		
-		research_speed_factor = 0.05
-		factory_energy_consumption = 0.01
+		folder = {
+			name = electronics_folder
+			position = { x = 10 y = 10 }
+		}
+
+		categories = {
+			electronics
+			computing
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2030.1.1"
+			}
+		}
 	}
 
-	############################
-	# AI
-	############################
+	### AI ###
 
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (Was an exact duplicate of Supercomputers)
 	rule_ai = {
-		start_year = 2026
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 12 y = 6 } }
 
-		path = { leads_to_tech = deep_ai }
-		categories = { electronics ai_computing }
-		
-		research_speed_factor = 0.05
-		factory_energy_consumption = 0.01
+		planning_speed = 0.05
+		production_factory_efficiency_gain_factor = 0.02
+		# factory_energy_consumption = 0.01
+
+		path = {
+			leads_to_tech = deep_ai
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = electronics_folder
+			position = { x = 12 y = 6 }
+		}
+
+		categories = {
+			electronics
+			ai_computing
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
 	}
 
 	deep_ai = {
+
+		planning_speed = 0.05
+		production_factory_efficiency_gain_factor = 0.03
+		# factory_energy_consumption = 0.01
+
+		path = {
+			leads_to_tech = general_ai
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
 		start_year = 2028
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 12 y = 8 } }
+		folder = {
+			name = electronics_folder
+			position = { x = 12 y = 8 }
+		}
 
-		path = { leads_to_tech = general_ai }
-		categories = { electronics ai_computing }
-		
-		research_speed_factor = 0.05
-		factory_energy_consumption = 0.01
+		categories = {
+			electronics
+			ai_computing
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
 	}
 
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (AGI in 2030)
 	general_ai = {
+
+		research_speed_factor = 0.03
+		planning_speed = 0.05
+		industrial_capacity_factory = 0.03
+		# factory_energy_consumption = 0.01
+
+		research_cost = 2
 		start_year = 2030
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 12 y = 10 } }
-		categories = { electronics ai_computing }
-		
-		research_speed_factor = 0.05
-		factory_energy_consumption = 0.01
+		folder = {
+			name = electronics_folder
+			position = { x = 12 y = 10 }
+		}
+
+		categories = {
+			electronics
+			ai_computing
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2030.1.1"
+			}
+		}
 	}
 
-	############################
-	# VR
-	############################
+	### VR ###
 
 	vr_1 = {
-		start_year = 2026
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 14 y = 6 } }
 
-		path = { leads_to_tech = vr_2 }
-		categories = { electronics vr_computing }
-		
 		experience_gain_army_unit_factor = 0.05
-		experience_gain_army = 0.02
-		training_time_army_factor = -0.1
-		special_forces_training_time_factor = -0.1
+		training_time_army_factor = -0.05
+
+		path = {
+			leads_to_tech = vr_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = electronics_folder
+			position = { x = 14 y = 6 }
+		}
+
+		categories = {
+			electronics
+			vr_computing
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
 	}
 
 	vr_2 = {
-		start_year = 2028
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 14 y = 8 } }
 
-		path = { leads_to_tech = vr_3 }
-		categories = { electronics vr_computing }
-		
 		experience_gain_army_unit_factor = 0.05
-		experience_gain_army = 0.02
-		training_time_army_factor = -0.1
-		special_forces_training_time_factor = -0.1
+		training_time_army_factor = -0.05
+
+		path = {
+			leads_to_tech = vr_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2028
+		folder = {
+			name = electronics_folder
+			position = { x = 14 y = 8 }
+		}
+
+		categories = {
+			electronics
+			vr_computing
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
 	}
 
 	vr_3 = {
-		start_year = 2030
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 14 y = 10 } }
-		categories = { electronics vr_computing }
-		
+
 		experience_gain_army_unit_factor = 0.05
-		experience_gain_army = 0.02
-		training_time_army_factor = -0.1
-		special_forces_training_time_factor = -0.1
-	}
+		training_time_army_factor = -0.05
+		special_forces_training_time_factor = -0.05
 
-	############################
-	# CYBERSECURITY
-	############################
-
-	basic_cybersecurity = {
-		start_year = 2020
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 16 y = 2 } }
-		
-		on_research_complete = {
-			create_intelligence_agency = yes
+		research_cost = 1.5
+		start_year = 2030
+		folder = {
+			name = electronics_folder
+			position = { x = 14 y = 10 }
 		}
-		crypto_department_enabled = 1
-		crypto_strength = 1
-		decryption_power = 25
-		stability_factor = 0.1
-		
-		path = { leads_to_tech = virus_1 }
-		path = { leads_to_tech = vpn_1 }
-		path = { leads_to_tech = troll_1 }
-		categories = { electronics cybersecurity }
+
+		categories = {
+			electronics
+			vr_computing
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2030.1.1"
+			}
+		}
 	}
 
-	virus_1 = { start_year = 2023 research_cost = 1 folder = { name = electronics_folder position = { x = 16 y = 4 } } path = { leads_to_tech = virus_2 } categories = { electronics cybersecurity virus_cybersecurity } 
-	decryption_factor = 0.05 decryption_power_factor = 0.07 intel_network_gain_factor = 0.05 intel_network_gain = 0.1 }
-	virus_2 = { start_year = 2026 research_cost = 1 folder = { name = electronics_folder position = { x = 16 y = 6 } } path = { leads_to_tech = virus_3 } categories = { electronics cybersecurity virus_cybersecurity } 
-	decryption_factor = 0.05 decryption_power_factor = 0.07 intel_network_gain_factor = 0.05 intel_network_gain = 0.1 }
-	virus_3 = { start_year = 2028 research_cost = 1 folder = { name = electronics_folder position = { x = 16 y = 8 } } categories = { electronics cybersecurity virus_cybersecurity } 
-	decryption_factor = 0.05 decryption_power_factor = 0.07 intel_network_gain_factor = 0.05 intel_network_gain = 0.1 }
+	### CYBERSECURITY ###
 
-	vpn_1 = { start_year = 2023 research_cost = 1 folder = { name = electronics_folder position = { x = 18 y = 4 } } path = { leads_to_tech = vpn_2 } categories = { electronics cybersecurity vpn_cybersecurity }
-	encryption_factor = 0.1 own_operative_capture_chance_factor = -0.1 own_operative_intel_extraction_rate = -0.1 crypto_strength = 1 }
-	vpn_2 = { start_year = 2026 research_cost = 1 folder = { name = electronics_folder position = { x = 18 y = 6 } } path = { leads_to_tech = vpn_3 } categories = { electronics cybersecurity vpn_cybersecurity } 
-	encryption_factor = 0.1 own_operative_capture_chance_factor = -0.1 own_operative_intel_extraction_rate = -0.1 crypto_strength = 1 }
-	vpn_3 = { start_year = 2028 research_cost = 1 folder = { name = electronics_folder position = { x = 18 y = 8 } } categories = { electronics cybersecurity virus_cybersecurity } 
-	encryption_factor = 0.1 own_operative_capture_chance_factor = -0.1 own_operative_intel_extraction_rate = -0.1 crypto_strength = 1 }
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (Originally built around La Resistance spy agency DLC)
+	basic_cybersecurity = {
 
-	troll_1 = { start_year = 2023 research_cost = 1 folder = { name = electronics_folder position = { x = 20 y = 4 } } path = { leads_to_tech = troll_2 } categories = { electronics cybersecurity troll_cybersecurity } 
-	boost_ideology_mission_factor = 0.05  propaganda_mission_factor = 0.05 diplomatic_pressure_mission_factor = 0.05 political_power_factor = 0.05  }
-	troll_2 = { start_year = 2026 research_cost = 1 folder = { name = electronics_folder position = { x = 20 y = 6 } } path = { leads_to_tech = troll_3 } categories = { electronics cybersecurity troll_cybersecurity } 
-	boost_ideology_mission_factor = 0.05  propaganda_mission_factor = 0.05 diplomatic_pressure_mission_factor = 0.05 political_power_factor = 0.05  }
-	troll_3 = { start_year = 2028 research_cost = 1 folder = { name = electronics_folder position = { x = 20 y = 8 } } categories = { electronics cybersecurity troll_cybersecurity }
-	boost_ideology_mission_factor = 0.05  propaganda_mission_factor = 0.05 diplomatic_pressure_mission_factor = 0.05 political_power_factor = 0.05  }
+		encryption = 1
+		decryption = 1
+		stability_factor = 0.02
 
-	############################
-	# MILITARY COMPUTER USE
-	############################
+		path = {
+			leads_to_tech = virus_1
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = vpn_1
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = troll_1
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2020
+		folder = {
+			name = electronics_folder
+			position = { x = 16 y = 2 }
+		}
+
+		categories = {
+			electronics
+			cybersecurity
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+		}
+	}
+
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (Originally LaR spy network/decryption power branch)
+	virus_1 = {
+
+		decryption = 0.5
+		recon_factor = 0.02
+
+		path = {
+			leads_to_tech = virus_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2023
+		folder = {
+			name = electronics_folder
+			position = { x = 16 y = 4 }
+		}
+
+		categories = {
+			electronics
+			cybersecurity
+			virus_cybersecurity
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2023.6.1"
+			}
+		}
+	}
+
+	virus_2 = {
+
+		decryption = 0.5
+		recon_factor = 0.02
+
+		path = {
+			leads_to_tech = virus_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = electronics_folder
+			position = { x = 16 y = 6 }
+		}
+
+		categories = {
+			electronics
+			cybersecurity
+			virus_cybersecurity
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	virus_3 = {
+
+		decryption = 0.5
+		recon_factor = 0.02
+
+		research_cost = 1.5
+		start_year = 2028
+		folder = {
+			name = electronics_folder
+			position = { x = 16 y = 8 }
+		}
+
+		categories = {
+			electronics
+			cybersecurity
+			virus_cybersecurity
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (Originally LaR operative capture/crypto branch)
+	vpn_1 = {
+
+		encryption = 0.5
+		stability_factor = 0.01
+
+		path = {
+			leads_to_tech = vpn_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2023
+		folder = {
+			name = electronics_folder
+			position = { x = 18 y = 4 }
+		}
+
+		categories = {
+			electronics
+			cybersecurity
+			vpn_cybersecurity
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2023.6.1"
+			}
+		}
+	}
+
+	vpn_2 = {
+
+		encryption = 0.5
+		stability_factor = 0.01
+
+		path = {
+			leads_to_tech = vpn_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = electronics_folder
+			position = { x = 18 y = 6 }
+		}
+
+		categories = {
+			electronics
+			cybersecurity
+			vpn_cybersecurity
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	vpn_3 = {
+
+		encryption = 0.5
+		stability_factor = 0.01
+
+		research_cost = 1.5
+		start_year = 2028
+		folder = {
+			name = electronics_folder
+			position = { x = 18 y = 8 }
+		}
+
+		categories = {
+			electronics
+			cybersecurity
+			vpn_cybersecurity
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (Originally LaR spy missions branch)
+	troll_1 = {
+
+		political_power_factor = 0.03
+		war_support_factor = 0.02
+
+		path = {
+			leads_to_tech = troll_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2023
+		folder = {
+			name = electronics_folder
+			position = { x = 20 y = 4 }
+		}
+
+		categories = {
+			electronics
+			cybersecurity
+			troll_cybersecurity
+		}
+
+		ai_will_do = {
+			factor = 1.2
+
+			modifier = {
+				factor = 1.5
+				date > "2023.6.1"
+			}
+		}
+	}
+
+	troll_2 = {
+
+		political_power_factor = 0.03
+		war_support_factor = 0.02
+
+		path = {
+			leads_to_tech = troll_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = electronics_folder
+			position = { x = 20 y = 6 }
+		}
+
+		categories = {
+			electronics
+			cybersecurity
+			troll_cybersecurity
+		}
+
+		ai_will_do = {
+			factor = 1.2
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	troll_3 = {
+
+		political_power_factor = 0.03
+		war_support_factor = 0.02
+
+		research_cost = 1.5
+		start_year = 2028
+		folder = {
+			name = electronics_folder
+			position = { x = 20 y = 8 }
+		}
+
+		categories = {
+			electronics
+			cybersecurity
+			troll_cybersecurity
+		}
+
+		ai_will_do = {
+			factor = 1.2
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	### MILITARY COMPUTER USE ###
 
 	computer_military_usage = {
-		start_year = 2021
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 22 y = 2 } }
-		
-		max_planning_factor = 0.15
 
-		path = { leads_to_tech = osint_1 }
-		path = { leads_to_tech = messenger_1 }
-		path = { leads_to_tech = excel_1 }
-        categories = { electronics computing }
+		max_planning_factor = 0.05
+
+		path = {
+			leads_to_tech = osint_1
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = messenger_1
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = excel_1
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2021
+		folder = {
+			name = electronics_folder
+			position = { x = 22 y = 2 }
+		}
+
+		categories = {
+			electronics
+			computing
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2021.6.1"
+			}
+		}
 	}
 
-	osint_1 = { start_year = 2023 research_cost = 1 folder = { name = electronics_folder position = { x = 22 y = 4 } } path = { leads_to_tech = osint_2 } categories = { electronics osint_computing } recon_factor = 0.05 naval_hit_chance = 0.05 port_strike = 0.05 air_bombing_targetting = 0.05 air_strategic_bomber_bombing_factor = 0.05 ground_attack_factor = 0.05 rocket_attack_factor = 0.05 }
-	osint_2 = { start_year = 2026 research_cost = 1 folder = { name = electronics_folder position = { x = 22 y = 6 } } path = { leads_to_tech = osint_3 } categories = { electronics osint_computing } recon_factor = 0.05 naval_hit_chance = 0.05 port_strike = 0.05 air_bombing_targetting = 0.05 air_strategic_bomber_bombing_factor = 0.05 ground_attack_factor = 0.05 rocket_attack_factor = 0.05 }
-	osint_3 = { start_year = 2028 research_cost = 1 folder = { name = electronics_folder position = { x = 22 y = 8 } } categories = { electronics osint_computing } recon_factor = 0.05 naval_hit_chance = 0.05 port_strike = 0.05 air_bombing_targetting = 0.05 air_strategic_bomber_bombing_factor = 0.05 ground_attack_factor = 0.05 rocket_attack_factor = 0.05 }
+	osint_1 = {
 
-	messenger_1 = { start_year = 2023 research_cost = 1 folder = { name = electronics_folder position = { x = 24 y = 4 } } path = { leads_to_tech = messenger_2 } categories = { electronics military_computing } coordination_bonus = 0.05 }
-	messenger_2 = { start_year = 2026 research_cost = 1 folder = { name = electronics_folder position = { x = 24 y = 6 } } path = { leads_to_tech = messenger_3 } categories = { electronics military_computing }  coordination_bonus = 0.05 }
-	messenger_3 = { start_year = 2028 research_cost = 1 folder = { name = electronics_folder position = { x = 24 y = 8 } } categories = { electronics military_computing }  coordination_bonus = 0.05 }
+		recon_factor = 0.03
+		air_strategic_bomber_bombing_factor = 0.03
+		ground_attack_factor = 0.02
 
-	excel_1 = { start_year = 2023 research_cost = 1 folder = { name = electronics_folder position = { x = 26 y = 4 } } path = { leads_to_tech = excel_2 } categories = { electronics military_computing } max_command_power_mult = 0.1 army_org_factor = 0.1 }
-	excel_2 = { start_year = 2026 research_cost = 1 folder = { name = electronics_folder position = { x = 26 y = 6 } } path = { leads_to_tech = excel_3 } categories = { electronics military_computing } max_command_power_mult = 0.1 army_org_factor = 0.1  }
-	excel_3 = { start_year = 2028 research_cost = 1 folder = { name = electronics_folder position = { x = 26 y = 8 } } categories = { electronics military_computing } max_command_power_mult = 0.1 army_org_factor = 0.1  }
+		path = {
+			leads_to_tech = osint_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2023
+		folder = {
+			name = electronics_folder
+			position = { x = 22 y = 4 }
+		}
+
+		categories = {
+			electronics
+			osint_computing
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2023.6.1"
+			}
+		}
+	}
+
+	osint_2 = {
+
+		recon_factor = 0.03
+		air_strategic_bomber_bombing_factor = 0.03
+		ground_attack_factor = 0.02
+
+		path = {
+			leads_to_tech = osint_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = electronics_folder
+			position = { x = 22 y = 6 }
+		}
+
+		categories = {
+			electronics
+			osint_computing
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	osint_3 = {
+
+		recon_factor = 0.03
+		air_strategic_bomber_bombing_factor = 0.03
+		ground_attack_factor = 0.02
+
+		research_cost = 1.5
+		start_year = 2028
+		folder = {
+			name = electronics_folder
+			position = { x = 22 y = 8 }
+		}
+
+		categories = {
+			electronics
+			osint_computing
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	messenger_1 = {
+
+		coordination_bonus = 0.02
+		army_org_regain = 0.02
+
+		path = {
+			leads_to_tech = messenger_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2023
+		folder = {
+			name = electronics_folder
+			position = { x = 24 y = 4 }
+		}
+
+		categories = {
+			electronics
+			military_computing
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2023.6.1"
+			}
+		}
+	}
+
+	messenger_2 = {
+
+		coordination_bonus = 0.02
+		army_org_regain = 0.02
+
+		path = {
+			leads_to_tech = messenger_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = electronics_folder
+			position = { x = 24 y = 6 }
+		}
+
+		categories = {
+			electronics
+			military_computing
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	messenger_3 = {
+
+		coordination_bonus = 0.02
+		army_org_regain = 0.02
+
+		research_cost = 1.5
+		start_year = 2028
+		folder = {
+			name = electronics_folder
+			position = { x = 24 y = 8 }
+		}
+
+		categories = {
+			electronics
+			military_computing
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (Originally gave +30% army org from Excel)
+	excel_1 = {
+
+		max_command_power_mult = 0.05
+		supply_consumption_factor = -0.02
+
+		path = {
+			leads_to_tech = excel_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2023
+		folder = {
+			name = electronics_folder
+			position = { x = 26 y = 4 }
+		}
+
+		categories = {
+			electronics
+			military_computing
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2023.6.1"
+			}
+		}
+	}
+
+	excel_2 = {
+
+		max_command_power_mult = 0.05
+		supply_consumption_factor = -0.02
+
+		path = {
+			leads_to_tech = excel_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = electronics_folder
+			position = { x = 26 y = 6 }
+		}
+
+		categories = {
+			electronics
+			military_computing
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	excel_3 = {
+
+		max_command_power_mult = 0.05
+		supply_consumption_factor = -0.02
+
+		research_cost = 1.5
+		start_year = 2028
+		folder = {
+			name = electronics_folder
+			position = { x = 26 y = 8 }
+		}
+
+		categories = {
+			electronics
+			military_computing
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+	### ROCKETRY & MISSILES ###
 
 	experimental_rockets = {
 
@@ -521,15 +1645,11 @@ technologies = {
 			building = rocket_site
 			level = 2
 		}
-		enable_equipment_modules = {
-			guided_anti_ship_missile
-		}
+
 		path = {
-			leads_to_tech = rocket_engines 
+			leads_to_tech = tactical_missile_program
 			research_cost_coeff = 1
 		}
-		
-		path = { leads_to_tech = tactical_missile_program }
 
 		research_cost = 1.5
 		start_year = 2023
@@ -538,398 +1658,513 @@ technologies = {
 			position = { x = 20 y = 0 }
 		}
 
+		categories = {
+			rocketry
+		}
+
 		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1
-				OR = { is_major = yes num_of_military_factories > 59 }
-			}
-			modifier = {
-				factor = 2
-				date > "2026.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2027.1.1"
-			}
-			modifier = {
-				factor = 1.2
-				date > "2028.1.1"
-			}
-			modifier = {
-				factor = 1.4
-				date > "2029.1.1"
-			}
+			factor = 1.5
 
 			modifier = {
-				factor = 2
-				date > "2030.1.1"
+				factor = 0
+				num_of_military_factories < 15
 			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 35
+			}
+			modifier = {
+				factor = 1.5
+				date > "2024.1.1"
+			}
+		}
+	}
+
+	tactical_missile_program = {
+
+		rocket_attack_factor = 0.05
+
+		path = {
+			leads_to_tech = short_range_ballistic_missiles
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = cruise_missile_program
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2024
+		folder = {
+			name = electronics_folder
+			position = { x = 20 y = 2 }
 		}
 
 		categories = {
 			rocketry
 		}
-	}
-	
-	tactical_missile_program = {
-		research_cost = 4
-		start_year = 2024
 
-		enable_equipment_modules = { 
-			improved_rocket_propelled_bombs
-			rocket_engine_2
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 0
+				num_of_military_factories < 18
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 35
+			}
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
 		}
-
-
-		guided_missile = { 
-			reliability = 0.15
-		}
-
-
-		path = { leads_to_tech = short_range_ballistic_missiles }
-		path = { leads_to_tech = cruise_missile_program }
-
-		folder = { name = electronics_folder position = { x = 20 y = 2  } }
-		categories = { rocketry }
 	}
-	
+
 	short_range_ballistic_missiles = {
-		research_cost = 4
-		start_year = 2026
-		
-		
-		enable_equipments = {
-		srbm_missile_equipment_1
-		}
-
-
-			rocket_artillery = {
-				soft_attack = 0.05
-			}
-			rocket_artillery_brigade = {
-				soft_attack = 0.05
-			}
-
-		path = { leads_to_tech = precision_guided_ballistic  }
-
-		folder = { name = electronics_folder position = { x = 20 y = 4 } }
-		categories = { rocketry }
-	}
-	
-	precision_guided_ballistic  = {
-		research_cost = 4
-		start_year = 2027
 
 		enable_equipments = {
-		srbm_missile_equipment_2
+			ballistic_missile_equipment_1
 		}
 
-		guided_missile = { 
-			air_range = 0.02
-		}
-
-		path = { leads_to_tech = operational_ballistic_system }
-
-		folder = { name = electronics_folder position = { x = 20 y = 6 } }
-		categories = { rocketry }
-	}
-		
-	operational_ballistic_system  = {
-		research_cost = 4
-		start_year = 2030
-
-		enable_equipments = {
-		srbm_missile_equipment_3
-		}
-		enable_equipment_modules = {
-			rocket_engine_3
-			guided_anti_ship_missile
-		}
-			rocket_artillery = {
-				soft_attack = 0.05
-			}
-			rocket_artillery_brigade = {
-				soft_attack = 0.05
-			}
-
-		folder = { name = electronics_folder position = { x = 20 y = 8  } }
-		categories = { rocketry }
-	}
-
-		
-	cruise_missile_program  = {
-		research_cost = 4
-		start_year = 2026
-
-		enable_equipments = {
-		cruise_missile_equipment_1
-		}
-
-			rocket_artillery = {
-				soft_attack = 0.05
-			}
-			rocket_artillery_brigade = {
-				soft_attack = 0.05
-			}
-
-		path = { leads_to_tech = land_attack_cruise_missiles }
-
-		folder = { name = electronics_folder position = { x = 22 y = 4 } }
-		categories = { rocketry }
-	}
-		
-	land_attack_cruise_missiles  = {
-	
-		enable_equipments = {
-		cruise_missile_equipment_2
-		}
-		research_cost = 4
-		start_year = 2027
-
-			rocket_artillery = {
-				soft_attack = 0.05
-			}
-			rocket_artillery_brigade = {
-				soft_attack = 0.05
-			}
-
-		path = { leads_to_tech = long_range_cruise }
-
-		folder = { name = electronics_folder position = { x = 22 y = 6 } }
-		categories = { rocketry }
-	}
-		
-	long_range_cruise  = {
-		research_cost = 4
-		start_year = 2030
-		
-		enable_equipments = {
-		cruise_missile_equipment_3
-		}
-
-			rocket_artillery = {
-				soft_attack = 0.05
-			}
-			rocket_artillery_brigade = {
-				soft_attack = 0.05
-			}
-
-		path = { leads_to_tech = short_range_ballistic_missiles }
-
-		folder = { name = electronics_folder position = { x = 22 y = 8 } }
-		categories = { rocketry }
-	}
-	
-
-
-
-	
-	improved_rocket_engines = {
-
-		show_equipment_icon = yes
-		
-		# can build v2s
-		
-		enable_equipments = {
-			limit = {
-				NOT = { has_dlc = "By Blood Alone" }
-			}
-			rocket_interceptor_equipment_2
-		}
-		enable_equipments = {
-			guided_missile_equipment_2
-		}
-
-		enable_equipment_modules = {
-			rocket_engine_2
-		}
-		
 		rocket_artillery = {
 			soft_attack = 0.05
 		}
 		rocket_artillery_brigade = {
 			soft_attack = 0.05
 		}
-		
+
 		path = {
-			leads_to_tech = advanced_rocket_engines 
+			leads_to_tech = precision_guided_ballistic
 			research_cost_coeff = 1
 		}
-		
+
+		research_cost = 2
+		start_year = 2026
+		folder = {
+			name = electronics_folder
+			position = { x = 20 y = 4 }
+		}
+
+		categories = {
+			rocketry
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 0
+				num_of_military_factories < 20
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 40
+			}
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	precision_guided_ballistic = {
+
+		enable_equipments = {
+			ballistic_missile_equipment_2
+		}
+
+		ballistic_missile_equipment = {
+			air_range = 0.05
+		}
+
+		path = {
+			leads_to_tech = operational_ballistic_system
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2027
+		folder = {
+			name = electronics_folder
+			position = { x = 20 y = 6 }
+		}
+
+		categories = {
+			rocketry
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 0
+				num_of_military_factories < 25
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 45
+			}
+			modifier = {
+				factor = 1.5
+				date > "2027.6.1"
+			}
+		}
+	}
+
+	operational_ballistic_system = {
+
+		enable_equipments = {
+			ballistic_missile_equipment_3
+		}
+
+		rocket_artillery = {
+			soft_attack = 0.05
+		}
+		rocket_artillery_brigade = {
+			soft_attack = 0.05
+		}
+
+		research_cost = 2.5
+		start_year = 2030
+		folder = {
+			name = electronics_folder
+			position = { x = 20 y = 8 }
+		}
+
+		categories = {
+			rocketry
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 0
+				num_of_military_factories < 30
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 50
+			}
+			modifier = {
+				factor = 1.5
+				date > "2030.1.1"
+			}
+		}
+	}
+
+	cruise_missile_program = {
+
+		enable_equipments = {
+			guided_missile_equipment_1
+		}
+
+		rocket_artillery = {
+			soft_attack = 0.05
+		}
+		rocket_artillery_brigade = {
+			soft_attack = 0.05
+		}
+
+		path = {
+			leads_to_tech = land_attack_cruise_missiles
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2026
+		folder = {
+			name = electronics_folder
+			position = { x = 22 y = 4 }
+		}
+
+		categories = {
+			rocketry
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 0
+				num_of_military_factories < 20
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 40
+			}
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	land_attack_cruise_missiles = {
+
+		enable_equipments = {
+			guided_missile_equipment_2
+		}
+
+		rocket_artillery = {
+			soft_attack = 0.05
+		}
+		rocket_artillery_brigade = {
+			soft_attack = 0.05
+		}
+
+		path = {
+			leads_to_tech = long_range_cruise
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2027
+		folder = {
+			name = electronics_folder
+			position = { x = 22 y = 6 }
+		}
+
+		categories = {
+			rocketry
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 0
+				num_of_military_factories < 25
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 45
+			}
+			modifier = {
+				factor = 1.5
+				date > "2027.6.1"
+			}
+		}
+	}
+
+	long_range_cruise = {
+
+		enable_equipments = {
+			guided_missile_equipment_3
+		}
+
+		rocket_artillery = {
+			soft_attack = 0.05
+		}
+		rocket_artillery_brigade = {
+			soft_attack = 0.05
+		}
+
+		research_cost = 2.5
+		start_year = 2030
+		folder = {
+			name = electronics_folder
+			position = { x = 22 y = 8 }
+		}
+
+		categories = {
+			rocketry
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 0
+				num_of_military_factories < 30
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 50
+			}
+			modifier = {
+				factor = 1.5
+				date > "2030.1.1"
+			}
+		}
+	}
+
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (Disconnected vanilla WW2 remnant with broken path and BBA DLC check)
+	improved_rocket_engines = {
+
+		allow = {
+			always = no
+		}
+
 		research_cost = 1.5
-		start_year = 1945
-		
+		start_year = 2028
 		folder = {
 			name = electronics_folder
 			position = { x = 28 y = 4 }
 		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-		
+
 		categories = {
 			rocketry
 		}
+
+		ai_will_do = {
+			factor = 0
+		}
 	}
 
+	### NUCLEAR ###
 
 	atomic_research = {
 
-		research_speed_factor = 0.04
-		
 		dependencies = {
 			infantry_weapons = 1
 		}
 
+		research_speed_factor = 0.03
+
 		path = {
-			leads_to_tech = nuclear_reactor 
+			leads_to_tech = nuclear_reactor
 			research_cost_coeff = 1
 		}
 		path = {
-			leads_to_tech = wunderwaffe_buildings 
+			leads_to_tech = wunderwaffe_buildings
+			research_cost_coeff = 1
 		}
 
+		research_cost = 3
 		start_year = 2023
-		research_cost = 5
 		folder = {
 			name = electronics_folder
 			position = { x = 30 y = 0 }
 		}
 
+		categories = {
+			nuclear
+		}
+
 		ai_will_do = {
 			factor = 1
 
 			modifier = {
-				factor = 1.2
+				factor = 0
+				num_of_military_factories < 35
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 55
+			}
+			modifier = {
+				factor = 1.5
 				date > "2024.1.1"
 			}
-			modifier = {
-				factor = 1.2
-				date > "2025.1.1"
-			}
-			modifier = {
-				factor = 1.2
-				date > "2026.1.1"
-			}
+		}
+	}
+
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (Götterdämmerung DLC-only facilities, had start_year = 1990 under a 2023 tech)
+	wunderwaffe_buildings = {
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 2024
+		folder = {
+			name = electronics_folder
+			position = { x = 32 y = 2 }
 		}
 
 		categories = {
-			nuclear
+			electronics
+		}
+
+		ai_will_do = {
+			factor = 0
 		}
 	}
 
-	### wunderwaffe techs ###
-	wunderwaffe_buildings = {
-		start_year = 1990
-		research_cost = 1
-		folder = { name = electronics_folder position = { x = 32 y = 2 } }
-		categories = { electronics }
-		
-		enable_building = {
-			building = naval_facility
-			level = 1
-		}		
-		enable_building = {
-			building = air_facility
-			level = 1
-		}
-		enable_building = {
-			building = land_facility
-			level = 1
-		}
-		enable_building = {
-			building = nuclear_facility
-			level = 1
-		}		
-	}
-
-	
 	nuclear_reactor = {
 
-		# can build reactors
+		enable_building = {
+			building = nuclear_reactor
+			level = 1
+		}
 
+		path = {
+			leads_to_tech = nukes
+			research_cost_coeff = 1
+		}
+
+		research_cost = 4
 		start_year = 2026
-		research_cost = 5
 		folder = {
 			name = electronics_folder
 			position = { x = 30 y = 2 }
 		}
 
-		path = {
-			leads_to_tech = nukes 
-			research_cost_coeff = 1
+		categories = {
+			nuclear
 		}
 
 		ai_will_do = {
 			factor = 1.5
+
+			modifier = {
+				factor = 0
+				num_of_military_factories < 45
+			}
 			modifier = {
 				factor = 2
-				OR = { is_major = yes num_of_military_factories > 69 }
+				num_of_military_factories > 65
 			}
-		}
-
-		categories = {
-			nuclear
-		}
-		enable_building = {
-			building = commercial_nuclear_reactor
-			level = 1
-		}
-		enable_building = {
-			building = nuclear_reactor_heavy_water
-			level = 1
-		}
-		enable_building = {
-			building = nuclear_reactor
-			level = 1
 		}
 	}
 
 	nukes = {
 
+		nuclear_production = 1
+
+		research_cost = 4
 		start_year = 2028
-		research_cost = 5
 		folder = {
 			name = electronics_folder
 			position = { x = 30 y = 6 }
 		}
 
-		ai_will_do = {
-			factor = 5
-			modifier = {
-				factor = 0.5
-				has_war = no
-			}
-			modifier = {
-				factor = 2
-				OR = { is_major = yes num_of_military_factories > 69 }
-			}
-		}
-
-		nuclear_production = 1
-
 		categories = {
 			nuclear
 		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 0
+				num_of_military_factories < 50
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 70
+			}
+		}
 	}
 
+	###THIS DOESN'T MAKE SENSE AND SHOULD BE REDONE (Vanilla La Resistance dummy tech from 1944)
 	lar_decryption_bonus_tech = {
-				
-		research_cost = 1.5 #Carrier Variant
-		start_year = 1944
 
-		# only from focus!!! #####
 		allow = {
 			always = no
 		}
-		decryption_power = 10
 
-		
+		decryption = 0.5
+
+		research_cost = 1.5
+		start_year = 2020
+
 		ai_will_do = {
 			factor = 0
 		}
-		################
 	}
 }

@@ -1,52 +1,55 @@
 #####-------------------------------------------------------> Created by MihaVar
+#####-------------------------------------------------------> Modified by NoTimeToTalk
 
 technologies = {
 
+	@1991 = 1
+	@2020 = 3
+	@2022 = 5
+	@2024 = 7
+	@2026 = 9
+	@2028 = 11
+
 ## DRONES ##
 
-	drone_equipment_usage = {
+	multicopter = {
 
-        enable_equipments = {
-			recon_drone_equipment_0
-			fpv_drone_equipment_0
-			dropper_drone_equipment_0
+		enable_equipments = {
+			multicopter_equipment_0
 		}
 
 		enable_subunits = {
-			recon_drone_company
-			fpv_drone_company
-			dropper_drone_company
+			drone_recon
+			drone_platoon
 		}
 
 		path = {
-			leads_to_tech = recon_drone_1
+			leads_to_tech = multicopter1
 			research_cost_coeff = 1
 		}
-
 		path = {
-			leads_to_tech = fpv_drone_1
+			leads_to_tech = dropper_tactics1
 			research_cost_coeff = 1
 		}
-
 		path = {
-			leads_to_tech = dropper_drone_1
+			leads_to_tech = fpv_drone1
 			research_cost_coeff = 1
 		}
-
 
 		research_cost = 1
-		start_year = 2019
+		start_year = 1991
 		folder = {
 			name = drones_folder
-			position = { x = -3 y = 3 }
+			position = { x = 0 y = @1991 }
 		}
 
 		categories = {
-			drone
+			cat_drone
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 6
+
 			modifier = {
 				factor = 2
 				date > "2020.1.1"
@@ -58,172 +61,94 @@ technologies = {
 		}
 	}
 
-	recon_drone_1 = {
+	### MULTICOPTER ###
+
+	multicopter1 = {
 
 		enable_equipments = {
-			recon_drone_equipment_1
+			multicopter_equipment_1
 		}
 
 		path = {
-			leads_to_tech = recon_drone_2
+			leads_to_tech = multicopter_upgrade1
 			research_cost_coeff = 1
 		}
 
 		research_cost = 1.5
-		start_year = 2021
+		start_year = 2020
 		folder = {
 			name = drones_folder
-			position = { x = 0 y = 0 }
+			position = { x = -4 y = @2020 }
 		}
 
 		categories = {
-			drone
+			cat_drone
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2021.1.1"
+			}
 			modifier = {
 				factor = 2
 				date > "2022.1.1"
 			}
-			modifier = {
-				factor = 4
-				date > "2024.1.1"
-			}
 		}
 	}
 
-	recon_drone_2 = {
+	multicopter_upgrade1 = {
 
-		enable_equipments = {
-			recon_drone_equipment_2
+		land_night_attack = 0.03
+
+		multicopter_equipment = {
+			reliability = 0.05
+			soft_attack = 0.1
+		}
+		drone_recon = {
+			recon = 0.5
 		}
 
 		path = {
-            leads_to_tech = recon_drone_2_upgrade_1
+			leads_to_tech = multicopter2
 			research_cost_coeff = 1
 		}
 
-		path = {
-            leads_to_tech = recon_drone_2_upgrade_2
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
+		research_cost = 1
 		start_year = 2022
 		folder = {
 			name = drones_folder
-			position = { x = 3 y = 0 }
+			position = { x = -2 y = @2022 }
 		}
 
 		categories = {
-			drone
+			cat_drone
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
 			modifier = {
-				factor = 2
-				date > "2024.1.1"
+				factor = 1.5
+				date > "2022.6.1"
 			}
 			modifier = {
-				factor = 4
-				date > "2026.1.1"
+				factor = 1.5
+				date > "2023.6.1"
 			}
 		}
 	}
 
-	recon_drone_2_upgrade_1 = {
-
-		recon_drone_company = {
-			recon = 0.2
-		}
-
-		xor = {
-			recon_drone_2_upgrade_2
-		}
-
-		path = {
-			leads_to_tech = recon_drone_3
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
-		start_year = 2023
-		folder = {
-			name = drones_folder
-			position = { x = 6 y = 0 }
-		}
-
-		categories = {
-			drone
-		}
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				date > "2025.1.1"
-			}
-			modifier = {
-				factor = 4
-				date > "2027.1.1"
-			}
-		}
-	}
-
-	recon_drone_2_upgrade_2 = {
-
-		recon_drone_company = {
-			reliability = 0.05
-		}
-
-		path = {
-			leads_to_tech = recon_drone_3
-			research_cost_coeff = 1
-		}
-
-		xor = {
-			recon_drone_2_upgrade_1
-		}
-
-		research_cost = 1.5
-		start_year = 2023
-		folder = {
-			name = drones_folder
-			position = { x = 9 y = 0 }
-		}
-
-		categories = {
-			drone
-		}
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				date > "2025.1.1"
-			}
-			modifier = {
-				factor = 4
-				date > "2027.1.1"
-			}
-		}
-	}
-
-	recon_drone_3 = {
+	multicopter2 = {
 
 		enable_equipments = {
-			recon_drone_equipment_3
+			multicopter_equipment_2
 		}
 
 		path = {
-            leads_to_tech = recon_drone_3_upgrade_1
-			research_cost_coeff = 1
-		}
-
-		path = {
-            leads_to_tech = recon_drone_3_upgrade_2
+			leads_to_tech = multicopter_upgrade2
 			research_cost_coeff = 1
 		}
 
@@ -231,302 +156,517 @@ technologies = {
 		start_year = 2024
 		folder = {
 			name = drones_folder
-			position = { x = 12 y = 0 }
+			position = { x = -4 y = @2024 }
 		}
 
 		categories = {
-			drone
+			cat_drone
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3
+
 			modifier = {
-				factor = 2
-				date > "2027.1.1"
+				factor = 1.5
+				date > "2024.6.1"
 			}
 			modifier = {
-				factor = 4
-				date > "2029.1.1"
+				factor = 1.5
+				date > "2025.6.1"
 			}
 		}
 	}
 
-	recon_drone_3_upgrade_1 = {
+	multicopter_upgrade2 = {
 
-		recon_drone_company = {
-			maximum_speed = 0.05
-		}
+		coordination_bonus = 0.03
 
-		xor = {
-			recon_drone_3_upgrade_2
-		}
-
-		path = {
-			leads_to_tech = recon_drone_4
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
-		start_year = 2026
-		folder = {
-			name = drones_folder
-			position = { x = 15 y = 0 }
-		}
-
-		categories = {
-			drone
-		}
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				date > "2029.1.1"
-			}
-			modifier = {
-				factor = 4
-				date > "2030.1.1"
-			}
-		}
-	}
-
-	recon_drone_3_upgrade_2 = {
-
-		recon_drone_company = {
+		multicopter_equipment = {
 			reliability = 0.05
-			supply_consumption = -0.02
+			defense = 0.1
+		}
+		drone_recon = {
+			recon = 0.5
+			initiative = 0.05
 		}
 
 		path = {
-			leads_to_tech = recon_drone_4
+			leads_to_tech = multicopter3
 			research_cost_coeff = 1
 		}
 
-		xor = {
-			recon_drone_3_upgrade_1
-		}
-
-		research_cost = 1.5
+		research_cost = 1
 		start_year = 2026
 		folder = {
 			name = drones_folder
-			position = { x = 18 y = 0 }
+			position = { x = -2 y = @2026 }
 		}
 
 		categories = {
-			drone
+			cat_drone
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
 			modifier = {
-				factor = 2
-				date > "2029.1.1"
+				factor = 1.5
+				date > "2026.6.1"
 			}
 			modifier = {
-				factor = 4
-				date > "2030.1.1"
+				factor = 1.5
+				date > "2027.6.1"
 			}
 		}
 	}
 
-	recon_drone_4 = {
+	multicopter3 = {
 
 		enable_equipments = {
-			recon_drone_equipment_4
+			multicopter_equipment_3
 		}
 
 		research_cost = 1.5
 		start_year = 2028
 		folder = {
 			name = drones_folder
-			position = { x = 21 y = 0 }
+			position = { x = -4 y = @2028 }
 		}
 
 		categories = {
-			drone
+			cat_drone
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3
+
 			modifier = {
-				factor = 2
-				date > "2031.1.1"
+				factor = 1.5
+				date > "2028.1.1"
 			}
 			modifier = {
-				factor = 4
-				date > "2033.1.1"
+				factor = 1.5
+				date > "2029.1.1"
 			}
 		}
 	}
 
-	fpv_drone_1 = {
+	### DROPPER TACTICS ###
+
+	dropper_tactics1 = {
+
+		drone_platoon = {
+			soft_attack = 0.15
+			defense = 0.1
+			breakthrough = 0.05
+		}
+
+		path = {
+			leads_to_tech = dropper_tactics2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.25
+		start_year = 2020
+		folder = {
+			name = drones_folder
+			position = { x = 0 y = @2020 }
+		}
+
+		categories = {
+			cat_drone
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				date > "2021.6.1"
+			}
+		}
+	}
+
+	dropper_tactics2 = {
+
+		land_night_attack = 0.05
+
+		drone_platoon = {
+			soft_attack = 0.15
+			hard_attack = 0.2
+			ap_attack = 0.15
+			urban = {
+				attack = 0.1
+			}
+		}
+
+		path = {
+			leads_to_tech = dropper_tactics3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 2024
+		folder = {
+			name = drones_folder
+			position = { x = 0 y = @2024 }
+		}
+
+		categories = {
+			cat_drone
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				date > "2025.6.1"
+			}
+		}
+	}
+
+	dropper_tactics3 = {
+
+		coordination_bonus = 0.04
+
+		drone_platoon = {
+			soft_attack = 0.15
+			hard_attack = 0.15
+			max_organisation = 5
+		}
+		drone_recon = {
+			recon = 0.5
+		}
+		strike_drone_company = {
+			breakthrough = 0.1
+		}
+
+		research_cost = 1.5
+		start_year = 2028
+		folder = {
+			name = drones_folder
+			position = { x = 0 y = @2028 }
+		}
+
+		categories = {
+			cat_drone
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				date > "2029.6.1"
+			}
+		}
+	}
+
+	## FPV DRONE ##
+
+	fpv_drone1 = {
 
 		enable_equipments = {
 			fpv_drone_equipment_1
 		}
 
+		enable_subunits = {
+			strike_drone_company
+		}
+
 		path = {
-			leads_to_tech = fpv_drone_2
+			leads_to_tech = fpv_drone_upgrade1
 			research_cost_coeff = 1
 		}
 
 		research_cost = 1.5
-		start_year = 2021
+		start_year = 2020
 		folder = {
 			name = drones_folder
-			position = { x = 0 y = 3 }
+			position = { x = 4 y = @2020 }
 		}
 
 		categories = {
-			drone
+			cat_drone
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
 			modifier = {
 				factor = 2
 				date > "2022.1.1"
 			}
 			modifier = {
-				factor = 4
-				date > "2024.1.1"
+				factor = 2
+				date > "2023.1.1"
 			}
 		}
 	}
 
-	fpv_drone_2 = {
+	fpv_drone_upgrade1 = {
+
+		fpv_drone_equipment = {
+			build_cost_ic = -0.05
+			reliability = 0.05
+		}
+		strike_drone_company = {
+			soft_attack = 0.15
+			hard_attack = 0.15
+		}
+
+		path = {
+			leads_to_tech = fpv_drone2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1
+		start_year = 2022
+		folder = {
+			name = drones_folder
+			position = { x = 2 y = @2022 }
+		}
+
+		categories = {
+			cat_drone
+		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				date > "2023.6.1"
+			}
+		}
+	}
+
+	fpv_drone2 = {
 
 		enable_equipments = {
 			fpv_drone_equipment_2
 		}
 
 		path = {
-            leads_to_tech = fpv_drone_2_upgrade_1
-			research_cost_coeff = 1
-		}
-
-		path = {
-            leads_to_tech = fpv_drone_2_upgrade_2
+			leads_to_tech = fpv_drone_upgrade2
 			research_cost_coeff = 1
 		}
 
 		research_cost = 1.5
-		start_year = 2022
+		start_year = 2024
 		folder = {
 			name = drones_folder
-			position = { x = 3 y = 3 }
+			position = { x = 4 y = @2024 }
 		}
 
 		categories = {
-			drone
+			cat_drone
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3.5
+
 			modifier = {
-				factor = 2
-				date > "2023.1.1"
+				factor = 1.5
+				date > "2024.6.1"
 			}
 			modifier = {
-				factor = 4
-				date > "2025.1.1"
+				factor = 1.5
+				date > "2025.6.1"
 			}
 		}
 	}
 
-	fpv_drone_2_upgrade_1 = {
+	fpv_drone_upgrade2 = {
 
-		fpv_drone_company = {
-			soft_attack = 0.1
+		fpv_drone_equipment = {
+			reliability = 0.08
 		}
-
-		xor = {
-			fpv_drone_2_upgrade_2
+		strike_drone_company = {
+			hard_attack = 0.2
+			ap_attack = 0.2
+			breakthrough = 0.1
 		}
 
 		path = {
-			leads_to_tech = fpv_drone_3
+			leads_to_tech = fpv_drone3
 			research_cost_coeff = 1
 		}
 
-		research_cost = 1.5
-		start_year = 2023
+		research_cost = 1
+		start_year = 2026
 		folder = {
 			name = drones_folder
-			position = { x = 6 y = 3 }
+			position = { x = 2 y = @2026 }
 		}
 
 		categories = {
-			drone
+			cat_drone
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3
+
 			modifier = {
-				factor = 2
-				date > "2025.1.1"
+				factor = 1.5
+				date > "2026.6.1"
 			}
 			modifier = {
-				factor = 4
-				date > "2027.1.1"
+				factor = 1.5
+				date > "2027.6.1"
 			}
 		}
 	}
 
-	fpv_drone_2_upgrade_2 = {
-
-		fpv_drone_company = {
-			breakthrough = 0.05
-			reliability = 0.1
-		}
-
-		path = {
-			leads_to_tech = fpv_drone_3
-			research_cost_coeff = 1
-		}
-
-		xor = {
-			fpv_drone_2_upgrade_1
-		}
-
-		research_cost = 1.5
-		start_year = 2023
-		folder = {
-			name = drones_folder
-			position = { x = 9 y = 3 }
-		}
-
-		categories = {
-			drone
-		}
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				date > "2025.1.1"
-			}
-			modifier = {
-				factor = 4
-				date > "2027.1.1"
-			}
-		}
-	}
-
-	fpv_drone_3 = {
+	fpv_drone3 = {
 
 		enable_equipments = {
 			fpv_drone_equipment_3
 		}
 
-		path = {
-            leads_to_tech = fpv_drone_3_upgrade_1
-			research_cost_coeff = 1
+		research_cost = 1.5
+		start_year = 2028
+		folder = {
+			name = drones_folder
+			position = { x = 4 y = @2028 }
+		}
+
+		categories = {
+			cat_drone
+		}
+
+		ai_will_do = {
+			factor = 3.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+			modifier = {
+				factor = 1.5
+				date > "2029.1.1"
+			}
+		}
+	}
+
+## HELICOPTERS ##
+
+	### UTILITY HELICOPTER ###
+
+	utility_helicopter1 = {
+
+		enable_equipments = {
+			utility_helicopter_equipment_1
+		}
+
+		enable_subunits = {
+			helicopter_recon
+			helicopter_field_hospital
+			helicopter_logistics
 		}
 
 		path = {
-            leads_to_tech = fpv_drone_3_upgrade_2
+			leads_to_tech = utility_helicopter2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1991
+		folder = {
+			name = drones_folder
+			position = { x = 0 y = @1991 }
+		}
+
+		categories = {
+			cat_helicopter
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 0
+				num_of_military_factories < 18
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 35
+			}
+		}
+	}
+
+	utility_helicopter2 = {
+
+		enable_equipments = {
+			utility_helicopter_equipment_2
+		}
+
+		path = {
+			leads_to_tech = utility_helicopter_upgrade
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2020
+		folder = {
+			name = drones_folder
+			position = { x = 0 y = @2020 }
+		}
+
+		categories = {
+			cat_helicopter
+		}
+
+		ai_will_do = {
+			factor = 1.2
+
+			modifier = {
+				factor = 0
+				num_of_military_factories < 22
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 40
+			}
+			modifier = {
+				factor = 1.5
+				date > "2021.1.1"
+			}
+		}
+	}
+
+	utility_helicopter_upgrade = {
+
+		utility_helicopter_equipment = {
+			reliability = 0.05
+		}
+		helicopter_field_hospital = {
+			casualty_trickleback = 0.10
+			experience_loss_factor = -0.10
+		}
+		helicopter_logistics = {
+			supply_consumption_factor = -0.08
+		}
+
+		path = {
+			leads_to_tech = utility_helicopter3
 			research_cost_coeff = 1
 		}
 
@@ -534,182 +674,251 @@ technologies = {
 		start_year = 2024
 		folder = {
 			name = drones_folder
-			position = { x = 12 y = 3 }
+			position = { x = 0 y = @2024 }
 		}
 
 		categories = {
-			drone
+			cat_helicopter
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.2
+
 			modifier = {
-				factor = 2
-				date > "2027.1.1"
+				factor = 0
+				num_of_military_factories < 24
 			}
 			modifier = {
-				factor = 4
-				date > "2029.1.1"
+				factor = 1.8
+				num_of_military_factories > 45
+			}
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
 			}
 		}
 	}
 
-	fpv_drone_3_upgrade_1 = {
-
-		fpv_drone_company = {
-			soft_attack = 0.2
-		}
-
-		xor = {
-			fpv_drone_3_upgrade_2
-		}
-
-		path = {
-			leads_to_tech = fpv_drone_4
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
-		start_year = 2026
-		folder = {
-			name = drones_folder
-			position = { x = 15 y = 3 }
-		}
-
-		categories = {
-			drone
-		}
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				date > "2029.1.1"
-			}
-			modifier = {
-				factor = 4
-				date > "2031.1.1"
-			}
-		}
-	}
-
-	fpv_drone_3_upgrade_2 = {
-
-		fpv_drone_company = {
-			hard_attack = 0.4
-		}
-
-		path = {
-			leads_to_tech = fpv_drone_4
-			research_cost_coeff = 1
-		}
-
-		xor = {
-			fpv_drone_3_upgrade_1
-		}
-
-		research_cost = 1.5
-		start_year = 2026
-		folder = {
-			name = drones_folder
-			position = { x = 18 y = 3 }
-		}
-
-		categories = {
-			drone
-		}
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				date > "2029.1.1"
-			}
-			modifier = {
-				factor = 4
-				date > "2031.1.1"
-			}
-		}
-	}
-
-	fpv_drone_4 = {
+	utility_helicopter3 = {
 
 		enable_equipments = {
-			fpv_drone_equipment_4
+			utility_helicopter_equipment_3
 		}
 
-		research_cost = 1.5
+		research_cost = 2
 		start_year = 2028
 		folder = {
 			name = drones_folder
-			position = { x = 21 y = 3 }
+			position = { x = 0 y = @2028 }
 		}
 
 		categories = {
-			drone
+			cat_helicopter
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.2
+
 			modifier = {
-				factor = 2
-				date > "2031.1.1"
+				factor = 0
+				num_of_military_factories < 28
 			}
 			modifier = {
-				factor = 4
-				date > "2033.1.1"
+				factor = 1.8
+				num_of_military_factories > 50
+			}
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
 			}
 		}
 	}
 
-	dropper_drone_1 = {
+	### ATTACK HELICOPTER ###
+
+	attack_helicopter1 = {
 
 		enable_equipments = {
-			dropper_drone_equipment_1
+			attack_helicopter_equipment_1
+		}
+
+		enable_subunits = {
+			attack_helicopter_company
 		}
 
 		path = {
-			leads_to_tech = dropper_drone_2
+			leads_to_tech = attack_helicopter2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1991
+		folder = {
+			name = drones_folder
+			position = { x = 0 y = @1991 }
+		}
+
+		categories = {
+			cat_helicopter
+		}
+
+		ai_will_do = {
+			factor = 1.5
+
+			modifier = {
+				factor = 0
+				num_of_military_factories < 22
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 40
+			}
+		}
+	}
+
+	attack_helicopter2 = {
+
+		enable_equipments = {
+			attack_helicopter_equipment_2
+		}
+
+		path = {
+			leads_to_tech = attack_helicopter_upgrade
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2020
+		folder = {
+			name = drones_folder
+			position = { x = 0 y = @2020 }
+		}
+
+		categories = {
+			cat_helicopter
+		}
+
+		ai_will_do = {
+			factor = 1.2
+
+			modifier = {
+				factor = 0
+				num_of_military_factories < 25
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 45
+			}
+			modifier = {
+				factor = 1.5
+				date > "2021.1.1"
+			}
+		}
+	}
+
+	attack_helicopter_upgrade = {
+
+		attack_helicopter_equipment = {
+			reliability = 0.05
+		}
+		attack_helicopter_company = {
+			hard_attack = 0.15
+			ap_attack = 0.15
+			defense = 0.10
+			air_attack = 0.10
+		}
+
+		path = {
+			leads_to_tech = attack_helicopter3
 			research_cost_coeff = 1
 		}
 
 		research_cost = 1.5
-		start_year = 2021
+		start_year = 2024
 		folder = {
 			name = drones_folder
-			position = { x = 0 y = 6 }
+			position = { x = 0 y = @2024 }
 		}
 
 		categories = {
-			drone
+			cat_helicopter
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.2
+
 			modifier = {
-				factor = 2
-				date > "2022.1.1"
+				factor = 0
+				num_of_military_factories < 28
 			}
 			modifier = {
-				factor = 4
-				date > "2024.1.1"
+				factor = 1.8
+				num_of_military_factories > 50
+			}
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
 			}
 		}
 	}
 
-	dropper_drone_2 = {
+	attack_helicopter3 = {
 
 		enable_equipments = {
-			dropper_drone_equipment_2
+			attack_helicopter_equipment_3
+		}
+
+		coordination_bonus = 0.02
+
+		helicopter_recon = {
+			recon = 1.5
+			initiative = 0.05
+		}
+
+		research_cost = 2
+		start_year = 2028
+		folder = {
+			name = drones_folder
+			position = { x = 0 y = @2028 }
+		}
+
+		categories = {
+			cat_helicopter
+		}
+
+		ai_will_do = {
+			factor = 1.2
+
+			modifier = {
+				factor = 0
+				num_of_military_factories < 30
+			}
+			modifier = {
+				factor = 1.8
+				num_of_military_factories > 55
+			}
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+		}
+	}
+
+## LOITERING MUNITION ##
+
+	loitering_munition1 = {
+
+		enable_equipments = {
+			loitering_munition_equipment_1
+		}
+
+		enable_building = {
+			building = rocket_site
+			level = 1
 		}
 
 		path = {
-            leads_to_tech = dropper_drone_2_upgrade_1
-			research_cost_coeff = 1
-		}
-
-		path = {
-            leads_to_tech = dropper_drone_2_upgrade_2
+			leads_to_tech = loitering_munition_upgrade1
 			research_cost_coeff = 1
 		}
 
@@ -717,251 +926,146 @@ technologies = {
 		start_year = 2022
 		folder = {
 			name = drones_folder
-			position = { x = 3 y = 6 }
+			position = { x = 0 y = @2022 }
 		}
 
 		categories = {
-			drone
+			cat_loitering_munition
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
 			modifier = {
-				factor = 2
-				date > "2023.1.1"
+				factor = 0
+				num_of_military_factories < 10
 			}
 			modifier = {
-				factor = 4
-				date > "2025.1.1"
+				factor = 1.5
+				num_of_military_factories > 20
+			}
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2023.6.1"
 			}
 		}
 	}
 
-	dropper_drone_2_upgrade_1 = {
+	loitering_munition_upgrade1 = {
 
-		dropper_drone_company = {
-			soft_attack = 0.1
-			defense = 0.1
-		}
-
-		xor = {
-			dropper_drone_2_upgrade_2
+		loitering_munition_equipment = {
+			build_cost_ic = -0.10
+			reliability = 0.05
+			air_agility = 0.15
 		}
 
 		path = {
-			leads_to_tech = dropper_drone_3
+			leads_to_tech = loitering_munition2
 			research_cost_coeff = 1
 		}
 
-		research_cost = 1.5
-		start_year = 2023
-		folder = {
-			name = drones_folder
-			position = { x = 9 y = 6 }
-		}
-
-		categories = {
-			drone
-		}
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				date > "2025.1.1"
-			}
-			modifier = {
-				factor = 4
-				date > "2027.1.1"
-			}
-		}
-	}
-
-	dropper_drone_2_upgrade_2 = {
-
-		dropper_drone_company = {
-			hardness = 0.1
-			reliability = 0.1
-		}
-
-		path = {
-			leads_to_tech = dropper_drone_3
-			research_cost_coeff = 1
-		}
-
-		xor = {
-			dropper_drone_2_upgrade_1
-		}
-
-		research_cost = 1.5
-		start_year = 2023
-		folder = {
-			name = drones_folder
-			position = { x = 6 y = 6 }
-		}
-
-		categories = {
-			drone
-		}
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				date > "2025.1.1"
-			}
-			modifier = {
-				factor = 4
-				date > "2027.1.1"
-			}
-		}
-	}
-
-	dropper_drone_3 = {
-
-		enable_equipments = {
-			dropper_drone_equipment_3
-		}
-
-		path = {
-            leads_to_tech = dropper_drone_3_upgrade_1
-			research_cost_coeff = 1
-		}
-
-		path = {
-            leads_to_tech = dropper_drone_3_upgrade_2
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
+		research_cost = 1
 		start_year = 2024
 		folder = {
 			name = drones_folder
-			position = { x = 12 y = 6 }
+			position = { x = 0 y = @2024 }
 		}
 
 		categories = {
-			drone
+			cat_loitering_munition
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
+
 			modifier = {
-				factor = 2
-				date > "2027.1.1"
+				factor = 0
+				num_of_military_factories < 12
 			}
 			modifier = {
-				factor = 4
-				date > "2029.1.1"
+				factor = 1.5
+				date > "2024.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				date > "2025.6.1"
 			}
 		}
 	}
 
-	dropper_drone_3_upgrade_1 = {
-
-		dropper_drone_company = {
-			soft_attack = 0.1
-			hard_attack = 0.1
-		}
-
-		xor = {
-			dropper_drone_3_upgrade_2
-		}
-
-		path = {
-			leads_to_tech = dropper_drone_4
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
-		start_year = 2026
-		folder = {
-			name = drones_folder
-			position = { x = 18 y = 6 }
-		}
-
-		categories = {
-			drone
-		}
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				date > "2029.1.1"
-			}
-			modifier = {
-				factor = 4
-				date > "2031.1.1"
-			}
-		}
-	}
-
-	dropper_drone_3_upgrade_2 = {
-
-		dropper_drone_company = {
-			max_strength = -0.1
-		}
-
-		path = {
-			leads_to_tech = dropper_drone_4
-			research_cost_coeff = 1
-		}
-
-		xor = {
-			dropper_drone_3_upgrade_1
-		}
-
-		research_cost = 1.5
-		start_year = 2026
-		folder = {
-			name = drones_folder
-			position = { x = 15 y = 6 }
-		}
-
-		categories = {
-			drone
-		}
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				date > "2029.1.1"
-			}
-			modifier = {
-				factor = 4
-				date > "2031.1.1"
-			}
-		}
-	}
-
-	dropper_drone_4 = {
+	loitering_munition2 = {
 
 		enable_equipments = {
-			dropper_drone_equipment_4
+			loitering_munition_equipment_2
+		}
+
+		path = {
+			leads_to_tech = loitering_munition_upgrade2
+			research_cost_coeff = 1
 		}
 
 		research_cost = 1.5
+		start_year = 2026
+		folder = {
+			name = drones_folder
+			position = { x = 0 y = @2026 }
+		}
+
+		categories = {
+			cat_loitering_munition
+		}
+
+		ai_will_do = {
+			factor = 2.5
+
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 28
+			}
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
+		}
+	}
+
+	loitering_munition_upgrade2 = {
+
+		loitering_munition_equipment = {
+			air_bombing = 0.15
+			air_agility = 0.15
+			air_range = 0.15
+		}
+
+		research_cost = 1.25
 		start_year = 2028
 		folder = {
 			name = drones_folder
-			position = { x = 21 y = 6 }
+			position = { x = 0 y = @2028 }
 		}
 
 		categories = {
-			drone
+			cat_loitering_munition
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
+
 			modifier = {
-				factor = 2
-				date > "2031.1.1"
+				factor = 0
+				num_of_military_factories < 18
 			}
 			modifier = {
-				factor = 4
-				date > "2033.1.1"
+				factor = 1.5
+				date > "2028.1.1"
 			}
 		}
 	}

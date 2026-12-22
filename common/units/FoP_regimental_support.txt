@@ -1,0 +1,344 @@
+sub_units = {
+
+	drone_platoon = { # Battalion UAV Platoon (Взвод БПЛА)
+		abbreviation = "DPL"
+		sprite = drone
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+
+		group = support
+		allowed_battalion_groups = { infantry mobile combat_support mobile_combat_support armor armor_combat_support }
+
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_regimental_support_battalions
+			category_army
+		}
+
+		divisional = no
+		combat_width = 0
+
+		# Size Definitions
+		max_strength = 1.5
+		max_organisation = 15
+		default_morale = 0.3
+		manpower = 30
+		training_time = 85
+
+		# Misc Abilities
+		weight = 0.05
+		supply_consumption = 0.02
+		can_be_parachuted = yes
+		recon = 1.0
+
+		# Tactical spotting & light drops
+		defense = -0.2
+		breakthrough = -0.3
+		soft_attack = -0.3
+		hard_attack = -0.7
+
+		essential = {
+			support_equipment
+			multicopter_equipment
+		}
+
+		need = {
+			infantry_equipment = 25
+			multicopter_equipment = 25
+		}
+	}
+
+	mortar = { # Battalion Mortar Battery
+		abbreviation = "MORT"
+		sprite = artillery
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+
+		group = support
+		allowed_battalion_groups = { infantry mobile armor combat_support mobile_combat_support }
+
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_regimental_support_battalions
+			category_army
+			category_artillery
+		}
+
+		divisional = no
+		combat_width = 0
+
+		# Size Definitions
+		max_strength = 1.5
+		max_organisation = 10
+		default_morale = 0.2
+		manpower = 60
+		training_time = 90
+
+		# Misc Abilities
+		weight = 0.1
+		supply_consumption = 0.06
+		can_be_parachuted = yes
+
+		essential = {
+			mortar_equipment
+		}
+
+		need = {
+			mortar_equipment = 6
+			infantry_equipment = 50
+		}
+
+		# Support nerfs to combat abilities
+		defense = -0.1
+		breakthrough = -0.15
+		soft_attack = -0.1
+		hard_attack = -0.7
+	}
+
+	fire_support = { # Leg Fire Support Platoon/Company (РВП)
+		abbreviation = "FSC"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = yes
+		affects_speed = no
+		is_artillery_brigade = no
+
+		type = {
+			infantry
+			support
+		}
+
+		group = support
+		allowed_battalion_groups = { infantry mobile combat_support }
+
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_regimental_support_battalions
+			category_army
+		}
+
+		divisional = no
+		combat_width = 0
+
+		# Size Definitions
+		max_strength = 2.5
+		max_organisation = 25
+		default_morale = 0.25
+		manpower = 60
+		training_time = 110
+
+		# Misc Abilities
+		weight = 0.1
+		supply_consumption = 0.05
+		can_be_parachuted = yes
+
+		essential = {
+			infantry_equipment
+			support_equipment
+		}
+
+		need = {
+			infantry_equipment = 50
+			support_equipment = 15
+		}
+
+		# Heavy infantry weapons focus
+		defense = -0.15
+		breakthrough = -0.25
+		soft_attack = -0.3
+		hard_attack = -0.5
+
+		same_support_type = fire_support
+	}
+
+	mot_fire_support = { # Motorized Fire Support (Гранатометний взвод / РВП на техніці)
+		abbreviation = "MFSC"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+		is_artillery_brigade = no
+
+		type = {
+			infantry
+			support
+		}
+
+		group = support
+		allowed_battalion_groups = { infantry mobile combat_support mobile_combat_support armor armor_combat_support }
+
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_regimental_support_battalions
+			category_army
+		}
+
+		divisional = no
+		combat_width = 0
+
+		# Size Definitions
+		max_strength = 2.5
+		max_organisation = 25
+		default_morale = 0.25
+		manpower = 60
+		training_time = 110
+
+		# Misc Abilities
+		weight = 0.1
+		supply_consumption = 0.06
+		can_be_parachuted = no
+		own_equipment_fuel_consumption_mult = 0.3
+
+		essential = {
+			infantry_equipment
+			support_equipment
+			motorized_equipment
+		}
+
+		need = {
+			infantry_equipment = 45
+			support_equipment = 15
+			motorized_equipment = 10
+		}
+
+		# Higher mobility & assault support than leg FSC
+		defense = -0.15
+		breakthrough = -0.15
+		soft_attack = -0.25
+		hard_attack = -0.45
+
+		same_support_type = fire_support
+	}
+
+	anti_tank_battery = { # Battalion ATGM Platoon (ПТ-взвод)
+		abbreviation = "RAT"
+		sprite = anti_tank
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+
+		group = support
+		allowed_battalion_groups = { infantry mobile armor combat_support mobile_combat_support }
+
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_regimental_support_battalions
+			category_army
+			category_anti_tank
+			category_mobile_anti_tank
+		}
+
+		divisional = no
+		combat_width = 0
+
+		# Size Definitions
+		max_strength = 1.5
+		max_organisation = 10
+		default_morale = 0.2
+		manpower = 45
+		training_time = 110
+
+		# Misc Abilities
+		weight = 0.08
+		supply_consumption = 0.04
+		can_be_parachuted = yes
+
+		essential = {
+			anti_tank_equipment
+		}
+
+		need = {
+			anti_tank_equipment = 6
+			infantry_equipment = 35
+		}
+
+		# Platoon-scale nerfs relative to brigade AT company / AT battalion
+		defense = -0.55
+		breakthrough = -0.65
+		soft_attack = -0.6
+		hard_attack = -0.65
+		ap_attack = -0.25
+	}
+	
+	#anti_air_battery = {
+	#	abbreviation = "RAA"
+	#	sprite = infantry
+	#	map_icon_category = infantry
+	#	priority = 0
+	#	ai_priority = 0
+	#	active = no
+	#	affects_speed = no
+	#
+	#	type = {
+	#		infantry
+	#		support
+	#	}
+	#
+	#	group = support
+	#	allowed_battalion_groups = {infantry mobile combat_support }
+	#	categories = {
+	#		category_support_battalions
+	#		category_army
+	#		category_anti_air
+	#		category_regimental_support_battalions
+	#	}
+	#
+	#	divisional = no
+	#	combat_width = 0
+	#	training_time = 120
+	#
+	#	need = {
+	#		anti_air_equipment = 16
+	#	}
+	#
+	#	can_be_parachuted = yes
+	#	
+	#	#Size Definitions
+	#	max_strength = 0.1
+	#	max_organisation = 0
+	#	default_morale = 0.1
+	#	manpower = 180
+	#	weight = 0.1
+	#	
+	#	supply_consumption = 0.06
+	#
+	#	# Support nerfs to combat abilities
+	#	defense = -0.6
+	#	breakthrough = -0.6
+	#	soft_attack = -0.6
+	#	hard_attack = -0.6
+	#	air_attack = -0.6
+	#}
+}

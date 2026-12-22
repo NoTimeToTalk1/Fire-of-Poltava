@@ -2,14 +2,14 @@
 
 technologies = {
 
-	@1900 = 0
-	@1991 = 2
-	@2019 = 4
-	@2020 = 6
-	@2022 = 8
-	@2023 = 10
-	@2026 = 12
-	@2028 = 14
+	@1900 = 2
+	@1991 = 4
+	@2019 = 6
+	@2020 = 8
+	@2022 = 10
+	@2024 = 12
+	@2026 = 14
+	@2028 = 16
 
 ## MORTAR ##
 
@@ -19,9 +19,8 @@ technologies = {
 			mortar_equipment_0
 		}
 
-                enable_subunits = {
+		enable_subunits = {
 			mortar
-                        
 		}
 
 		path = {
@@ -37,12 +36,19 @@ technologies = {
 		}
 
 		categories = {
-			artillery
 			mortar
+			artillery
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 8
+
+			modifier = {
+				factor = 2
+				num_of_military_factories < 15
+			}
 		}
 	}
 
@@ -65,12 +71,23 @@ technologies = {
 		}
 
 		categories = {
-			artillery
 			mortar
+			artillery
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3
+
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.6
+				num_of_military_factories > 40
+			}
 		}
 	}
 
@@ -93,12 +110,27 @@ technologies = {
 		}
 
 		categories = {
-			artillery
 			mortar
+			artillery
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.6
+				num_of_military_factories > 40
+			}
 		}
 	}
 
@@ -114,19 +146,34 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2023
+		start_year = 2024
 		folder = {
 			name = artillery_folder
-			position = { x = 0 y = @2023 }
+			position = { x = 0 y = @2024 }
 		}
 
 		categories = {
-			artillery
 			mortar
+			artillery
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 18
+			}
+			modifier = {
+				factor = 0.6
+				num_of_military_factories > 45
+			}
 		}
 	}
 
@@ -144,18 +191,33 @@ technologies = {
 		}
 
 		categories = {
-			artillery
 			mortar
+			artillery
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
+			modifier = {
+				factor = 0.6
+				num_of_military_factories > 50
+			}
 		}
 	}
 
 ## FIELD ARTILLERY ##
 
 	howitzer = {
+
+		dependencies = {
+			utility_vehicle = 1
+		}
 
 		enable_equipments = {
 			artillery_equipment_0
@@ -183,12 +245,15 @@ technologies = {
 		}
 
 		categories = {
-			artillery
 			howitzer
+			artillery
+
+			mio_cat_artillery #Only Howitzer
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 30
 		}
 	}
 
@@ -211,12 +276,15 @@ technologies = {
 		}
 
 		categories = {
-			artillery
 			howitzer
+			artillery
+
+			mio_cat_artillery #Only Howitzer
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 12
 		}
 	}
 
@@ -243,12 +311,24 @@ technologies = {
 		}
 
 		categories = {
-			artillery
 			howitzer
+			artillery
+
+			mio_cat_artillery #Only Howitzer
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 6
+
+			modifier = {
+				factor = 0.2
+				num_of_military_factories < 12
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 24
+			}
 		}
 	}
 
@@ -258,6 +338,12 @@ technologies = {
 			soft_attack = 0.05
 		}
 		artillery_brigade = {
+			soft_attack = 0.05
+		}
+		sp_artillery = {
+			soft_attack = 0.05
+		}
+		sp_artillery_brigade = {
 			soft_attack = 0.05
 		}
 
@@ -278,12 +364,20 @@ technologies = {
 		}
 
 		categories = {
-			artillery
 			howitzer
+			artillery
+
+			mio_cat_artillery #Only Howitzer
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3
+
+			modifier = {
+				factor = 1.5
+				date > "2020.1.1"
+			}
 		}
 	}
 
@@ -306,12 +400,24 @@ technologies = {
 		}
 
 		categories = {
-			artillery
 			howitzer
+			artillery
+
+			mio_cat_artillery #Only Howitzer
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3.5
+
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				date > "2021.6.1"
+			}
 		}
 	}
 
@@ -334,12 +440,28 @@ technologies = {
 		}
 
 		categories = {
-			artillery
 			howitzer
+			artillery
+
+			mio_cat_artillery #Only Howitzer
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
+			modifier = {
+				factor = 0.2
+				num_of_military_factories < 14
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 26
+			}
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
 		}
 	}
 
@@ -349,6 +471,12 @@ technologies = {
 			defense = 0.05
 		}
 		artillery_brigade = {
+			defense = 0.05
+		}
+		sp_artillery = {
+			defense = 0.05
+		}
+		sp_artillery_brigade = {
 			defense = 0.05
 		}
 
@@ -362,19 +490,27 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2023
+		start_year = 2022
 		folder = {
 			name = artillery_folder
-			position = { x = 0 y = @2023 }
+			position = { x = 0 y = @2022 }
 		}
 
 		categories = {
-			artillery
 			howitzer
+			artillery
+
+			mio_cat_artillery #Only Howitzer
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3
+
+			modifier = {
+				factor = 1.5
+				date > "2022.1.1"
+			}
 		}
 	}
 
@@ -390,19 +526,31 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2023
+		start_year = 2024
 		folder = {
 			name = artillery_folder
-			position = { x = -2 y = @2023 }
+			position = { x = -2 y = @2024 }
 		}
 
 		categories = {
-			artillery
 			howitzer
+			artillery
+
+			mio_cat_artillery #Only Howitzer
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3.5
+
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				date > "2025.6.1"
+			}
 		}
 	}
 
@@ -418,19 +566,35 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2023
+		start_year = 2024
 		folder = {
 			name = artillery_folder
-			position = { x = 2 y = @2023 }
+			position = { x = 2 y = @2024 }
 		}
 
 		categories = {
-			artillery
 			howitzer
+			artillery
+
+			mio_cat_artillery #Only Howitzer
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
+			modifier = {
+				factor = 0.2
+				num_of_military_factories < 16
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
 		}
 	}
 
@@ -440,6 +604,12 @@ technologies = {
 			breakthrough = 0.05
 		}
 		artillery_brigade = {
+			breakthrough = 0.05
+		}
+		sp_artillery = {
+			breakthrough = 0.05
+		}
+		sp_artillery_brigade = {
 			breakthrough = 0.05
 		}
 
@@ -460,12 +630,20 @@ technologies = {
 		}
 
 		categories = {
-			artillery
 			howitzer
+			artillery
+
+			mio_cat_artillery #Only Howitzer
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
 		}
 	}
 
@@ -483,12 +661,20 @@ technologies = {
 		}
 
 		categories = {
-			artillery
 			howitzer
+			artillery
+
+			mio_cat_artillery #Only Howitzer
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
 		}
 	}
 
@@ -506,12 +692,28 @@ technologies = {
 		}
 
 		categories = {
-			artillery
 			howitzer
+			artillery
+
+			mio_cat_artillery #Only Howitzer
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
+			modifier = {
+				factor = 0.2
+				num_of_military_factories < 18
+			}
+			modifier = {
+				factor = 2
+				num_of_military_factories > 35
+			}
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
 		}
 	}
 
@@ -520,12 +722,12 @@ technologies = {
 	anti_air1 = {
 
 		enable_equipments = {
-			anti_air_1
+			sp_anti_air_equipment_1
 		}
 
 		enable_subunits = {
-			anti_air
-			anti_air_brigade
+			sp_anti_air
+			sp_anti_air_brigade
 		}
 
 		enable_building = {
@@ -546,24 +748,26 @@ technologies = {
 		}
 
 		categories = {
+			cat_anti_air
 			artillery
-			anti_air
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 12
 		}
 	}
 
 	anti_air_upgrade1 = {
 
-		anti_air = {
-			air_attack  = 0.05
+		sp_anti_air = {
+			air_attack = 0.05
 			soft_attack = 0.05
 			defense = 0.05
 		}
-		anti_air_brigade = {
-			air_attack  = 0.05
+		sp_anti_air_brigade = {
+			air_attack = 0.05
 			soft_attack = 0.05
 			defense = 0.05
 		}
@@ -581,19 +785,26 @@ technologies = {
 		}
 
 		categories = {
+			cat_anti_air
 			artillery
-			anti_air
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2020.1.1"
+			}
 		}
 	}
 
 	anti_air2 = {
 
 		enable_equipments = {
-			anti_air_2
+			sp_anti_air_equipment_2
 		}
 
 		path = {
@@ -609,24 +820,35 @@ technologies = {
 		}
 
 		categories = {
+			cat_anti_air
 			artillery
-			anti_air
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 20
+			}
 		}
 	}
 
 	anti_air_upgrade2 = {
 
-		anti_air = {
-			air_attack  = 0.05
+		sp_anti_air = {
+			air_attack = 0.05
 			soft_attack = 0.05
 			defense = 0.05
 		}
-		anti_air_brigade = {
-			air_attack  = 0.05
+		sp_anti_air_brigade = {
+			air_attack = 0.05
 			soft_attack = 0.05
 			defense = 0.05
 		}
@@ -644,19 +866,26 @@ technologies = {
 		}
 
 		categories = {
+			cat_anti_air
 			artillery
-			anti_air
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
 		}
 	}
 
 	anti_air3 = {
 
 		enable_equipments = {
-			anti_air_3
+			sp_anti_air_equipment_3
 		}
 
 		path = {
@@ -665,31 +894,42 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2023
+		start_year = 2024
 		folder = {
 			name = artillery_folder
-			position = { x = 0 y = @2023 }
+			position = { x = 0 y = @2024 }
 		}
 
 		categories = {
+			cat_anti_air
 			artillery
-			anti_air
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 25
+			}
 		}
 	}
 
 	anti_air_upgrade3 = {
 
-		anti_air = {
-			air_attack  = 0.05
+		sp_anti_air = {
+			air_attack = 0.05
 			soft_attack = 0.05
 			defense = 0.05
 		}
-		anti_air_brigade = {
-			air_attack  = 0.05
+		sp_anti_air_brigade = {
+			air_attack = 0.05
 			soft_attack = 0.05
 			defense = 0.05
 		}
@@ -707,19 +947,26 @@ technologies = {
 		}
 
 		categories = {
+			cat_anti_air
 			artillery
-			anti_air
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
 		}
 	}
 
 	anti_air4 = {
 
 		enable_equipments = {
-			anti_air_4
+			sp_anti_air_equipment_4
 		}
 
 		research_cost = 2
@@ -730,12 +977,19 @@ technologies = {
 		}
 
 		categories = {
+			cat_anti_air
 			artillery
-			anti_air
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
 		}
 	}
 
@@ -769,12 +1023,14 @@ technologies = {
 		}
 
 		categories = {
+			cat_rocket_artillery
 			artillery
-			rocket_artillery
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 0
 		}
 	}
 
@@ -802,12 +1058,23 @@ technologies = {
 		}
 
 		categories = {
+			cat_rocket_artillery
 			artillery
-			rocket_artillery
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 5
+
+			modifier = {
+				factor = 0.25
+				num_of_military_factories < 12
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 24
+			}
 		}
 	}
 
@@ -837,12 +1104,23 @@ technologies = {
 		}
 
 		categories = {
+			cat_rocket_artillery
 			artillery
-			anti_air
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 14
+			}
+			modifier = {
+				factor = 1.5
+				date > "2020.1.1"
+			}
 		}
 	}
 
@@ -865,12 +1143,27 @@ technologies = {
 		}
 
 		categories = {
+			cat_rocket_artillery
 			artillery
-			rocket_artillery
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
+
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 14
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 28
+			}
+			modifier = {
+				factor = 1.5
+				date > "2020.6.1"
+			}
 		}
 	}
 
@@ -900,12 +1193,23 @@ technologies = {
 		}
 
 		categories = {
+			cat_rocket_artillery
 			artillery
-			anti_air
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 16
+			}
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
 		}
 	}
 
@@ -921,19 +1225,34 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2023
+		start_year = 2024
 		folder = {
 			name = artillery_folder
-			position = { x = 0 y = @2023 }
+			position = { x = 0 y = @2024 }
 		}
 
 		categories = {
+			cat_rocket_artillery
 			artillery
-			rocket_artillery
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
+
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 18
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 32
+			}
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
 		}
 	}
 
@@ -963,12 +1282,23 @@ technologies = {
 		}
 
 		categories = {
+			cat_rocket_artillery
 			artillery
-			anti_air
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 20
+			}
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
 		}
 	}
 
@@ -986,12 +1316,27 @@ technologies = {
 		}
 
 		categories = {
+			cat_rocket_artillery
 			artillery
-			rocket_artillery
+
+			mio_cat_all_artillery_equipment
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
+
+			modifier = {
+				factor = 0.3
+				num_of_military_factories < 20
+			}
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 35
+			}
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
 		}
 	}
 }

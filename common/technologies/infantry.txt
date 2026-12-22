@@ -4,15 +4,15 @@ technologies = {
 
 	@1900 = 0
 	@1991 = 2
-	@2019 = 4
-	@2020 = 6
-	@2021 = 7
+	@2020 = 4
+	@2021 = 6
 	@2022 = 8
 	@2023 = 10
-	@2025 = 12
-	@2026 = 14
-	@2027 = 16
-	@2028 = 18
+	@2024 = 12
+	@2025 = 14
+	@2026 = 16
+	@2027 = 18
+	@2028 = 20
 
 ## INFANTRY WEAPONS ##
 
@@ -20,12 +20,6 @@ technologies = {
 
 		enable_equipments = {
 			infantry_equipment_0
-		}
-
-		enable_equipment_modules = {
-			tank_heavy_machine_gun
-			secondary_turret_hmg
-			additional_machine_guns
 		}
 
 		enable_subunits = {
@@ -49,7 +43,7 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1000
+			factor = 500
 		}
 	}
 
@@ -76,20 +70,13 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 500
+			factor = 100
 		}
 	}
 
 	infantry_weapons_improvements1 = {
 
 		category_light_infantry = {
-			soft_attack = 0.15
-			hard_attack = 0.075
-			breakthrough = 0.025
-			defense = 0.025
-			ap_attack = 0.1
-		}
-		motorized = {
 			soft_attack = 0.15
 			hard_attack = 0.075
 			breakthrough = 0.025
@@ -103,22 +90,22 @@ technologies = {
 		}
 
 		research_cost = 1
-		start_year = 2019
+		start_year = 2020
 		folder = {
 			name = infantry_folder
-			position = { x = 0 y = @2019 }
+			position = { x = 0 y = @2020 }
 		}
 
 		categories = {
 			infantry_weapons
 		}
-		
+
 		ai_will_do = {
-			factor = 2
+			factor = 4
 
 			modifier = {
-				factor = 10
-				date > "2020.1.1"
+				factor = 2
+				date > "2021.1.1"
 			}
 		}
 	}
@@ -132,13 +119,13 @@ technologies = {
 		path = {
 			leads_to_tech = infantry_weapons_improvements2
 			research_cost_coeff = 1
-		}	
+		}
 
 		research_cost = 2
-		start_year = 2020
+		start_year = 2021
 		folder = {
 			name = infantry_folder
-			position = { x = 0 y = @2020 }
+			position = { x = 0 y = @2021 }
 		}
 
 		categories = {
@@ -146,11 +133,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 3
+			factor = 5
 
 			modifier = {
-				factor = 10
-				date > "2020.1.1"
+				factor = 2
+				date > "2021.1.1"
+			}
+			modifier = {
+				factor = 1.5
+				date > "2022.1.1"
 			}
 		}
 	}
@@ -164,13 +155,6 @@ technologies = {
 			defense = 0.025
 			ap_attack = 0.1
 		}
-		motorized = {
-			soft_attack = 0.15
-			hard_attack = 0.075
-			breakthrough = 0.025
-			defense = 0.025
-			ap_attack = 0.1
-		}
 
 		path = {
 			leads_to_tech = infantry_weapons3
@@ -178,46 +162,6 @@ technologies = {
 		}
 
 		research_cost = 1
-		start_year = 2022
-		folder = {
-			name = infantry_folder
-			position = { x = 0 y = @2022 }
-		}
-
-		categories = {
-			infantry_weapons
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				date > "2021.1.6"
-			}
-			modifier = {
-				factor = 2
-				date > "2022.1.1"
-			}
-			modifier = {
-				factor = 5
-				date > "2023.1.1"
-			}
-		}
-	}
-
-	infantry_weapons3 = {
-
-		enable_equipments = {
-			infantry_equipment_3
-		}	
-
-		path = {
-			leads_to_tech = infantry_weapons_improvements3
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
 		start_year = 2023
 		folder = {
 			name = infantry_folder
@@ -229,19 +173,55 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 0.8
+			factor = 3
 
-			modifier = {
-				factor = 2
-				date > "2022.1.9"
-			}
 			modifier = {
 				factor = 2
 				date > "2023.1.1"
 			}
 			modifier = {
-				factor = 5
-				date > "2023.1.6"
+				factor = 1.5
+				date > "2024.1.1"
+			}
+		}
+	}
+
+	infantry_weapons3 = {
+
+		enable_equipments = {
+			infantry_equipment_3
+		}
+
+		path = {
+			leads_to_tech = infantry_weapons_improvements3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2024
+		folder = {
+			name = infantry_folder
+			position = { x = 0 y = @2024 }
+		}
+
+		categories = {
+			infantry_weapons
+		}
+
+		ai_will_do = {
+			factor = 4
+
+			modifier = {
+				factor = 1.5
+				date > "2023.9.1"
+			}
+			modifier = {
+				factor = 2
+				date > "2024.1.1"
+			}
+			modifier = {
+				factor = 1.5
+				date > "2025.1.1"
 			}
 		}
 	}
@@ -249,13 +229,6 @@ technologies = {
 	infantry_weapons_improvements3 = {
 
 		category_light_infantry = {
-			soft_attack = 0.15
-			hard_attack = 0.075
-			breakthrough = 0.025
-			defense = 0.025
-			ap_attack = 0.1
-		}
-		motorized = {
 			soft_attack = 0.15
 			hard_attack = 0.075
 			breakthrough = 0.025
@@ -280,19 +253,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3
 
 			modifier = {
 				factor = 2
-				date > "2025.1.6"
+				date > "2025.1.1"
 			}
 			modifier = {
-				factor = 2
+				factor = 1.5
 				date > "2026.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2027.1.1"
 			}
 		}
 	}
@@ -300,13 +269,6 @@ technologies = {
 	infantry_weapons_improvements4 = {
 
 		category_light_infantry = {
-			soft_attack = 0.15
-			hard_attack = 0.075
-			breakthrough = 0.025
-			defense = 0.025
-			ap_attack = 0.1
-		}
-		motorized = {
 			soft_attack = 0.15
 			hard_attack = 0.075
 			breakthrough = 0.025
@@ -331,7 +293,16 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 3
+
+			modifier = {
+				factor = 2
+				date > "2027.1.1"
+			}
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
 		}
 	}
 
@@ -353,7 +324,16 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 4
+
+			modifier = {
+				factor = 2
+				date > "2028.1.1"
+			}
+			modifier = {
+				factor = 1.5
+				date > "2029.1.1"
+			}
 		}
 	}
 
@@ -363,12 +343,6 @@ technologies = {
 
 		category_all_infantry = {
 			defense = 0.025
-		}
-
-		enable_equipment_modules = {
-			tank_heavy_machine_gun
-			AC_mortar
-			AC_AT_rifle
 		}
 
 		research_cost = 0.5
@@ -400,7 +374,7 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 25
 		}
 	}
 
@@ -417,10 +391,10 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2019
+		start_year = 2020
 		folder = {
 			name = infantry_folder
-			position = { x = 0 y = @2019 }
+			position = { x = 0 y = @2020 }
 		}
 
 		categories = {
@@ -428,22 +402,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
+
 			modifier = {
-				factor = 2
-				date > "2020.1.1"
-			}
-			modifier = {
-				factor = 2
+				factor = 1.5
 				date > "2021.1.1"
 			}
 			modifier = {
-				factor = 2
+				factor = 1.5
 				date > "2022.1.1"
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
 			}
 		}
 	}
@@ -462,10 +429,10 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2021
+		start_year = 2022
 		folder = {
 			name = infantry_folder
-			position = { x = 0 y = @2021 }
+			position = { x = 0 y = @2022 }
 		}
 
 		categories = {
@@ -473,26 +440,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
+
 			modifier = {
-				factor = 2
-				date > "2021.1.6"
+				factor = 1.5
+				date > "2022.6.1"
 			}
 			modifier = {
-				factor = 2
-				date > "2022.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2023.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2024.1.1"
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
+				factor = 1.5
+				date > "2023.6.1"
 			}
 		}
 	}
@@ -511,10 +467,10 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2023
+		start_year = 2024
 		folder = {
 			name = infantry_folder
-			position = { x = 0 y = @2023 }
+			position = { x = 0 y = @2024 }
 		}
 
 		categories = {
@@ -522,26 +478,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
+
 			modifier = {
-				factor = 2
-				date > "2023.1.6"
+				factor = 1.5
+				date > "2024.6.1"
 			}
 			modifier = {
-				factor = 2
-				date > "2024.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2025.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2026.1.1"
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
+				factor = 1.5
+				date > "2025.6.1"
 			}
 		}
 	}
@@ -571,26 +516,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
+
 			modifier = {
-				factor = 2
-				date > "2025.1.6"
+				factor = 1.5
+				date > "2025.6.1"
 			}
 			modifier = {
-				factor = 2
-				date > "2026.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2027.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2028.1.1"
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
+				factor = 1.5
+				date > "2026.6.1"
 			}
 		}
 	}
@@ -615,16 +549,17 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
+
 			modifier = {
-				factor = 2
-				has_war = yes
+				factor = 1.5
+				date > "2027.6.1"
 			}
 		}
 	}
 
 	### ANTI-TANK ###
-	
+
 	infantry_at1 = {
 
 		enable_equipments = {
@@ -634,12 +569,7 @@ technologies = {
 		enable_subunits = {
 			anti_tank
 			anti_tank_brigade
-		}
-
-		infantry = {
-			need = {
-				anti_tank_equipment = 15
-			}
+			anti_tank_battery
 		}
 
 		path = {
@@ -660,18 +590,10 @@ technologies = {
 
 		ai_will_do = {
 			factor = 10
-			modifier = {
-				factor = 10
-				has_war = yes
-			}
 		}
 	}
 
 	infantry_at_improvements1 = {
-
-		enable_equipment_modules = {
-			tank_recoilless_rifle_1
-		}
 
 		anti_tank = {
 			hard_attack = 0.1
@@ -688,48 +610,6 @@ technologies = {
 		}
 
 		research_cost = 1
-		start_year = 2019
-		folder = {
-			name = infantry_folder
-			position = { x = 2 y = @2019 }
-		}
-
-		categories = {
-			infantry_anti_tank
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				date > "2020.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2021.1.1"
-			}
-		}
-	}
-
-	infantry_at2 = {
-
-		enable_equipment_modules = {
-			tank_missile_1
-			APC_missile_1
-			anti_tank_guided_missiles
-		}
-
-		enable_equipments = {
-			anti_tank_equipment_2
-		}
-
-		path = {
-			leads_to_tech = infantry_at_improvements2
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
 		start_year = 2020
 		folder = {
 			name = infantry_folder
@@ -742,15 +622,51 @@ technologies = {
 
 		ai_will_do = {
 			factor = 2
-			
+
+			modifier = {
+				factor = 1.5
+				date > "2021.1.1"
+			}
+		}
+	}
+
+	infantry_at2 = {
+
+		enable_equipments = {
+			anti_tank_equipment_2
+		}
+
+		path = {
+			leads_to_tech = infantry_at_improvements2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2021
+		folder = {
+			name = infantry_folder
+			position = { x = 2 y = @2021 }
+		}
+
+		categories = {
+			infantry_anti_tank
+		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 1.5
+				date > "2021.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
 		}
 	}
 
 	infantry_at_improvements2 = {
-
-		enable_equipment_modules = {
-			tank_recoilless_rifle_2
-		}
 
 		anti_tank = {
 			hard_attack = 0.1
@@ -767,47 +683,6 @@ technologies = {
 		}
 
 		research_cost = 1
-		start_year = 2022
-		folder = {
-			name = infantry_folder
-			position = { x = 2 y = @2022 }
-		}
-
-		categories = {
-			infantry_anti_tank
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				date > "2023.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2024.1.1"
-			}
-		}
-	}
-
-	infantry_at3 = {
-
-		enable_equipment_modules = {
-			tank_missile_2
-			APC_missile_2
-		}
-
-		enable_equipments = {
-			anti_tank_equipment_3
-		}
-
-		path = {
-			leads_to_tech = infantry_at_improvements3
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
 		start_year = 2023
 		folder = {
 			name = infantry_folder
@@ -820,14 +695,51 @@ technologies = {
 
 		ai_will_do = {
 			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2023.6.1"
+			}
+		}
+	}
+
+	infantry_at3 = {
+
+		enable_equipments = {
+			anti_tank_equipment_3
+		}
+
+		path = {
+			leads_to_tech = infantry_at_improvements3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 2024
+		folder = {
+			name = infantry_folder
+			position = { x = 2 y = @2024 }
+		}
+
+		categories = {
+			infantry_anti_tank
+		}
+
+		ai_will_do = {
+			factor = 3
+
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				date > "2025.6.1"
+			}
 		}
 	}
 
 	infantry_at_improvements3 = {
-
-		enable_equipment_modules = {
-			tank_recoilless_rifle_3
-		}
 
 		anti_tank = {
 			hard_attack = 0.1
@@ -855,25 +767,16 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
 
 			modifier = {
-				factor = 2
-				date > "2027.1.1"
-			}
-			modifier = {
-				factor = 2
-				date > "2028.1.1"
+				factor = 1.5
+				date > "2026.6.1"
 			}
 		}
 	}
 
 	infantry_at4 = {
-
-		enable_equipment_modules = {
-			tank_missile_3
-			APC_missile_3
-		}
 
 		enable_equipments = {
 			anti_tank_equipment_4
@@ -891,7 +794,12 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 2
+			factor = 3
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
 		}
 	}
 
@@ -899,7 +807,7 @@ technologies = {
 
 	infantry_aa1 = {
 
-		enemy_army_bonus_air_superiority_factor = -0.75
+		enemy_army_bonus_air_superiority_factor = -0.015
 
 		enable_equipments = {
 			anti_air_equipment_1
@@ -907,27 +815,22 @@ technologies = {
 
 		infantry = {
 			need = {
-				anti_air_equipment = 10
+				anti_air_equipment = 3
 			}
 		}
-		motorized = {
+		category_motorized = {
 			need = {
-				anti_air_equipment = 10
+				anti_air_equipment = 3
 			}
 		}
-		paratrooper = {
+		category_mechanized = {
 			need = {
-				anti_air_equipment = 10
+				anti_air_equipment = 3
 			}
 		}
-		mountaineers = {
+		category_special_forces = {
 			need = {
-				anti_air_equipment = 10
-			}
-		}
-		marine = {
-			need = {
-				anti_air_equipment = 10
+				anti_air_equipment = 3
 			}
 		}
 
@@ -966,10 +869,10 @@ technologies = {
 		}
 
 		research_cost = 1
-		start_year = 2019
+		start_year = 2020
 		folder = {
 			name = infantry_folder
-			position = { x = 4 y = @2019 }
+			position = { x = 4 y = @2020 }
 		}
 
 		categories = {
@@ -977,14 +880,10 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
 
 			modifier = {
-				factor = 2
-				date > "2020.1.1"
-			}
-			modifier = {
-				factor = 2
+				factor = 1.5
 				date > "2021.1.1"
 			}
 		}
@@ -1008,10 +907,10 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2020
+		start_year = 2021
 		folder = {
 			name = infantry_folder
-			position = { x = 4 y = @2020 }
+			position = { x = 4 y = @2021 }
 		}
 
 		categories = {
@@ -1019,7 +918,16 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 2
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2021.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
 		}
 	}
 
@@ -1037,10 +945,10 @@ technologies = {
 		}
 
 		research_cost = 1
-		start_year = 2022
+		start_year = 2023
 		folder = {
 			name = infantry_folder
-			position = { x = 4 y = @2022 }
+			position = { x = 4 y = @2023 }
 		}
 
 		categories = {
@@ -1048,7 +956,12 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2023.6.1"
+			}
 		}
 	}
 
@@ -1070,10 +983,10 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2023
+		start_year = 2024
 		folder = {
 			name = infantry_folder
-			position = { x = 4 y = @2023 }
+			position = { x = 4 y = @2024 }
 		}
 
 		categories = {
@@ -1081,7 +994,16 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 2
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2024.6.1"
+			}
+			modifier = {
+				factor = 1.5
+				date > "2025.6.1"
+			}
 		}
 	}
 
@@ -1110,7 +1032,12 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2
+
+			modifier = {
+				factor = 1.5
+				date > "2026.6.1"
+			}
 		}
 	}
 
@@ -1138,13 +1065,18 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 2
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
 		}
 	}
 
 	## NIGHT VISION + ACCLIMATIZATION ##
 
-	night_vision = {
+	night_vision = { #Basic Gear
 
 		army_morale_factor = 0.2
 		army_org_factor = 0.025
@@ -1166,7 +1098,7 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 4
+			factor = 10
 		}
 	}
 
@@ -1183,10 +1115,10 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 2019
+		start_year = 2020
 		folder = {
 			name = infantry_folder
-			position = { x = 6 y = @2019 }
+			position = { x = 6 y = @2020 }
 		}
 
 		categories = {
@@ -1194,19 +1126,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 4
+			factor = 2
 
 			modifier = {
+				factor = 1.5
+				date > "2021.1.1"
+			}
+			modifier = {
 				factor = 2
-				date > "2020.1.1"
-			}
-			modifier = {
-				factor = 5
-				date > "2021.1.6"
-			}
-			modifier = {
-				factor = 5
-				date > "2022.1.1"
+				date > "2022.6.1"
 			}
 		}
 	}
@@ -1218,10 +1146,10 @@ technologies = {
 		air_carrier_night_penalty_reduction_factor = 0.05
 
 		research_cost = 1.5
-		start_year = 2022
+		start_year = 2023
 		folder = {
 			name = infantry_folder
-			position = { x = 6 y = @2022 }
+			position = { x = 6 y = @2023 }
 		}
 
 		path = {
@@ -1234,19 +1162,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 4
+			factor = 2.5
 
 			modifier = {
+				factor = 1.5
+				date > "2023.1.1"
+			}
+			modifier = {
 				factor = 2
-				date > "2022.1.1"
-			}
-			modifier = {
-				factor = 5
-				date > "2023.1.6"
-			}
-			modifier = {
-				factor = 5
-				date > "2024.1.1"
+				date > "2024.6.1"
 			}
 		}
 	}
@@ -1279,19 +1203,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 4
+			factor = 2.5
 
 			modifier = {
-				factor = 2
-				date > "2024.1.9"
-			}
-			modifier = {
-				factor = 2
+				factor = 1.5
 				date > "2025.1.1"
 			}
 			modifier = {
-				factor = 5
-				date > "2025.1.6"
+				factor = 2
+				date > "2026.1.1"
 			}
 		}
 	}
@@ -1322,7 +1242,12 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 4
+			factor = 2.5
+
+			modifier = {
+				factor = 2
+				date > "2028.1.1"
+			}
 		}
 	}
 
@@ -1330,7 +1255,7 @@ technologies = {
 
 	army_uniform = {
 
-		coordination_bonus = 0.1
+		coordination_bonus = 0.05
 		category_light_infantry = {
 			defense = 0.025
 			breakthrough = 0.025
@@ -1358,13 +1283,13 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 6
 		}
 	}
-	
+
 	body_armor1 = { #kevlar
 
-		coordination_bonus = 0.1
+		coordination_bonus = 0.05
 		category_light_infantry = {
 			max_strength = 2
 			defense = 0.02
@@ -1377,10 +1302,10 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2019
+		start_year = 2020
 		folder = {
 			name = infantry_folder
-			position = { x = 0 y = @2019 }
+			position = { x = 0 y = @2020 }
 		}
 
 		categories = {
@@ -1388,13 +1313,18 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2021.1.1"
+			}
 		}
 	}
 
 	body_armor2 = { #kevlar with ceramic ballistic plates
 
-		coordination_bonus = 0.1
+		coordination_bonus = 0.05
 		category_light_infantry = {
 			max_strength = 2
 			defense = 0.02
@@ -1418,13 +1348,18 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
 		}
 	}
 
 	body_armor3 = { #improved outer tactical vest
 
-		coordination_bonus = 0.1
+		coordination_bonus = 0.05
 		category_light_infantry = {
 			max_strength = 2
 			defense = 0.02
@@ -1448,13 +1383,18 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2025.6.1"
+			}
 		}
 	}
 
 	body_armor4 = { #Interceptor Multi-Threat Body Armor System
 
-		coordination_bonus = 0.1
+		coordination_bonus = 0.05
 		category_light_infantry = {
 			max_strength = 2
 			defense = 0.02
@@ -1473,13 +1413,18 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.5
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
 		}
 	}
 
 	camouflage1 = {
 
-		cas_damage_reduction = 0.1
+		cas_damage_reduction = 0.05
 		land_reinforce_rate = 0.01
 
 		path = {
@@ -1488,10 +1433,10 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2019
+		start_year = 2020
 		folder = {
 			name = infantry_folder
-			position = { x = 2 y = @2019 }
+			position = { x = 2 y = @2020 }
 		}
 
 		categories = {
@@ -1499,13 +1444,18 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.2
+
+			modifier = {
+				factor = 1.5
+				date > "2021.1.1"
+			}
 		}
 	}
 
 	camouflage2 = {
 
-		cas_damage_reduction = 0.1
+		cas_damage_reduction = 0.05
 		land_reinforce_rate = 0.01
 
 		path = {
@@ -1525,13 +1475,18 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.2
+
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
 		}
 	}
 
 	camouflage3 = {
 
-		cas_damage_reduction = 0.1
+		cas_damage_reduction = 0.05
 		land_reinforce_rate = 0.01
 
 		path = {
@@ -1551,13 +1506,18 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.2
+
+			modifier = {
+				factor = 1.5
+				date > "2025.6.1"
+			}
 		}
 	}
 
 	camouflage4 = {
 
-		cas_damage_reduction = 0.1
+		cas_damage_reduction = 0.05
 		land_reinforce_rate = 0.01
 
 		research_cost = 2
@@ -1572,11 +1532,16 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 1.2
+
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
 		}
 	}
 
-## COMMAND&CONTROL + COMBAT DRONES ##
+## COMMAND&CONTROL + HELICOPTER ##
 
 	command_and_control = {
 
@@ -1591,10 +1556,6 @@ technologies = {
 			leads_to_tech = command_and_control1
 			research_cost_coeff = 1
 		}
-		path = {
-			leads_to_tech = helicopter_equipment
-			research_cost_coeff = 1
-		}
 
 		research_cost = 1
 		start_year = 1991
@@ -1604,7 +1565,7 @@ technologies = {
 		}
 		folder = {
 			name = support_folder
-			position = { x = 11 y = 9 }
+			position = { x = 9 y = 9 }
 		}
 
 		categories = {
@@ -1612,7 +1573,7 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 4
+			factor = 8
 		}
 	}
 
@@ -1632,10 +1593,10 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 2019
+		start_year = 2020
 		folder = {
 			name = infantry_folder
-			position = { x = 0 y = @2019 }
+			position = { x = 0 y = @2020 }
 		}
 
 		categories = {
@@ -1643,10 +1604,15 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2021.1.1"
+			}
 		}
 	}
-	
+
 	command_and_control2 = {
 
 		experience_gain_army_factor = 0.05
@@ -1674,7 +1640,12 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2022.6.1"
+			}
 		}
 	}
 
@@ -1705,7 +1676,12 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			factor = 2.5
+
+			modifier = {
+				factor = 1.5
+				date > "2025.6.1"
+			}
 		}
 	}
 
@@ -1731,36 +1707,12 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
-		}
-	}
+			factor = 2.5
 
-	helicopter_equipment = {
-
-		enable_equipments = {
-			helicopter_equipment_1
-			combat_drone_1
-		}
-		enable_subunits = {
-			helicopter_brigade
-		}
-		path = {
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 2019
-		folder = {
-			name = infantry_folder
-			position = { x = 2 y = @2019 }
-		}
-
-		categories = {
-			infantry_drones
-		}
-
-		ai_will_do = {
-			factor = 1
+			modifier = {
+				factor = 1.5
+				date > "2028.1.1"
+			}
 		}
 	}
 
@@ -1812,243 +1764,4 @@ technologies = {
 
 
 
-
-
-	
-	
-	basic_train = {
-
-		enable_equipments = {
-			train_equipment_1
-		}
-
-		research_cost = 1.5
-		start_year = 1991
-		folder = {
-			name = support_folder
-			position = { x = 0 y = @1991 }
-		}
-
-		path = {
-			leads_to_tech = wartime_train
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = armored_train
-			research_cost_coeff = 1
-		}
-		
-		categories = {
-			train_tech
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				num_of_factories > 25
-				factor = 100 #might wanna get on that
-			}
-			modifier = {
-				factor = 1.2
-				date > "1936.1.1"
-			}
-			
-			modifier = {
-				factor = 1.2
-				date > "1937.1.1"
-			}
-			
-			modifier = {
-				factor = 1.2
-				date > "1938.1.1"
-			}
-		}
-	}
-
-	wartime_train = {
-		enable_equipments = {
-			train_equipment_2
-		}
-
-		research_cost = 1.5
-		start_year = 2020
-		folder = {
-			name = support_folder
-			position = { x = 0 y = @2019 }
-		}
-		
-		categories = {
-			train_tech
-		}
-		
-		ai_will_do = {
-			factor = 2
-			
-			modifier = {
-				has_war = yes
-				factor = 20
-			}
-			modifier = {
-				factor = 1.2
-				date > "1940.1.1"
-			}
-			
-			modifier = {
-				factor = 1.2
-				date > "1941.1.1"
-			}
-			
-			modifier = {
-				factor = 1.2
-				date > "1942.1.1"
-			}
-		}
-	}
-
-	armored_train = {
-		enable_equipments = {
-			train_equipment_3
-		}
-
-		allow_branch = {
-			has_dlc = "No Step Back"
-		}
-
-		path = {
-			leads_to_tech = railway_gun
-			research_cost_coeff = 1
-		}
-		
-		allow_branch = {
-			has_dlc = "No Step Back"
-		}
-		
-		research_cost = 1.5
-		start_year = 2025
-		folder = {
-			name = support_folder
-			position = { x = 2 y = @2025 }
-		}
-		
-		categories = {
-			train_tech
-		}
-		
-		ai_will_do = {
-			factor = 1
-			
-			modifier = {
-				has_war = yes
-				factor = 20
-			}
-			modifier = {
-				factor = 1.2
-				date > "1938.1.1"
-			}
-			
-			modifier = {
-				factor = 1.2
-				date > "1939.1.1"
-			}
-			
-			modifier = {
-				factor = 1.2
-				date > "1940.1.1"
-			}
-		}
-	}
-	
-	paratroopers = {
-
-		enable_subunits = {
-			paratrooper
-			marine
-			mountaineers
-		}
-		
-		paratrooper = {
-			max_organisation = 5
-			soft_attack = 0.05
-		}
-
-		research_cost = 2
-		start_year = 1936
-		folder = {
-			name = infantry_folder
-			position = { x = 2 y = @1991 }
-		}
-		
-		on_research_complete_limit = {
-			NOT = {
-				has_template_containing_unit = paratrooper
-			}
-		}
-		on_research_complete = {
-			hidden_effect = {
-				load_oob = "unlock_paratroopers"
-			}
-			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
-		}
-		
-		categories = {
-			para_tech
-		}
-		
-		ai_will_do = {
-			factor = 0.5
-		}
-	}
-
-	afu_special_forces = {
-		enable_subunits = {
-			afu_sof
-		}
-		
-		afu_sof = {
-			max_organisation = 5
-			soft_attack = 0.05
-		}
-
-		research_cost = 2
-		start_year = 1936
-
-		on_research_complete = {
-			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
-		}
-		
-		categories = {
-			cat_special_forces_generic
-		}
-		
-		ai_will_do = {
-			factor = 0.5
-		}
-	}
-
-	afu_capellans_company = {
-		enable_subunits = {
-			capellans
-		}
-
-		capellans = {
-			max_organisation = 10
-			defense = 0.1
-		}
-
-		research_cost = 2
-		start_year = 2019
-
-		on_research_complete = {
-			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
-		}
-		
-		categories = {
-			cat_special_forces_generic
-		}
-		
-		ai_will_do = {
-			factor = 0.5
-		}
-	}
 }

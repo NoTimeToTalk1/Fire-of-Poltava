@@ -87,13 +87,6 @@
         completion_reward = {
 		add_war_support = 0.03
             army_experience = 30
-		random_owned_controlled_state = {
-			add_building_construction = {
-				type = arms_factory
-				level = 1
-				instant_build = yes
-			}
-		}
 			if = {
 				limit = {
 				OR = {
@@ -113,7 +106,7 @@
 						owner = ROOT
 					}
 				}
-		}
+			}
         }
     }
 
@@ -238,13 +231,6 @@
                 idea = FOP_military_investments
                 days = 210
             }
-		random_owned_controlled_state = {
-			add_building_construction = {
-				type = arms_factory
-				level = 1
-				instant_build = yes
-			}
-		}
 			if = {
 				limit = {
 					is_ai = yes
@@ -257,15 +243,15 @@
 				}
 				add_equipment_to_stockpile = {
 					type = APC_equipment_1
-					amount = 50
+					amount = 10
 					producer = KYI
 				}
 				add_equipment_to_stockpile = {
 					type = IFV_equipment_1
-					amount = 20
+					amount = 10
 					producer = KYI
 				}
-		}
+			}
         }
     }
 
@@ -348,6 +334,7 @@
         prerequisite = { focus = FOP_Restore_Airbases focus = FOP_Start_Planes_Production }
        
         completion_reward = {
+            unlock_decision_category_tooltip = FOP_foreign_air
             set_country_flag = FOP_planes_purchase
         }
     }
@@ -381,7 +368,7 @@
        prerequisite = { focus = FOP_More_Military_Complex_Investments }
       
         completion_reward = {
-            add_ideas = FOP_increased_army_production
+            #add_ideas = FOP_increased_army_production ###DOES NOT EXIST
 			if = {
 				limit = {
 					is_ai = yes
@@ -394,15 +381,15 @@
 				}
 				add_equipment_to_stockpile = {
 					type = APC_equipment_1
-					amount = 50
+					amount = 10
 					producer = KYI
 				}
 				add_equipment_to_stockpile = {
 					type = IFV_equipment_1
-					amount = 20
+					amount = 10
 					producer = KYI
 				}
-		}
+			}
         }
     }
 
@@ -418,11 +405,12 @@
         prerequisite = { focus = FOP_Enhance_Arms_Production_Capabilities }
        
         completion_reward = {
-    add_to_variable = { 
-        var = WL_bm_tier 
-        value = 1 
-		tooltip = bm_upgraded
-    }
+			add_to_variable = { 
+				var = WL_bm_tier 
+				value = 1 
+				tooltip = bm_upgraded
+			}
+            unlock_decision_category_tooltip = FOP_weapon_market_increased
             set_country_flag = FOP_weapon_market_increased
         }
     }
@@ -452,27 +440,20 @@
 				}
 				add_equipment_to_stockpile = {
 					type = APC_equipment_1
-					amount = 50
+					amount = 10
 					producer = KYI
 				}
 				add_equipment_to_stockpile = {
 					type = IFV_equipment_1
-					amount = 20
+					amount = 10
 					producer = KYI
 				}
-		}
+			}
             add_to_variable = {
                 var = FOP_unemployment_var
                 value = 15
                 tooltip = add_Unemployment_var_tt
-            }
-		random_owned_controlled_state = {
-			add_building_construction = {
-				type = arms_factory
-				level = 1
-				instant_build = yes
-			}
-		}			
+            }			
         }
     }
 
@@ -511,7 +492,7 @@
         prerequisite = { focus = FOP_Engaging_In_Politics }
        
         completion_reward = {
-            add_ideas = FOP_established_mfa
+            # add_ideas = FOP_established_mfa ###DOESN'T EXIST UHM OKAY?
         }
     }
 

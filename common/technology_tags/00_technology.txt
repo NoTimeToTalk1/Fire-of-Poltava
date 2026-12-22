@@ -13,21 +13,28 @@ technology_categories = {
 	
 	###Support
 	support_tech
-	engineers_tech
 	recon_tech
-	military_police_tech
-	maintenance_company_tech
+	engineers_tech
 	hospital_tech
 	logistics_tech
+	maintenance_company_tech
 	signal_company_tech
+	military_police_tech
+	
+	# Artillery
+	artillery
+	mortar
+	howitzer
+	cat_anti_air
+	cat_rocket_artillery
 	
 	###Armor
 	armor
-	UV
-	AC
+	motorized_equipment
+	cat_armored_cars
 	AFV
-	IFV
 	APC
+	IFV
 	MBT
 	
 	###Artillery
@@ -36,17 +43,41 @@ technology_categories = {
 	howitzer
 	anti_air
 	rocket_artillery
-
-
+	
+	###Drones
+	cat_drone
+	cat_helicopter
+	cat_loitering_munition
+	
+	###Air
+	air_equipment
+	light_air
+	medium_air
+	heavy_air
+	naval_air
+	lca_air
+	light_fighter
+	cas_bomber
+	tactical_bomber
+	cat_scout_plane
+	cat_strategic_bomber
+	naval_bomber
+	cat_maritime_patrol
+	
+	###Air Modules
+	plane_modules_tech
+	cat_air_frame
+	cat_air_engine
+	cat_air_guns
+	cat_air_missiles
+	cat_air_bombs
+	
 	mountaineers_tech
 	cat_light_armor
 	cat_medium_armor
 	cat_heavy_armor
 	cat_anti_tank
-	cat_anti_air
 	naval_air
-	motorized_equipment
-	cat_mechanized_equipment
 	naval_equipment
 	rocketry
 	nuclear
@@ -58,15 +89,10 @@ technology_categories = {
 	strategic_destruction_tree
 	battlefield_support_tree
 	operational_integrity_tree
-	jet_technology
 	trade_interdiction_tree
 	convoy_defense_tree
-	light_fighter
 	cat_heavy_fighter
-	tactical_bomber
-	cat_strategic_bomber
-	naval_bomber
-	cas_bomber
+
 	ship_modules_tech
 	dd_tech
 	cl_tech
@@ -77,20 +103,8 @@ technology_categories = {
 	shbb_tech
 	ss_tech
 	tp_tech
-	lca_air
-	infantry_drones
 
-	drone
-	
-	###Air
-	light_air
-	medium_air
-	heavy_air
-	air_equipment
-	plane_modules_tech
-	cat_air_guns
-	cat_air_engine
-	cat_air_bombs
+
 	
 	
 	tools
@@ -156,7 +170,6 @@ technology_categories = {
 	
 	
 	
-	cat_scout_plane
 	train_tech
 	cat_production
 	cat_synth_rubber
@@ -167,7 +180,6 @@ technology_categories = {
 	cat_ship_light_battery
 	cat_ship_medium_battery
 	cat_ship_heavy_battery
-	cat_maritime_patrol
 
 	special_forces_doctrine
 	cat_mountaineers_doctrine
@@ -193,7 +205,7 @@ technology_categories = {
 	transport_planes_cat
 	
 	
-	
+	###MIO Categories
 	mio_cat_tech_all_armor_and_modules #Includes modules and chassis (DOES NOT INCLUDE ARMORED CARS)
 	mio_cat_tech_light_armor_and_modules #Includes modules and stand-alone Amphibious Chassis
 	mio_cat_tech_medium_armor_and_modules #Includes modules and Modern Tank
@@ -215,6 +227,7 @@ technology_categories = {
 	mio_cat_artillery #Includes Artillery only (no AT, AA or Rocketry)
 }
 
+# If you update the folder order (=logical order), consider updating the .gui ordering (=visual order) to maintain consistency
 technology_folders = {
 	infantry_folder = {
 		ledger = army
