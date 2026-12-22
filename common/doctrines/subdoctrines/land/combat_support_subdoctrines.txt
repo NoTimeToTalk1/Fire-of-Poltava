@@ -126,10 +126,7 @@ anti_tank_frontline = {
         #1
 			anti_tank_brigade = {
                 ap_attack = 0.1
-			}
-            anti_tank_battery = {
-                ap_attack = 0.2
-                hard_attack = 0.2				
+                hard_attack = 0.2
 			}
         }
         emplacement_rotation = {
@@ -206,19 +203,12 @@ flying_batteries = {
 
     rewards = {
         deployment_drills = {
-            mot_rocket_artillery_brigade = {
-                max_organisation = 10
-            }
-            motorized_rocket_brigade = {
+            rocket_artillery_brigade = {
                 max_organisation = 10
             }
             mot_artillery_brigade = {
                 max_organisation = 10
             }
-			mot_fire_support = {
-                max_organisation = 10		
-                soft_attack = 0.1		
-			}
         }
         counter_battery_tasks = {
             
@@ -240,7 +230,7 @@ flying_batteries = {
             }
         }
         ballistics_corrections = {
-            armored_signal = {
+            signal_company = {
                 battalion_mult = {
                     category = category_line_artillery
                     supply_consumption = -0.01
@@ -261,10 +251,10 @@ flying_batteries = {
 
         }
         wide_dispersal_positions = {
-            mot_rocket_artillery_brigade = {
+            rocket_artillery_brigade = {
                 max_organisation = 10
             }
-            motorized_rocket_brigade = {
+            rocket_artillery_brigade = {
                 max_organisation = 10
             }
             mot_artillery_brigade = {
@@ -284,7 +274,6 @@ air_cavalry = {
     xp_type = army
 
     available = {
-        is_special_project_completed = sp:sp_air_helicopter
     }
     visible = {
         has_dlc = "Gotterdammerung"
@@ -304,7 +293,7 @@ air_cavalry = {
 
      rewards = {
         airborne_observers = { 
-            helicopter_recon = {
+            helicopter_brigade = {
                 battalion_mult = {
                     category = category_artillery
                     soft_attack = 0.1
@@ -318,7 +307,7 @@ air_cavalry = {
             }
         }
         rescue_liasions = {
-            helicopter_field_hospital = {
+            helicopter_brigade = {
             battalion_mult = {
                 category = category_all_infantry
                     max_strength = 0.05 
@@ -330,7 +319,7 @@ air_cavalry = {
         }
 
         transport_assault = {
-            helicopter_transport = {
+            helicopter_brigade = {
                 battalion_mult = {
                     category = category_light_infantry
                     maximum_speed = 0.2
@@ -389,7 +378,7 @@ mobile_recon_and_assault = {
     armored_car = {
         max_organisation = 3
     }
-    light_armor = {
+    IFV = {
         max_organisation = 5
     }
 
@@ -400,10 +389,6 @@ mobile_recon_and_assault = {
                 maximum_speed = 0.1
                 default_morale = 0.1
             }
-			mot_fire_support = {
-                max_organisation = 10		
-                soft_attack = 0.1		
-			}
         }
         long_range_reconnaissance = {
             category_recon = {
@@ -411,7 +396,7 @@ mobile_recon_and_assault = {
             }
         }
         mobile_operational_deployments = {
-            light_tank_recon = {
+            IFV_recon = {
                 battalion_mult = {
                     category = category_all_armor
                     breakthrough = 0.1
@@ -443,7 +428,7 @@ mobile_recon_and_assault = {
             category_recon = {
                 maximum_speed = 0.1
             }
-            light_tank_recon = {
+            IFV_recon = {
                 recon = 0.2
                 breakthrough = 0.1
             }
@@ -490,7 +475,7 @@ mobile_recon_and_assault_no_lar = {
     }
     
 
-    light_armor = {
+    IFV = {
         max_organisation = 5
     }
 
@@ -509,7 +494,7 @@ mobile_recon_and_assault_no_lar = {
             }
         }
         mobile_operational_deployments = {
-            light_tank_recon = {
+            IFV_recon = {
                 battalion_mult = {
                     category = category_all_armor
                     breakthrough = 0.1
@@ -537,7 +522,7 @@ mobile_recon_and_assault_no_lar = {
             category_recon = {
                 maximum_speed = 0.1
             }
-            light_tank_recon = {
+            IFV_recon = {
                 recon = 0.2
                 breakthrough = 0.1
             }
@@ -613,7 +598,7 @@ self_propelled_support = {
                     default_morale = 0.1
                 }
             }
-            light_tank_recon = {
+            IFV_recon = {
                 battalion_mult = {
                     category = category_self_propelled_artillery
                     soft_attack = 0.1
@@ -668,141 +653,7 @@ self_propelled_support = {
     
 }
 
-siege_artillery = {
-    track = combat_support
-    name = SUBDOCTRINE_SIEGE_ARTILLERY
-    description = SUBDOCTRINE_SIEGE_ARTILLERY_DESC
-    icon = GFX_doctrine_siege_artillery_medium
-
-    xp_cost = 100
-    xp_type = army
-
-    available = {
-        is_special_project_completed = sp:sp_land_super_heavy_howitzer
-
-    }
-    visible = {
-        has_dlc = "Gotterdammerung"
-    }
-
-    ai_will_do = { base = 0 }
-
-    super_heavy_artillery = {
-        battalion_mult = {
-            category = category_army
-            soft_attack = 0.1
-            defense = 0.1
-        }
-    }
-
-    equipment_bonus = {
-        railway_gun_equipment = {
-            railway_gun_attack = 0.25
-            instant = yes
-        }
-        super_heavy_railway_gun_equipment = {
-            railway_gun_attack = 0.25
-            instant = yes
-        }
-    }
-
-    rewards = {
-
-        fortress_busters = {
-            super_heavy_artillery = {
-                fort = {
-                    attack = 0.25
-                }
-            }
-            self_propelled_super_heavy_artillery = {
-                fort = {
-                    attack = 0.25
-                }
-            }
-        }
-        improved_transport_preparation = {
-            category_line_artillery = {
-                default_morale = 0.1
-            }
-            super_heavy_artillery = {
-                plains = {
-                    movement = 0.1
-                }
-            }
-            self_propelled_super_heavy_artillery = {
-                plains = {
-                    movement = 0.1
-                }
-            }
-
-            equipment_bonus = {
-                railway_gun_equipment = {
-                    railway_gun_hours_between_redistribution = -0.5
-                    instant = yes
-                }
-                super_heavy_railway_gun_equipment = {
-                    railway_gun_hours_between_redistribution = -0.5
-                    instant = yes
-                }
-                
-            }
-        }
-        precomputed_firing_data = {
-            super_heavy_artillery = {
-                max_organisation = 10
-                defense = 0.2
-            }
-            self_propelled_super_heavy_artillery = {
-                max_organisation = 10
-                defense = 0.2
-            }
-			
-        }
-        urban_strongpoint_sieges = {
-
-            category_artillery = {
-                soft_attack = 0.05
-            }
-            super_heavy_artillery = {
-                urban = {
-                    attack = 0.2
-                }
-            }
-            self_propelled_super_heavy_artillery = {
-                urban = {
-                    attack = 0.2
-                }
-            }
-			fire_support = {
-                soft_attack = 0.1
-			}
-			category_regimental_support_artillery = {
-                soft_attack = 0.1				
-			}
-        }
-        mobile_artillery_command = {
-            category_support_artillery = {
-                max_organisation = 10
-            }
-            self_propelled_super_heavy_artillery = {
-                max_organisation = 10
-                maximum_speed = 0.5
-            }
-
-            equipment_bonus = {
-                railway_gun_equipment = {
-                    maximum_speed = 1
-                    instant = yes
-                }
-                super_heavy_railway_gun_equipment = {
-                    maximum_speed = 1
-                    instant = yes
-                }
-
-            }
-        }
-    }
-}
+# siege_artillery was here
 
 field_engineering = {
     track = combat_support
@@ -826,22 +677,6 @@ field_engineering = {
     }
 
     engineer = {
-        river = {
-            movement = 0.2
-        }
-        forest = {
-            movement = 0.2
-        }
-    }
-    assault_engineer = {
-        river = {
-            movement = 0.2
-        }
-        forest = {
-            movement = 0.2
-        }
-    }
-    pioneer_support = {
         river = {
             movement = 0.2
         }
@@ -886,10 +721,6 @@ field_engineering = {
                     soft_attack = 0.05
                 }
             }
-			field_guns = {				
-				soft_attack = 0.1
-				defense = 0.1
-			}
         }
         smoke_projector_training = {
             engineer = {
@@ -914,10 +745,6 @@ field_engineering = {
             maintenance_company = {
                 max_organisation = 5
             }
-			fire_support = {
-                max_organisation = 5
-				breakthrough = 0.1				
-			}
         }
 
     }

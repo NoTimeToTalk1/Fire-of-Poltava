@@ -69,10 +69,6 @@ mobile_infantry = {
                 max_organisation = 10
                 maximum_speed = 0.2
             }
-			mot_fire_support = {
-                max_organisation = 5				
-				soft_attack = 0.1
-			}
         }
 
     }
@@ -118,10 +114,6 @@ defensive_postures = {
     rewards = {
         improvised_fighting_position = {
             dig_in_speed_factor = 0.05
-			fire_support = {
-                supply_consumption = -0.01	
-                soft_attack = 0.2			
-			}
         }
         elastic_operations = {
             category_all_infantry = {
@@ -214,9 +206,6 @@ large_unit_tactics = {
                 max_organisation = 10
                 soft_attack = 0.1
             }
-			fire_support = {
-                breakthrough = 0.1			
-			}
 			category_regimental_support_artillery = {
                 soft_attack = 0.1			
 			}
@@ -280,20 +269,17 @@ assault_infantry = {
                     soft_attack = 0.2
                 }
             }
-            field_guns = {
-				soft_attack = 0.2
-            }
         }
         organic_battalion_fire_support = {
         #2
             category_regimental_support_artillery = {
                 soft_attack = 0.1
             }
-            anti_tank_battery = {
+            anti_tank_brigade = {
                 ap_attack = 0.1
                 hard_attack = 0.1
             }
-            anti_air_battery = {
+            anti_air_brigade = {
                 air_attack = 0.1
             }
 
@@ -320,7 +306,7 @@ assault_infantry = {
         }
         breakthrough_fireteams = {
         #4
-            light_tank_recon = {
+            IFV_recon = {
                 max_organisation = 20
                 battalion_mult = {
                     category = category_all_infantry
@@ -354,27 +340,6 @@ assault_infantry = {
             }
             category_regimental_support_artillery = {
                 supply_consumption = -0.01
-            }
-            light_flame_tank = {
-                battalion_mult = {
-                    category = category_all_infantry
-                    breakthrough = 0.1
-                    soft_attack = 0.1
-                }
-            }
-            medium_flame_tank = {
-                battalion_mult = {
-                    category = category_all_infantry
-                    breakthrough = 0.1
-                    soft_attack = 0.1
-                }
-            }
-            heavy_flame_tank = {
-                battalion_mult = {
-                    category = category_all_infantry
-                    breakthrough = 0.1
-                    soft_attack = 0.1
-                }
             }
 
         }
@@ -523,9 +488,6 @@ commandos = {
             }
             helicopter_brigade = {
                 casualty_trickleback = 0.05
-            }
-            helicopter_field_hospital = {
-                casualty_trickleback = 0.05
             }			
             category_regimental_support_artillery = {
                 supply_consumption = -0.01
@@ -567,13 +529,13 @@ commandos = {
                     soft_attack = 0.1
                 }
             }
-            light_tank_recon = {
+            IFV_recon = {
                 battalion_mult = {
                     category = category_all_infantry
                     soft_attack = 0.1
                 }
             }
-            anti_tank_battery = {
+            anti_tank_brigade = {
                 battalion_mult = {
                     category = category_light_infantry
                     hard_attack = 0.1
@@ -608,196 +570,14 @@ commandos = {
             category_regimental_support_artillery = {
                 breakthrough = 0.15
             }
-			fire_support = {
-                breakthrough = 0.15
-			}
-			mot_fire_support = {
-                breakthrough = 0.15
-			}
 
         }
     }
 }
 
-irregulars = {
-    track = infantry
-    name = SUBDOCTRINE_IRREGULARS
-    description = SUBDOCTRINE_IRREGULARS_DESC
-    icon = GFX_doctrine_irregulars_medium
+# irregulars were here
 
-    xp_cost = 50
-    xp_type = army
-
-    available = {
-        
-    }
-    visible = {
-        has_dlc = "No Compromise, No Surrender"
-    }
-
-
-    ai_will_do = { 
-        base = 1
-        modifier = {
-            factor = 2
-            is_major = no
-        }
-        modifier = {
-            factor = 0
-            NOT = {
-                OR = {
-                has_template_containing_unit = irregular_infantry
-                has_template_containing_unit = militia
-                }
-            }
-        }
-    }
-    irregular_infantry = {
-        defense = 0.1
-        supply_consumption = -0.05
-    }
-    militia = {
-        defense = 0.1
-        supply_consumption = -0.01
-    }
-
-    # EFFECTS
-
-    rewards = {
-        service_by_lot = { 
-            mobilization_speed = 0.05
-        }
-        partisan_regiments = {
-            irregular_infantry = {
-                combat_width = -0.4
-            }
-            militia = {
-                combat_width = -0.4
-            }
-            category_light_infantry = {
-                defense = 0.1
-            }
-        }
-
-        
-        improvised_officer_groups = {
-            category_light_infantry = {
-                max_organisation = 10
-                soft_attack = 0.1
-                breakthrough = 0.1
-            }
-            
-            
-        }
-        levee_en_masse = {
-            conscription = 0.02
-            mobilization_speed = 0.05
-
-        }
-        standardization_efforts = {
-            category_light_infantry = {
-                max_organisation = 10
-                soft_attack = 0.1
-            }
-
-            effect = {
-                add_tech_bonus = {
-                    bonus = 0.5
-                    uses = 2
-                    category = support_tech
-                    name = SUBDOCTRINE_IRREGULARS
-                }
-             }
-        }
-
-    }
-}
-
-peoples_war = {
-    track = infantry
-    name = SUBDOCTRINE_PEOPLES_WAR
-    description = SUBDOCTRINE_PEOPLES_WAR_DESC
-    icon = GFX_doctrine_peoples_war_medium
-   
-    xp_cost = 50
-    xp_type = army
-
-    available = {
-            has_government = communism
-    }
-    visible = {
-        has_dlc = "No Compromise, No Surrender"
-    }
-    ai_will_do = {
-
-        base = 1
-        modifier = {
-            factor = 95
-            original_tag = KIR
-        }
-
-        modifier = {
-            factor = 2
-            is_major = no
-        }
-
-    }
-
-    # EFFECTS
-    enable_tactic = tactic_guerrilla_tactics
-
-    militia = {
-        soft_attack = 0.1
-        defense = 0.2
-    }
-
-    rewards = {
-        revolutionary_base_area = {
-        #1
-            mastery = 50
-            militia = {
-                defense = 0.1
-                supply_consumption = -0.02
-            }
-            category_light_infantry = {
-                max_organisation = 5
-            }
-
-        }
-		
-        destruction_over_land_gains = {
-        #2
-            mastery = 50
-            category_light_infantry = {
-                default_morale = 0.1
-            }
-            militia = {
-                equipment_capture_factor = 0.01
-            }
-			field_guns = {
-				soft_attack = 0.15				
-			}
-        }
-		
-        quick_decision_offensive_warfare = {
-        #3
-            militia = {
-               initiative = 0.015
-               max_organisation = 10
-               breakthrough = 0.2
-            } 
-        }
-		
-        people_not_things = {
-        #4
-            mastery = 50
-            category_light_infantry = {
-                soft_attack = 0.1
-                max_strength = 0.15
-            }
-        }
-    }
-}
+# peoples_war was here
 
 great_war_infantry = {
     track = infantry
@@ -833,10 +613,6 @@ great_war_infantry = {
     rewards = {
         traverse_digging = {
             dig_in_speed_factor = 0.05
-			fire_support = {
-                soft_attack = 0.1		
-                defense = 0.1
-			}
             engineer = {
                 battalion_mult = {
                     category = category_light_infantry

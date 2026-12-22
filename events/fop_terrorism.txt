@@ -169,130 +169,132 @@ country_event = {
 
 	### DESERTION ###
 	
-country_event = {
-	id = fop_desertion.100
-	hidden = yes
-	is_triggered_only = yes
+#country_event = {
+	#id = fop_desertion.100
+	#hidden = yes
+	#is_triggered_only = yes
 
-	immediate = {
-		if = {
-			limit = {
-				has_war_support < 0.25
-				NOT = { has_country_flag = fop_desertion_cooldown }
-				num_divisions > 0
-			}
-			country_event = { id = fop_desertion.1 }
+	#immediate = {
+		#if = {
+			#limit = {
+				#has_war_support < 0.25
+				#NOT = { has_country_flag = fop_desertion_cooldown }
+				#num_divisions > 0
+			#}
+			#country_event = { id = fop_desertion.1 }
 			
-			set_country_flag = {
-				flag = fop_desertion_cooldown
-				days = 120
-			}
-		}
-		country_event = { id = fop_desertion.100 days = 120 }
-	}
-}
+			#set_country_flag = {
+				#flag = fop_desertion_cooldown
+				#days = 120
+			#}
+		#}
+		#country_event = { id = fop_desertion.100 days = 120 }
+	#}
+#}
 
-country_event = {
-	id = fop_desertion.1
-	title = fop_desertion.1.t
-	desc = fop_desertion.1.d
-	picture = GFX_report_event_desertion
+#country_event = {
+	#id = fop_desertion.1
+	#title = fop_desertion.1.t
+	#desc = fop_desertion.1.d
+	#picture = GFX_report_event_desertion
 
-	is_triggered_only = yes
+	#is_triggered_only = yes
 
-	immediate = {
-		hidden_effect = {
-			random_owned_division = {
-				save_event_target_as = deserting_division
-			}
-		}
-	}
+	#immediate = {
+		#hidden_effect = {
+			#ROOT = {
+				#random_owned_division = {
+					#save_event_target_as = deserting_division
+				#}
+			#}
+		#}
+	#}
 
-	option = {
-		name = fop_desertion.1.a
-		ai_chance = { factor = 35 }
+	#option = {
+		#name = fop_desertion.1.a
+		#ai_chance = { factor = 35 }
 
-		fop_desertion_accept = yes
-		custom_effect_tooltip = fop_desertion_accept_tt
-	}
+		#fop_desertion_accept = yes
+		#custom_effect_tooltip = fop_desertion_accept_tt
+	#}
 
-	option = {
-		name = fop_desertion.1.b
-		ai_chance = { factor = 65 }
+	#option = {
+		#name = fop_desertion.1.b
+		#ai_chance = { factor = 65 }
 
-		fop_calculate_agency_power = yes
-		custom_effect_tooltip = [GetStormChanceTooltip]
+		#fop_calculate_agency_power = yes
+		#custom_effect_tooltip = [GetStormChanceTooltip]
 
-		hidden_effect = {
-			fop_try_stop_desertion = yes
-		}
-	}
-}
+		#hidden_effect = {
+			#fop_try_stop_desertion = yes
+		#}
+	#}
+#}
 
 # succes
-country_event = {
-	id = fop_desertion.2
-	title = fop_desertion.2.t
-	desc = fop_desertion.2.d
-	picture = GFX_report_event_desertion
+#country_event = {
+	#id = fop_desertion.2
+	#title = fop_desertion.2.t
+	#desc = fop_desertion.2.d
+	#picture = GFX_report_event_desertion
 
-	is_triggered_only = yes
+	#is_triggered_only = yes
 
-	option = {
-		name = fop_desertion.2.a
-		event_target:deserting_division = {
-			damage_unit = {
-				organization = 0.12
-				strength = 0.04
-			}
-		}
-		add_manpower = -25
-		add_war_support = 0.015
-	}
-}
+	#option = {
+		#name = fop_desertion.2.a
+		#event_target:deserting_division = {
+			#damage_unit = {
+				#organization = 0.12
+				#strength = 0.04
+			#}
+		#}
+		#add_manpower = -25
+		#add_war_support = 0.015
+	#}
+#}
 
 # partial
-country_event = {
-	id = fop_desertion.3
-	title = fop_desertion.3.t
-	desc = fop_desertion.3.d
-	picture = GFX_report_event_desertion
+#country_event = {
+	#id = fop_desertion.3
+	#title = fop_desertion.3.t
+	#desc = fop_desertion.3.d
+	#picture = GFX_report_event_desertion
 
-	is_triggered_only = yes
+	#is_triggered_only = yes
 
-	option = {
-		name = fop_desertion.3.a
-		event_target:deserting_division = {
-			damage_unit = {
-				organization = 0.30
-				strength = 0.16
-			}
-		}
-		add_manpower = -70
-	}
-}
+	#option = {
+		#name = fop_desertion.3.a
+		#event_target:deserting_division = {
+			#damage_unit = {
+				#organization = 0.30
+				#strength = 0.16
+			#}
+		#}
+		#add_manpower = -70
+	#}
+#}
 
 # fail
-country_event = {
-	id = fop_desertion.4
-	title = fop_desertion.4.t
-	desc = fop_desertion.4.d
-	picture = GFX_report_event_desertion
+#country_event = {
+	#id = fop_desertion.4
+	#title = fop_desertion.4.t
+	#desc = fop_desertion.4.d
+	#picture = GFX_report_event_desertion
 
-	is_triggered_only = yes
+	#is_triggered_only = yes
 
-	option = {
-		name = fop_desertion.4.a
-		event_target:deserting_division = {
-			damage_unit = {
-				organization = 0.55
-				strength = 0.38
-			}
-		}
-		add_manpower = -120
-		add_war_support = -0.05
-	}
-}
+	#option = {
+		#name = fop_desertion.4.a
+		#event_target:deserting_division = {
+			#damage_unit = {
+				#organization = 0.55
+				#strength = 0.38
+			#}
+		#}
+		#add_manpower = -120
+		#add_war_support = -0.05
+	#}
+#}
 
 country_event = {
 	id = fop_admin_crisis.100

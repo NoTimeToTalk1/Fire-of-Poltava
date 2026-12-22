@@ -117,127 +117,6 @@ is_not_controlled_by_ROOT_or_ally = {
 	}
 }
 
-ai_air_doctrine_tier_1_trigger = {
-	OR = {
-		has_tech = naval_strike_tactics
-		has_tech = direct_ground_support
-		has_tech = low_echelon_support
-	}
-}
-
-ai_air_doctrine_tier_2_trigger = {
-	OR = {
-		has_tech = multialtitude_flying
-		has_tech = hunt_and_destroy
-		has_tech = operational_destruction
-	}
-}
-ai_air_doctrine_tier_3_trigger = {
-	OR = {
-		has_tech = flying_fortress
-		has_tech = naval_strike_torpedo_tactics
-		has_tech = infiltration_bombing
-	}
-}
-
-ai_land_doctrine_tier_1_trigger = {
-	OR = {
-		has_tech = elastic_defence
-		has_tech = mobile_defence
-		has_tech = grand_assault
-		has_tech = defence_in_depth
-	}
-}
-
-ai_land_doctrine_tier_2_trigger = {
-	OR = {
-		has_tech = kampfgruppe
-		has_tech = mechanised_offensive
-		has_tech = branch_interoperation
-		has_tech = infiltration_assault
-		has_tech = vast_offensives
-		has_tech = large_front_offensive
-	}
-}
-
-enemy_has_equal_or_better_radar_tech_trigger = {
-	custom_trigger_tooltip = {
-		tooltip = enemy_has_equal_or_better_radar_tech_trigger_tt
-		if = {
-			limit = {
-				ROOT = {
-					has_tech = radio_detection
-					NOT = {
-						has_tech = cavity_magnatron
-					}
-				}
-			}
-			FROM = {
-				OR = {
-					has_tech = radio_detection
-					has_tech = cavity_magnatron
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				ROOT = {
-					has_tech = cavity_magnatron
-
-				}
-			}
-			FROM = {
-				has_tech = cavity_magnatron
-			}
-		}
-		else_if = {
-			limit = {
-				ROOT = {
-					NOT = {
-						has_tech = centimetric_radar
-					}
-				}
-			}
-			FROM = {
-				has_tech = centimetric_radar
-			}
-		}
-		else_if = {
-			limit = {
-				ROOT = {
-					has_tech = centimetric_radar
-					NOT = {
-						has_tech = phased_array
-					}
-				}
-			}
-			FROM = {
-				OR = {
-					has_tech = centimetric_radar
-					has_tech = phased_array
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				ROOT = {
-					has_tech = phased_array
-					NOT = {
-						has_tech = monopulse_radar
-					}
-				}
-			}
-			FROM = {
-				OR = {
-					has_tech = phased_array
-					has_tech = monopulse_radar
-				}
-			}
-		}
-		#no more steps needed because end of research tree is reached
-	}
-}
-
 is_available_to_collaboration_government = { # occupied_countries.1 should be updated along with this
 	NOT = {
 		any_country_with_original_tag = {
@@ -245,15 +124,6 @@ is_available_to_collaboration_government = { # occupied_countries.1 should be up
 			is_puppet_of = PREV # if already created one do not create another
 			has_autonomy_state = autonomy_collaboration_government
 		}
-	}
-}
-
-has_large_ally_not_pick_closed_economy = {
-	any_of_scopes = {
-		array = faction_members
-
-		NOT = { tag = PREV }
-		num_of_military_factories > 30
 	}
 }
 
@@ -522,19 +392,6 @@ has_aat = {
 	has_dlc = "Arms Against Tyranny"
 }
 
-has_any_tank_tech = {
-	if = {
-		limit = {
-			has_dlc = "No Step Back"
-		}
-		OR = {
-			has_tech = basic_light_tank_chassis
-			has_tech = basic_medium_tank_chassis
-			has_tech = basic_heavy_tank_chassis
-		}
-	}
-}
-
 has_any_tanks = {
 	if = {
 		limit = {
@@ -554,48 +411,7 @@ has_any_tanks = {
 	}
 }
 
-mio_original_country_exists_and_not_at_war_with_ROOT = { #Used for MIO decisions visibility - THIS is original country
-	exists = yes
-	has_capitulated = no
-	NOT = { has_war_with = ROOT }
-}
 
-mio_original_country_available_with_opinion_subject_and_war_requirements_fulfilled = { #Used for MIO decisions availability - THIS is original country
-	has_opinion = {
-		target = ROOT
-		value > 49
-	}
-	OR = {
-		is_subject = no
-		is_subject_of = ROOT
-	}
-	has_capitulated = no
-	NOT = { has_war_with = ROOT }
-}
-
-
-can_unlock_new_special_forces_tree = {
-	if = {
-		limit = { NOT = { has_variable = sf_trees } }
-		custom_trigger_tooltip = {
-			tooltip = can_unlock_new_special_forces_tree_none
-			NOT = { has_variable = sf_trees }
-		}
-	}
-	else_if = {
-		limit = { check_variable = { sf_trees > 0 } }
-		custom_trigger_tooltip = {
-			tooltip = can_unlock_new_special_forces_tree_more_yes
-			check_variable = { sf_trees > 0 }
-		}
-	}
-	else = {
-		custom_trigger_tooltip = {
-			tooltip = can_unlock_new_special_forces_tree_more_no
-			always = no
-		}
-	}
-}
 # These are to make strength comparisons easier 
 
 FROM_is_stronger = {
@@ -623,43 +439,6 @@ FROM_is_twice_as_weak = {
 	strength_ratio = {
 		tag = FROM 
 		ratio > 2
-	}
-}
-
-ai_has_completed_army_doctrine = {
-	is_ai = yes
-	OR = {
-		has_tech = werwolf_guerillas
-		has_tech = modern_blitzkrieg
-		has_tech = air_land_battle
-		has_tech = shock_and_awe
-		has_tech = c3i_theory
-		has_tech = infiltration_in_depth
-		has_tech = continuous_offensive
-		has_tech = guerilla_warfare
-	}
-}
-
-ai_has_completed_air_doctrine = {
-	is_ai = yes
-	OR = {
-		has_tech = offensive_formations
-		has_tech = mass_destruction
-		has_tech = forward_interception
-		has_tech = high_level_bombing
-	}
-}
-
-ai_has_completed_naval_doctrine = {
-	is_ai = yes
-	OR = {
-		has_tech = grand_battlefleet
-		has_tech = submarine_offensive
-		has_tech = floating_airfield
-		has_tech = combined_operations_raiding
-		has_tech = integrated_convoy_defence
-		has_tech = submarine_offensive_bs
-		has_tech = carrier_battlegroups
 	}
 }
 

@@ -58,14 +58,34 @@ shared_focus = {
 
 	completion_reward = {
 		KHA = {
-			every_unit_leader = {
-				add_temporary_buff_to_units = {
-					combat_offense = -0.15
-					combat_breakthrough = -0.15
-					org_damage_multiplier = 0.25
-					str_damage_multiplier = 0.25
-					cannot_retreat_while_attacking = 0.3
-					days = 60
+			random_owned_controlled_state = {
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+			}
+			random_owned_controlled_state = {
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+			}
+			random_owned_controlled_state = {
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+			}
+			random_owned_controlled_state = {
+				damage_building = {
+					type = industrial_complex
+					damage = 1
+				}
+			}
+			random_owned_controlled_state = {
+				damage_building = {
+					type = arms_factory
+					damage = 1
 				}
 			}
 		}
@@ -277,12 +297,25 @@ shared_focus = {
 		hidden_effect = {
 			set_country_flag = azov_loyalty_raising_decisions
 			set_country_flag = azov_renaming_decisions
-			every_army_leader = { add_unit_leader_trait = Doubtfully_loyal_commander  }
+			every_army_leader = {
+				limit = {
+					NOT = {
+						has_trait = azov_associate
+					}
+				}
+				add_trait = { 
+					trait = Doubtfully_loyal 
+				}
+			}
 			AFU_Zhorin = {
-				remove_unit_leader_trait = Doubtfully_loyal_commander
+				remove_trait = { 
+					trait = Doubtfully_loyal 
+				}
 			}
 			AFU_Prokopenko = {
-				remove_unit_leader_trait = Doubtfully_loyal_commander
+				remove_trait = { 
+					trait = Doubtfully_loyal 
+				}
 			}
 		}
 	}
@@ -431,12 +464,7 @@ shared_focus = {
 
 	completion_reward = {
 		add_manpower = 2500
-		recruit_character = AFU_kudryashov
-		recruit_character = AFU_dutchak
-		recruit_character = AFU_reins
-		recruit_character = AFU_troyan
-		recruit_character = AFU_nadtochiy
-		recruit_character = AFU_garkovenko
+		#tooltip about ministers
 		country_event = {
 			id = azov.13
 			days = 2
@@ -460,16 +488,8 @@ shared_focus = {
 		custom_effect_tooltip = azov_farright_ukrainian
 		add_manpower = 500
 		add_command_power = 10
-		recruit_character = AFU_ignatiev
-		recruit_character = AFU_overchenko
-		recruit_character = AFU_samoilenko
-		recruit_character = AFU_tavr
-		recruit_character = AFU_himik
 		hidden_effect = {
 			load_oob = "azov"
-			recruit_character = AFU_bevz
-			recruit_character = AFU_palamar
-			recruit_character = AFU_kupar
 		}
 	}
 }
@@ -791,12 +811,12 @@ shared_focus = {
 	completion_reward = {
 		add_war_support = 0.1
 		set_technology = {
-			tech_capellans_company = 1
+			afu_capellans_company = 1
 		}
 		add_units_to_division_template = {
 			template_name = "Special Regiment Azov"
 			support = {
-				capellans = 1
+				capellans = 0
 			}
 		}
 	}
@@ -1426,12 +1446,10 @@ shared_focus = {
 
 	completion_reward = {
 		add_command_power = 25
-		recruit_character = AFU_pomor
-		recruit_character = AFU_esenin
 		hidden_effect = {
 			set_country_flag = RDK_decisions
 		}
-		unlock_decision_category_tooltip = azov_rdk
+		unlock_decision_category_tooltip = AFU_azov_rvc_category
 	}
 }
 
@@ -2361,32 +2379,17 @@ shared_focus = {
 	prerequisite = { focus = AFU_special_decommunization_and_demilitarization_operation }
 
 	completion_reward = {
-		BVC = {
-			transfer_state = 1163
-			give_military_access = AFU
-			declare_war_on = {
-				target = BLR
-				type = annex_everything
-			}
-			add_ideas = AFU_fallen_pawn
-		}
 		AFU = {
 			declare_war_on = {
 				target = BLR
 				type = annex_everything
 			}
 			add_ideas = AFU_fallen_pawn
-			if = {
-				limit = {
-					is_in_faction = yes
-				}
-				add_to_faction = BVC
-			}
 		}
 		RUS = {
 			add_to_war = {
 				targeted_alliance = BLR
-				enemy = BVC
+				enemy = AFU
 				hostility_reason = asked_to_join
 			}
 		}

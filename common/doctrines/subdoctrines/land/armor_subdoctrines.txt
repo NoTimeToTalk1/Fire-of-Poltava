@@ -191,7 +191,7 @@ armored_infantry_support = {
         add_tech_bonus = {
             bonus = 1
             uses = 1
-            category = cat_MBT
+            category = armor
             name = SUBDOCTRINE_ARMORED_INFANTRY_SUPPORT
         }
     }
@@ -204,7 +204,7 @@ armored_infantry_support = {
                 breakthrough = 0.05
                 soft_attack = 0.1
             }
-            MBT = {
+            main_battle_tank = {
                 breakthrough = 0.05
                 soft_attack = 0.1
             }
@@ -215,7 +215,7 @@ armored_infantry_support = {
             IFV = {
                 max_organisation = 5
             }
-            MBT = {
+            main_battle_tank = {
                 max_organisation = 5
             }
 			category_tank_destroyer_regimental_support = {			
@@ -226,7 +226,7 @@ armored_infantry_support = {
 		
         maintenance_routines = {
         #3
-            armored_maintenance = {
+            maintenance_company = {
                 battalion_mult = {
                     category = category_all_armor
                     max_strength = 0.15
@@ -237,7 +237,7 @@ armored_infantry_support = {
 		
         fuel_rationing = {
         #4
-            MBT = {
+            main_battle_tank = {
                 supply_consumption = -0.08
             }
         }
@@ -247,10 +247,10 @@ armored_infantry_support = {
             category_all_infantry = {
                 breakthrough = 0.05
             }
-            MBT = {
+            main_battle_tank = {
                 breakthrough = 0.1
             }
-			heavy_sp_anti_air_support = {
+			sp_anti_air_brigade = {
 				max_organisation = 5
 				air_attack = 0.1
 			}
@@ -296,7 +296,7 @@ streamlined_deployment = {
 
             unit_IFV_design_cost_factor = -0.5
             unit_APC_design_cost_factor  = -0.5
-            light_tank_recon = {
+            IFV_recon = {
                 battalion_mult = {
                     category = category_all_armor
                     max_organisation = 2
@@ -315,13 +315,7 @@ streamlined_deployment = {
             }
         }
         tank_desant = {
-            armored_signal = {
-                battalion_mult = {
-                    category = category_light_infantry
-                    maximum_speed = 0.05
-                }
-            }
-            light_tank_recon = {
+            IFV_recon = {
                 battalion_mult = {
                     category = category_light_infantry
                     maximum_speed = 0.05
@@ -377,14 +371,6 @@ mobile_defense = {
         }
 
     }
-
-    armored_engineer = {
-        battalion_mult = {
-            category = category_all_armor
-            entrenchment = 0.02
-			add = yes
-        }
-    }
     category_all_armor = {
         defense = 0.1
     }
@@ -410,15 +396,6 @@ mobile_defense = {
         }
 		
         attached_support = {
-            assault_engineer = {
-                max_organisation = 10
-            }
-            armored_engineer = {
-                max_organisation = 10
-            }
-            armored_signal = {
-                max_organisation = 10
-            }
 			category_self_propelled_anti_air_regimental_support = {			
                 max_organisation = 10
                 air_attack = 0.05
@@ -501,7 +478,7 @@ armored_cavalry = {
             }
         }
         quick_response_force = {
-            motorized_military_police = {
+            military_police = {
                     battalion_mult = {
                         category = category_vehicle_infantry
                         suppression_factor = 0.05
@@ -525,21 +502,16 @@ armored_cavalry = {
             }
         }
         fighting_reconnaissance = {
-            armored_car_recon = {
+            armored_car = {
                 max_organisation = 3
                  soft_attack = 0.05
             }
-            light_tank_recon = {
+            IFV_recon = {
                 max_organisation = 2
                 soft_attack = 0.05
             }
-            anti_tank_battery = {
+            anti_tank_brigade = {
                 ap_attack = 0.10
-            }
-            mot_fire_support = {
-                max_organisation = 5
-                soft_attack = 0.05
-                default_morale = 0.1
             }
         }
         sustained_deployments = {
@@ -613,7 +585,7 @@ armored_cavalry_no_lar = {
             }
         }
         quick_response_force = {
-            motorized_military_police = {
+            military_police = {
                     battalion_mult = {
                         category = category_vehicle_infantry
                         suppression_factor = 0.05
@@ -636,11 +608,11 @@ armored_cavalry_no_lar = {
                 max_organisation = 3
                  soft_attack = 0.05
             }
-            light_tank_recon = {
+            IFV_recon = {
                 max_organisation = 2
                 soft_attack = 0.05
             }
-            anti_tank_battery = {
+            anti_tank_brigade = {
                 max_organisation = 2
                 ap_attack = 0.05
             }
@@ -653,11 +625,6 @@ armored_cavalry_no_lar = {
                 default_morale = 0.15
             }
             motorized = {
-                max_organisation = 5
-                soft_attack = 0.05
-                default_morale = 0.1
-            }
-            mot_fire_support = {
                 max_organisation = 5
                 soft_attack = 0.05
                 default_morale = 0.1
@@ -702,7 +669,7 @@ tank_destroyer_force = {
 
         }
         committed_operational_units = {
-            assault_engineer = {
+            engineer = {
                 battalion_mult = {
                     category = category_tank_destroyers
                     reliability = 0.02
@@ -726,14 +693,6 @@ tank_destroyer_force = {
         }
 
         selfsufficient_battalion = {
-            armored_signal = {
-                battalion_mult = {
-                    category = category_tank_destroyers
-                    hard_attack = 0.1
-                    ap_attack = 0.1
-
-                }
-            }
 			category_tank_destroyer_regimental_support = {			
                 max_organisation = 5
 				hard_attack = 0.1

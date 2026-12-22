@@ -83,7 +83,6 @@ sub_units = {
 
 		#Misc Abilities
 		defense = 0.1
-		attack = 0.25
 		soft_attack = 0.1
 		training_time = 120
 		suppression = 3
@@ -99,6 +98,57 @@ sub_units = {
 		need = {
 			infantry_equipment = 200
 			support_equipment = 40
+		}
+	}
+
+	capellans = {
+		abbreviation = "CAP"
+		sprite = infantry
+		map_icon_category = infantry
+
+		priority = 1000
+		ai_priority = 200
+		active = no
+
+		type = {
+			infantry
+			support
+		}
+
+		group = infantry
+
+		categories = {
+			category_front_line
+			category_light_infantry
+			category_all_infantry
+			category_army
+			category_special_forces
+		}
+
+		combat_width = 2
+
+		#Size Definitions
+		max_strength = 25
+		max_organisation = 70
+		default_morale = 0.45
+		manpower = 200
+
+		#Misc Abilities
+		defense = 0.15
+		soft_attack = 0.05
+		training_time = 180
+		suppression = 3
+		weight = 0.6
+		ap_attack = -0.4
+		hard_attack = -0.4
+		recon = 1
+
+		transport = infantry_equipment
+
+		supply_consumption = 0.03
+
+		need = {
+			support_equipment = 150
 		}
 	}
 
@@ -365,17 +415,9 @@ sub_units = {
 			attack = -0.3
 			movement = -0.4
 		}
-		desert_hills = {
-			attack = -0.2
-			movement = -0.2
-		}
 		hills = {
 			attack = -0.2
 			movement = -0.2
-		}
-		valleys = {
-			attack = -0.3
-			movement = -0.3
 		}
 		mountain = {
 			attack = -0.4
