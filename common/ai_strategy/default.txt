@@ -760,6 +760,7 @@ default_area_priority_non_africa = {
     enable = {
         NOT = { capital_scope = { is_on_continent = africa } }
     }
+	abort_when_not_enabled = yes
 
     ai_strategy = {
         type = area_priority
@@ -1620,10 +1621,10 @@ default_produce_floating_harbors = {
 	}
 }
 
-# Build some rockets (simple strats to have a minimum production at least )
+# Build some rockets (simple strats to have a minimum production at least)
 if_we_can_build_v1_rockets_we_want_rockets = {
 	enable = {
-		is_special_project_completed = sp:sp_rockets_flying_bomb
+		has_tech = cruise_missile_program
 	}
 	abort_when_not_enabled = yes
 
@@ -1633,10 +1634,9 @@ if_we_can_build_v1_rockets_we_want_rockets = {
 		value = 1
 	}
 }
-
 if_we_can_build_v2_rockets_we_want_v2_rockets = {
 	enable = {
-		is_special_project_completed = sp:sp_rockets_ballistic_missile
+		has_tech = short_range_ballistic_missiles
 	}
 	abort_when_not_enabled = yes
 
@@ -1646,9 +1646,21 @@ if_we_can_build_v2_rockets_we_want_v2_rockets = {
 		value = 1
 	}
 }
+if_we_can_build_mrbm_we_want_mrbm = {
+	enable = {
+		has_tech = tactical_missile_program ###should totally change later
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = mrbm_missile_equipment
+		value = 1
+	}
+}
 if_we_can_build_sams_we_want_sams = {
 	enable = {
-		is_special_project_completed = sp:sp_rockets_ground_to_air_missile
+		has_tech = tactical_missile_program ###should totally change later
 	}
 	abort_when_not_enabled = yes
 
@@ -1660,13 +1672,25 @@ if_we_can_build_sams_we_want_sams = {
 }
 if_we_can_build_nuclear_missiles_we_want_nuclear_missiles = {
 	enable = {
-		is_special_project_completed = sp:sp_nuclear_warheads
+		has_tech = tactical_missile_program ###should totally change later
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = equipment_production_min_factories_archetype
 		id = nuclear_missile_equipment
+		value = 1
+	}
+}
+if_we_can_build_loitering_munitions_we_want_loitering_munitions = {
+	enable = {
+		has_tech = loitering_munition1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = loitering_munition_equipment
 		value = 1
 	}
 }
