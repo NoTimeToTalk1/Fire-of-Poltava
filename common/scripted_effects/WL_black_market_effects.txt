@@ -109,20 +109,17 @@ WL_bm_buy_infantry_effect = {
 WL_bm_buy_drones_effect = {
     subtract_from_variable = { var = WL_shadow_hryvnia value = 30 }
 
-    add_equipment_to_stockpile = { type = recon_drone_equipment_1    amount = 35 }
     add_equipment_to_stockpile = { type = fpv_drone_equipment_1      amount = 70 }
-    add_equipment_to_stockpile = { type = dropper_drone_equipment_1  amount = 35 }
+    add_equipment_to_stockpile = { type = multicopter_equipment_1  amount = 35 }
 
     if = { limit = { check_variable = { WL_bm_tier > 1 } }
         add_equipment_to_stockpile = { type = fpv_drone_equipment_1 amount = 25 }
     }
     if = { limit = { check_variable = { WL_bm_tier > 2 } }
-        add_equipment_to_stockpile = { type = recon_drone_equipment_1   amount = 20 }
-        add_equipment_to_stockpile = { type = dropper_drone_equipment_1 amount = 20 }
+        add_equipment_to_stockpile = { type = multicopter_equipment_1 amount = 20 }
     }
     if = { limit = { check_variable = { WL_bm_tier > 3 } }
-        add_equipment_to_stockpile = { type = recon_drone_equipment_1   amount = 20 }
-        add_equipment_to_stockpile = { type = dropper_drone_equipment_1 amount = 20 }
+        add_equipment_to_stockpile = { type = multicopter_equipment_1 amount = 20 }
     }
 }
 
