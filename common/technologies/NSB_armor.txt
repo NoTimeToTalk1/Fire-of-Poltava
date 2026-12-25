@@ -9,13 +9,16 @@ technologies = {
 
 	## MBT CHASSIS (CHASSIS + TURRETS + BARRELS) ##
 
-	MBT0_chassis = {
-		enable_equipments = {
-			MBT_chassis_0
-		}
+	MBT1_chassis = {
+
 		enable_subunits = {
 			main_battle_tank
 		}
+
+		enable_equipments = {
+			MBT_chassis_1
+		}
+
 		enable_equipment_modules = {
 			tank_two_man_turret
 			tank_three_man_turret
@@ -32,15 +35,15 @@ technologies = {
 		}
 
 		path = {
-			leads_to_tech = MBT1_chassis
+			leads_to_tech = MBT2_chassis
 			research_cost_coeff = 1
 		}
 
-		research_cost = 1.5
-		start_year = 1900
+		research_cost = 2
+		start_year = 1991
 		folder = {
 			name = nsb_armour_folder
-			position = { x = @1900 y = 0 }
+			position = { x = @1991 y = 0 }
 		}
 
 		ai_will_do = {
@@ -61,57 +64,14 @@ technologies = {
 		}
 	}
 
-	MBT1_chassis = {
-		enable_equipments = {
-			MBT_chassis_1
-		}
-		enable_equipment_modules = {
-			tank_rifled_barrel_gen1
-			tank_smoothbore_barrel_gen1
-			blow_out_panels
-		}
-
-		path = {
-			leads_to_tech = MBT2_chassis
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 1991
-		folder = {
-			name = nsb_armour_folder
-			position = { x = @1991 y = 0 }
-		}
-
-		ai_will_do = {
-			factor = 2
-			modifier = {
-				factor = 2
-				num_of_military_factories > 10
-			}
-			modifier = {
-				factor = 2
-				date > "2020.1.1"
-			}
-		}
-
-		categories = {
-			MBT
-			AFV
-			armor
-
-			mio_cat_tech_heavy_armor_and_modules
-			mio_cat_tech_all_armor_and_modules
-		}
-	}
-
 	MBT2_chassis = {
 		enable_equipments = {
 			MBT_chassis_2
 		}
 		enable_equipment_modules = {
-			tank_rifled_barrel_gen2
-			tank_smoothbore_barrel_gen2
+			tank_rifled_barrel_gen1
+			tank_smoothbore_barrel_gen1
+			blow_out_panels
 			tank_bustle_autoloader_turret
 		}
 
@@ -158,6 +118,8 @@ technologies = {
 			MBT_chassis_3
 		}
 		enable_equipment_modules = {
+			tank_rifled_barrel_gen2
+			tank_smoothbore_barrel_gen2
 			tank_unmanned_turret
 		}
 
@@ -262,8 +224,8 @@ technologies = {
 		ai_will_do = {
 			factor = 1.5
 			modifier = {
-				factor = 0.2
-				NOT = { has_tech = MBT0_chassis }
+				factor = 0
+				NOT = { has_tech = MBT1_chassis }
 			}
 			modifier = {
 				factor = 2
@@ -501,10 +463,10 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 0.8
+			factor = 1
 			modifier = {
-				factor = 0.2
-				NOT = { has_tech = MBT0_chassis }
+				factor = 0
+				NOT = { has_tech = MBT1_chassis }
 			}
 		}
 
@@ -612,12 +574,8 @@ technologies = {
 		ai_will_do = {
 			factor = 2
 			modifier = {
-				factor = 0.2
-				NOT = { has_tech = MBT0_chassis }
-			}
-			modifier = {
-				factor = 2
-				date > "2020.1.1"
+				factor = 0
+				NOT = { has_tech = MBT1_chassis }
 			}
 		}
 
@@ -652,10 +610,6 @@ technologies = {
 
 		ai_will_do = {
 			factor = 2
-			modifier = {
-				factor = 2
-				date > "2020.1.1"
-			}
 			modifier = {
 				factor = 2
 				date > "2022.1.1"

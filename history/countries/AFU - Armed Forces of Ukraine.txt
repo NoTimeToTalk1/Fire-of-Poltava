@@ -74,53 +74,63 @@ if = {
 	limit = {
 		has_dlc = "No Step Back"
 	}
+	set_technology = {
+		NSB_AFV = 1
+		NSB_APC1 = 1
+		NSB_IFV1 = 1
+		MBT1_chassis = 1
+		MBT2_chassis = 1
+		diesel_engine1 = 1
+		tank_composite_armour1 = 1
+		tank_systems1 = 1
+		tank_systems2 = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
 	create_equipment_variant = {
-		name = "T-64"
-		type = MBT_chassis_0
+		name = "T-64BV"
+		type = MBT_chassis_1
 		parent_version = 0
 		model = AFU_main_battle_tank_entity
 		modules = {
 			main_armament_slot = tank_smoothbore_barrel_gen0
 			turret_type_slot = tank_two_man_turret
-			suspension_type_slot = tank_fcs_ir
+			suspension_type_slot = tank_fcs_thermal_1
 			armor_type_slot = tank_composite_armour_gen0
 			engine_type_slot = tank_diesel_engine_gen0
-			special_type_slot_1 = mbt_machine_gun
+			special_type_slot_1 = reactive_armour_1
+			special_type_slot_2 = mbt_machine_gun
+			special_type_slot_3 = smoke_launcher
+			special_type_slot_4 = external_fuel_drums
 		}
 		upgrades = {
-			tank_nsb_engine_upgrade = 1
-			tank_nsb_armor_upgrade = 1
+			tank_nsb_engine_upgrade = 2
+			tank_nsb_armor_upgrade = 3
 		}
-		obsolete = yes
 	}
 	create_equipment_variant = {
-		name = "BM 'Oplot'"
-		type = MBT_chassis_1
+		name = "T-64BM Bulat"
+		type = MBT_chassis_2
 		parent_version = 0
-		model = AFU_main_battle_tank_2_entity
+		model = AFU_main_battle_tank_entity
 		modules = {
 			main_armament_slot = tank_smoothbore_barrel_gen1
 			turret_type_slot = tank_two_man_turret
 			suspension_type_slot = tank_fcs_thermal_1
-			armor_type_slot = tank_composite_armour_gen0
+			armor_type_slot = tank_composite_armour_gen1
 			engine_type_slot = tank_diesel_engine_gen1
 			special_type_slot_1 = reactive_armour_2
-			special_type_slot_2 = soft_kill_aps
+			special_type_slot_2 = mbt_machine_gun
+			special_type_slot_3 = smoke_launcher
+			special_type_slot_4 = external_fuel_drums
 		}
 		upgrades = {
-			tank_nsb_engine_upgrade = 1
-			tank_nsb_armor_upgrade = 2
+			tank_nsb_engine_upgrade = 3
+			tank_nsb_armor_upgrade = 5
 		}
-	}
-}
-
-if = {
-	limit = {
-		has_dlc = "No Step Back"
-	}
-	set_technology = {
-		MBT0_chassis = 1
-		MBT1_chassis = 1
 	}
 }
 
@@ -131,7 +141,11 @@ if = {
 		}
 	}
 	set_technology = {
+		AFV = 1
+		APC1 = 1
+		IFV1 = 1
 		MBT1 = 1
+		MBT2 = 1
 	}
 }
 

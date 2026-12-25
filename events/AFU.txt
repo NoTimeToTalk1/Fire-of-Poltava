@@ -250,7 +250,7 @@ country_event = { #Biletsky - Helping ZSU?
 			producer = PLT
 		}
 		add_equipment_to_stockpile = {
-			type = MBT_chassis_0
+			type = MBT_chassis_1
 			amount = -2
 			producer = PLT
 		}
@@ -320,7 +320,7 @@ country_event = { #Biletsky helped us
 			producer = PLT
 		}
 		add_equipment_to_stockpile = {
-			type = MBT_chassis_0
+			type = MBT_chassis_1
 			amount = 2
 			producer = PLT
 		}
@@ -520,7 +520,6 @@ country_event = { #Territorial Defence Forces
 
 	option = {
 		name = afu.13.a
-		unlock_decision_category_tooltip = afu_teroborona_category
 		division_template = {
 			name = "Teroborona"
 			is_locked = yes
@@ -528,28 +527,54 @@ country_event = { #Territorial Defence Forces
 			priority = 0
 			template_counter = 0
 			regiments = {
-				infantry = { x = 0 y = 0 }
-				infantry = { x = 0 y = 1 }
-				infantry = { x = 0 y = 2 }
-				infantry = { x = 1 y = 0 }
-				infantry = { x = 1 y = 1 }
-				infantry = { x = 1 y = 2 }
-				infantry = { x = 2 y = 0 }
-				infantry = { x = 2 y = 1 }
-				infantry = { x = 2 y = 2 }
-				infantry = { x = 3 y = 0 }
-				infantry = { x = 3 y = 1 }
-				infantry = { x = 3 y = 2 }
-				infantry = { x = 4 y = 0 }
-				infantry = { x = 4 y = 1 }
-				infantry = { x = 4 y = 2 }
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+				
+				motorized = { x = 1 y = 0 }
+				motorized = { x = 1 y = 1 }
+				motorized = { x = 1 y = 2 }
+				
+				motorized = { x = 2 y = 0 }
+				motorized = { x = 2 y = 1 }
+				motorized = { x = 2 y = 2 }
+				
+				motorized = { x = 3 y = 0 }
+				motorized = { x = 3 y = 1 }
+				motorized = { x = 3 y = 2 }
+				
+				motorized = { x = 4 y = 0 }
+				motorized = { x = 4 y = 1 }
+				motorized = { x = 4 y = 2 }
 			}
 			support = {
-				logistics_company = { x = 0 y = 0 }
-				signal_company = { x = 0 y = 1 }
-				anti_air = { x = 0 y = 2 }
+				mot_recon = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				logistics_company = { x = 0 y = 3 }
+				field_hospital = { x = 0 y = 4 }
+				anti_tank = { x = 0 y = 5 }
+				signal_company = { x = 0 y = 6 }
+				maintenance_company = { x = 0 y = 7 }
+			}
+			regimental_support = {
+				mot_fire_support = { x = 0 y = 0 }
+				mortar = { x = 0 y = 1 }
 			}
 			override_model = UKR_Militia_Bat_0_entity
+		}
+		add_manpower = -3000
+		random_owned_controlled_state = {
+			create_unit = {
+				division = "name = \"109th Territorial Defense Brigade\" division_template = \"Teroborona\" start_experience_factor = 0.1 start_equipment_factor = 0.8"
+				owner = AFU
+			}
+		}
+		add_manpower = -3000
+		random_owned_controlled_state = {
+			create_unit = {
+				division = "name = \"111th Territorial Defense Brigade\" division_template = \"Teroborona\" start_experience_factor = 0.1 start_equipment_factor = 0.8"
+				owner = AFU
+			}
 		}
 	}
 }
@@ -565,31 +590,40 @@ country_event = { #Special Operations Forces
 
 	option = {
 		name = afu.14.a
-		add_ideas = AFU_sso
 		division_template = {
 			name = "Special Operation Forces"
+			is_locked = yes
 			division_names_group = UKR_INF_01
-			priority = 2
+			priority = 0
+			template_counter = 0	
 			regiments = {
 				special_forces = { x = 0 y = 0 }
 				special_forces = { x = 0 y = 1 }
 				special_forces = { x = 0 y = 2 }
-				special_forces = { x = 1 y = 0 }
-				special_forces = { x = 1 y = 1 }
+				special_forces = { x = 0 y = 3 }
 			}
 			support = {
-				maintenance_company = { x = 0 y = 0 }
-				mot_recon = { x = 0 y = 1 }
+				mot_recon = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
 				signal_company = { x = 0 y = 2 }
+				logistics_company = { x = 0 y = 3 }
+				field_hospital = { x = 0 y = 4 }
+				maintenance_company = { x = 0 y = 5 }
+				military_police = { x = 0 y = 6 }
+			}
+			regimental_support = {
+				mot_fire_support = { x = 0 y = 0 }
 			}
 			override_model = UKR_Special_Forces_3_entity
 		}
+		add_manpower = -1000
 		random_owned_controlled_state = {
 			create_unit = {
 				division = "name = \"3-yy Polk Syl Spetsopratsiy\" division_template = \"Special Operation Forces\" start_experience_factor = 0.3 start_equipment_factor = 0.8"
 				owner = AFU
 			}
 		}
+		add_manpower = -1000
 		random_owned_controlled_state = {
 			create_unit = {
 				division = "name = \"8-yy Polk Syl Spetsopratsiy\" division_template = \"Special Operation Forces\" start_experience_factor = 0.3 start_equipment_factor = 0.8"

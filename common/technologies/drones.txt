@@ -103,12 +103,13 @@ technologies = {
 
 		land_night_attack = 0.03
 
-		multicopter_equipment = {
-			reliability = 0.05
+		drone_platoon = {
 			soft_attack = 0.1
+			max_organisation = 3
 		}
 		drone_recon = {
 			recon = 0.5
+			soft_attack = 0.1
 		}
 
 		path = {
@@ -181,13 +182,14 @@ technologies = {
 
 		coordination_bonus = 0.03
 
-		multicopter_equipment = {
-			reliability = 0.05
+		drone_platoon = {
 			defense = 0.1
+			max_organisation = 3
 		}
 		drone_recon = {
 			recon = 0.5
 			initiative = 0.05
+			defense = 0.1
 		}
 
 		path = {
@@ -419,13 +421,10 @@ technologies = {
 
 	fpv_drone_upgrade1 = {
 
-		fpv_drone_equipment = {
-			build_cost_ic = -0.05
-			reliability = 0.05
-		}
 		strike_drone_company = {
 			soft_attack = 0.15
 			hard_attack = 0.15
+			supply_consumption_factor = -0.05
 		}
 
 		path = {
@@ -496,13 +495,11 @@ technologies = {
 
 	fpv_drone_upgrade2 = {
 
-		fpv_drone_equipment = {
-			reliability = 0.08
-		}
 		strike_drone_company = {
 			hard_attack = 0.2
 			ap_attack = 0.2
 			breakthrough = 0.1
+			max_organisation = 5
 		}
 
 		path = {
@@ -654,8 +651,8 @@ technologies = {
 
 	utility_helicopter_upgrade = {
 
-		utility_helicopter_equipment = {
-			reliability = 0.05
+		helicopter_recon = {
+			recon = 0.5
 		}
 		helicopter_field_hospital = {
 			casualty_trickleback = 0.10
@@ -818,14 +815,12 @@ technologies = {
 
 	attack_helicopter_upgrade = {
 
-		attack_helicopter_equipment = {
-			reliability = 0.05
-		}
 		attack_helicopter_company = {
 			hard_attack = 0.15
 			ap_attack = 0.15
 			defense = 0.10
 			air_attack = 0.10
+			max_organisation = 5
 		}
 
 		path = {
@@ -957,11 +952,8 @@ technologies = {
 
 	loitering_munition_upgrade1 = {
 
-		loitering_munition_equipment = {
-			build_cost_ic = -0.10
-			reliability = 0.05
-			air_agility = 0.15
-		}
+		air_mission_efficiency = 0.05
+		air_agility_factor = 0.05
 
 		path = {
 			leads_to_tech = loitering_munition2
@@ -1039,11 +1031,8 @@ technologies = {
 
 	loitering_munition_upgrade2 = {
 
-		loitering_munition_equipment = {
-			air_bombing = 0.15
-			air_agility = 0.15
-			air_range = 0.15
-		}
+		air_strategic_bomber_bombing_factor = 0.10
+		air_range_factor = 0.05
 
 		research_cost = 1.25
 		start_year = 2028
