@@ -859,7 +859,7 @@ FOP_weapon_market = {
 
 		remove_effect = {
 			add_equipment_to_stockpile = {
-                type = MBT_equipment_1
+                type = MBT_chassis
                 amount = 10
             }
 		}
@@ -888,7 +888,7 @@ FOP_weapon_market = {
 
 		remove_effect = {
 			add_equipment_to_stockpile = {
-                type = MBT_equipment_1
+                type = MBT_chassis
                 amount = 10
                 producer = EUN
             }
@@ -918,7 +918,7 @@ FOP_weapon_market = {
 
 		remove_effect = {
 			add_equipment_to_stockpile = {
-                type = MBT_equipment_1
+                type = MBT_chassis
                 amount = 10
                 producer = RUS
             }
@@ -948,7 +948,7 @@ FOP_weapon_market = {
 
 		remove_effect = {
 			add_equipment_to_stockpile = {
-                type = MBT_equipment_1
+                type = MBT_chassis
                 amount = 10
                 producer = TUR
             }
@@ -978,7 +978,7 @@ FOP_weapon_market = {
 
 		remove_effect = {
 			add_equipment_to_stockpile = {
-                type = MBT_equipment_1
+                type = MBT_сhassis
                 amount = 10
                 producer = GBR
             }
@@ -1006,10 +1006,19 @@ FOP_weapon_market = {
 		}
 
 		remove_effect = {
-			add_equipment_to_stockpile = {
-                type = small_plane_airframe_0
-                amount = 10
-            }
+			if = {
+				limit = { has_dlc_bba = yes }
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_0
+					amount = 10
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = {
+					type = fighter_equipment_0
+					amount = 10
+				}
+			}
 		}
     }
 }

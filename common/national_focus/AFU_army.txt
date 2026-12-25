@@ -546,9 +546,18 @@ shared_focus = {
 	y = 1
     cost = 4
 	completion_reward = {
-		add_equipment_to_stockpile = {
-			type = lca_equipment_1
-			amount = 35
+		if = {
+			limit = { has_dlc_bba = yes }
+			add_equipment_to_stockpile = {
+				type = small_plane_airframe_0
+				amount = 50
+			}
+		}
+		else = {
+			add_equipment_to_stockpile = {
+				type = fighter_equipment_0
+				amount = 50
+			}
 		}
 		add_political_power = -35
 		unlock_decision_category_tooltip = AFU_plane_shipment_category
@@ -627,10 +636,18 @@ shared_focus = {
 	y = 1
     cost = 5
 	completion_reward = {
-		add_equipment_to_stockpile = {
-			type = lca_equipment_1
-			amount = 50
-			producer = LAS
+		if = {
+			limit = { has_dlc_bba = yes }
+			add_equipment_to_stockpile = {
+				type = small_plane_airframe_0
+				amount = 75
+			}
+		}
+		else = {
+			add_equipment_to_stockpile = {
+				type = fighter_equipment_0
+				amount = 75
+			}
 		}
 		add_political_power = -30
 	}
