@@ -189,7 +189,7 @@ faction_goal_marine_corps = {
 				operators = { faction_members }
 				name = FACTION
 			}
-			unit_category = category_marines
+			unit_category = category_amphibious_tanks
 			size > 9
 		}
 	}
@@ -205,7 +205,7 @@ faction_goal_marine_corps = {
 						limit = {
 							has_army_size = {
 								size > 0
-								unit_category = category_marines
+								unit_category = category_amphibious_tanks
 							}
 						}
 					}
@@ -591,8 +591,17 @@ faction_goal_industrial_research = {
 	category = medium_term
 	group = FOCUS_FILTER_RESEARCH
 	visible = {
+		any_allied_country = {
+			NOT = { has_tech = construction4 }
+		}
 	}
 	completed = {
+		ROOT = {
+			has_tech = construction4
+		}
+		all_allied_country = {
+			has_tech = construction4
+		}
 
 		collection_size = {
 				input = {
