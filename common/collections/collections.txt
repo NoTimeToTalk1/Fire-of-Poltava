@@ -18,6 +18,91 @@ world_at_peace_countries = {
 	name = COLLECTION_COUNTRIES_AT_PEACE
 }
 
+democratic_faction_members = {
+	input = game:scope
+	operators = {
+		faction_members
+		limit = {
+			ideology_is_democratic = yes
+		}
+	}
+	name = COLLECTION_DEMOCRATIC_FACTION_MEMBERS
+}
+
+uncapitulated_democratic_faction_members = {
+	input = game:scope
+	operators = {
+		faction_members
+		limit = {
+			ideology_is_democratic = yes
+			has_capitulated = no
+		}
+	}
+	name = COLLECTION_UNCAPITULATED_DEMOCRATIC_FACTION_MEMBERS
+}
+
+world_democratic_countries = {
+	input = game:all_countries
+	name = COLLECTION_WORLD_DEMOCRATIC_COUNTRIES
+	operators = {
+		limit = {
+			ideology_is_democratic = yes
+		}
+	}
+}
+
+###
+world_uncapitulated_democratic_countries = {
+	input = collection:world_democratic_countries
+	name = COLLECTION_UNCAPITULATED_DEMOCRATIC_COUNTRIES
+	operators = {
+		limit = {
+			has_capitulated = no
+		}
+	}	
+}
+
+world_non_communist_countries = {
+	input = game:all_countries
+	name = COLLECTION_NON_COMMUNIST_COUNTRIES
+	operators = {
+		limit = {
+			NOT = { ideology_is_socialist = yes }
+		}
+	}
+}
+
+world_non_communist_states = {
+	input = game:all_states
+	name = COLLECTION_NON_COMMUNIST_STATES
+	operators = {
+		limit = {
+			NOT = { controller = { ideology_is_socialist = yes } }
+		}
+	}
+}
+
+world_communist_countries = {
+	input = game:all_countries
+	name = COLLECTION_WORLD_COMMUNIST_COUNTRIES
+	operators = {
+		limit = {
+			ideology_is_socialist = yes
+		}
+	}
+}
+
+europe_non_aligned_countries = {
+	input = game:all_countries
+	name = COLLECTION_COUNTRIES_EUROPE_NON_ALIGNED
+	operators = {
+		limit = {
+			capital_scope = { is_on_continent = europe }
+			ideology_is_conservative = yes
+		}
+	}
+}
+
 #########################
 
  ## ###  ##  ### ###  ## 
@@ -39,6 +124,15 @@ faction_owned_core_states = {
 		}
 	}
 	name = COLLECTION_FACTION_OWNED_CORE_STATES
+}
+
+world_non_fascist_controlled_states = {
+	input = game:all_states
+	operators = {
+		limit = {
+			controller = { NOT = { ideology_is_fascist = yes } }
+		}
+	}
 }
 
 faction_controlled_non_core_states = {
@@ -190,6 +284,33 @@ states_on_my_continent = {
 	}
 	name = COLLECTION_STATES_MY_CONTINENT
 }
+non_fascist_controlled_states_on_my_continent = {
+	input = collection:states_on_my_continent
+	operators = {
+		limit = {
+			controller = { NOT = { ideology_is_fascist = yes } }
+		}
+	}
+	name = COLLECTION_NON_FASCIST_STATES_MY_CONTINENT
+}
+non_communist_controlled_states_on_my_continent = {
+	input = collection:states_on_my_continent
+	operators = {
+		limit = {
+			controller = { NOT = { ideology_is_socialist = yes } }
+		}
+	}
+	name = COLLECTION_NON_COMMUNIST_STATES_MY_CONTINENT
+}
+non_democratic_controlled_states_on_my_continent = {
+	input = collection:states_on_my_continent
+	operators = {
+		limit = {
+			controller = { NOT = { ideology_is_democratic = yes } }
+		}
+	}
+	name = COLLECTION_NON_DEMOCRATIC_STATES_MY_CONTINENT
+}
 
 states_controlled_by_faction_member_and_core_holder = {
 	input = game:scope
@@ -209,6 +330,93 @@ countries_my_continent = {
 	operators = {
 		limit = {
 			is_on_same_continent_as = ROOT
+		}
+	}
+}
+
+communist_or_capitulated_countries_my_continent = {
+	input = game:all_countries
+	name = COLLECTION_ALL_COMMUNIST_OR_DEFEATED_SAME_CONTINENT_COUNTRIES
+	operators = {
+		limit = {
+			is_on_same_continent_as = ROOT
+			OR = {
+				ideology_is_socialist = yes 
+				has_capitulated = yes
+			}
+		}
+	}
+}
+
+
+fascist_controlled_states_my_continent = {
+	input = game:all_states
+	name = COLLECTION_AMOUNT_OF_FASCIST_CONTROLLED_STATES_SAME_CONTINENT
+	operators = {
+		limit = {
+			is_on_same_continent_as = ROOT
+			controller = {
+				ideology_is_fascist = yes
+			}
+		}
+	}
+}
+
+
+anti_communist_controlled_states_my_continent = {
+	input = game:all_states
+	name = COLLECTION_STATES_MY_CONTINENT_CONTROLLED_DEMOCRATIC_FASCIST
+	operators = {
+		limit = {
+			is_on_same_continent_as = ROOT
+			controller = {
+				OR = {
+					ideology_is_fascist = yes
+					ideology_is_democratic = yes
+				}
+			}
+		}
+	}
+}
+
+anti_fascist_controlled_states_my_continent = {
+	input = game:all_states
+	name = COLLECTION_STATES_MY_CONTINENT_CONTROLLED_DEMOCRATIC_COMMUNIST
+	operators = {
+		limit = {
+			is_on_same_continent_as = ROOT
+			controller = {
+				OR = {
+					ideology_is_socialist = yes
+					ideology_is_democratic = yes
+				}
+			}
+		}
+	}
+}
+
+
+
+neighboring_states_to_leader = {
+	input = game:all_states
+	name = COLLECTION_NEIGHBORING_STATES
+	operators = {
+		limit = {
+			any_neighbor_state = {
+				is_owned_by = ROOT 
+			}	
+		}
+	}
+}
+
+puppet_controlled_border_states = {
+	input = collection:neighboring_states_to_leader
+	name = COLLECTION_CONTROLLED_PUPPET_BORDER_STATES
+	operators = {
+		limit = {
+			controller = {
+				is_subject_of = ROOT
+			}
 		}
 	}
 }

@@ -8,7 +8,7 @@ faction_template_generic = {
 		always = no # Fallback template, should not be selectable 
 	}
 	available = {
-		has_government = liberalism
+		ideology_is_democratic = yes
 	}
 
 	goals = {
@@ -71,7 +71,7 @@ faction_template_defensive_democratic = {
 		always = yes 
 	}
 	available = {
-		has_government = liberalism
+		ideology_is_democratic = yes
 	}
 
 	goals = {
@@ -107,7 +107,7 @@ faction_template_anti_communist = {
 		always = yes 
 	}
 	available = {
-		NOT = { has_government = communism }
+		NOT = { ideology_is_socialist = yes}
 	}
 
 	goals = {
@@ -143,14 +143,14 @@ faction_template_anti_fascist = {
 	visible = {
 		always = yes 
 		any_other_country = {
-			has_government = ultranationalism
+			ideology_is_fascist = yes
 			is_on_same_continent_as = ROOT
 		}
 	}
 	available = {
-		NOT = { has_government = ultranationalism }
+		NOT = { ideology_is_fascist = yes }
 		any_other_country = {
-			has_government = ultranationalism
+			ideology_is_fascist = yes
 			is_on_same_continent_as = ROOT
 		}
 	}
@@ -186,14 +186,14 @@ faction_template_regional_anti_communist = {
 	visible = {
 		always = yes 
 		any_other_country = {
-			has_government = communism
+			ideology_is_socialist = yes
 			is_on_same_continent_as = ROOT
 		}
 	}
 	available = {
-		NOT = { has_government = communism }
+		NOT = { ideology_is_socialist = yes}
 		any_other_country = {
-			has_government = communism
+			ideology_is_socialist = yes
 			is_on_same_continent_as = ROOT
 		}
 	}
@@ -229,14 +229,14 @@ faction_template_regional_anti_democratic = {
 	visible = {
 		always = yes 
 		any_other_country = {
-			has_government = liberalism
+			ideology_is_democratic = yes
 			is_on_same_continent_as = ROOT
 		}
 	}
 	available = {
-		NOT = { has_government = liberalism }
+		NOT = { ideology_is_democratic = yes }
 		any_other_country = {
-			has_government = liberalism
+			ideology_is_democratic = yes
 			is_on_same_continent_as = ROOT
 		}
 	}
@@ -269,8 +269,8 @@ faction_template_regional = {
 	# color = { 255 0 255 }
 	can_leader_join_other_factions = yes
 	visible = {
-		NOT = { has_government = communism }
-		NOT = { has_government = fascism }
+		NOT = { ideology_is_socialist = yes}
+		NOT = { ideology_is_fascist = yes }
 		NOT = { capital_scope = { is_on_continent = europe } } # There is a European one so no need to use the generic one there
 	}
 
@@ -309,7 +309,7 @@ faction_template_world_revolution = {
 		always = yes 
 	}
 	available = {
-		has_government = communism 
+		ideology_is_socialist = yes
 	}
 
 	goals = {
