@@ -324,6 +324,19 @@ states_controlled_by_faction_member_and_core_holder = {
 	name = COLLECTION_STATES_CONTROLLED_BY_FACTION_MEMBER_AND_CORE_HOLDER
 }
 
+communist_controlled_states_my_continent = {
+	input = game:all_states
+	name = COLLECTION_AMOUNT_OF_COMMUNIST_CONTROLLED_STATES_SAME_CONTINENT
+	operators = {
+		limit = {
+			is_on_same_continent_as = ROOT
+			controller = {
+				ideology_is_socialist = yes
+			}
+		}
+	}
+}
+
 countries_my_continent = {
 	input = game:all_countries
 	name = COLLECTION_ALL_SAME_CONTINENT_COUNTRIES
