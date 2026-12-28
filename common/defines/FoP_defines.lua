@@ -47,6 +47,9 @@ NDefines.NCountry.SPECIAL_FORCES_CAP_MIN = 48					-- You can have a minimum of t
 NDefines.NBuildings.OWNER_CHANGE_EXTRA_SHARED_SLOTS_FACTOR = 1 	-- Scale factor of extra shared slots when state owner change.
 
 
+NDefines.NProduction.BASE_FACTORY_START_EFFICIENCY_FACTOR = 30	-- Base start efficiency for factories expressed in %.
+NDefines.NProduction.BASE_FACTORY_EFFICIENCY_GAIN = 1.25		-- Base efficiency factor.
+
 
 NDefines.NTechnology.BASE_RESEARCH_POINTS_SAVED = 50.0			-- Base amount of research points a country can save per slot.
 
