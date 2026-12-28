@@ -43,8 +43,6 @@ NDefines.NCountry.SPECIAL_FORCES_CAP_BASE = 0.2					-- Max ammount of special fo
 NDefines.NCountry.SPECIAL_FORCES_CAP_MIN = 48					-- You can have a minimum of this many special forces battalions, regardless of the number of non-special forces battalions you have, this can also be modified by a country modifier
 
 
-NDefines.NProduction.CAPITULATE_STOCKPILES_RATIO = 0.50								-- How much equipment from deployed divisions will be transferred on capitulation
-
 
 NDefines.NBuildings.OWNER_CHANGE_EXTRA_SHARED_SLOTS_FACTOR = 1 	-- Scale factor of extra shared slots when state owner change.
 
@@ -65,7 +63,16 @@ NDefines.NMilitary.MAX_REGIMENTAL_SUPPORT_HEIGHT = 2			-- Max height of regiment
 NDefines.NMilitary.UNIT_EXP_LEVELS = { 0.1, 0.3, 0.75, 0.9 }	-- Experience needed to progress to the next level
 
 NDefines.NMilitary.EQUIPMENT_COMBAT_LOSS_FACTOR = 0.50			-- % of equipment lost to strength ratio in combat, so some % is returned if below 1
+NDefines.NMilitary.REINFORCE_CHANCE = 0.04						-- base chance to join combat from back line when empty
 
+NDefines.NMilitary.PLANNING_MAX = 0.15							-- can get more from techs
+
+NDefines.NMilitary.FUEL_PENALTY_START_RATIO = 0.25				-- ratio of fuel in an army to start getting penalties
+NDefines.NMilitary.FUEL_PENALTY_START_RATIO_BUFFER = 0.15		-- buffer that keeps the out-of-fuel alert open even when above the FUEL_PENALTY_START_RATIO threshold, so that it doesn't spam-ping when fluctuating
+NDefines.NMilitary.OUT_OF_FUEL_EQUIPMENT_MULT = 0.25			-- ratio of the stats that you get from equipments that uses fuel and you lack it
+NDefines.NMilitary.OUT_OF_FUEL_SPEED_MULT = 0.5					-- speed mult that armies get when out of fuel
+
+NDefines.NMilitary.DAMAGE_SPLIT_ON_FIRST_TARGET = 0.25			--% of damage dealt to the first target in a combat. The rest will be split amongst subsequent targets. Modifiers can affect this up to a maximum of 0.9. That value must not be exposed as a define.
 
 
 NDefines.NAir.AIR_REGION_SUPERIORITY_PIXEL_SCALE = 0.02			-- air superiority scale = superiority/(pixels*this)
@@ -75,6 +82,8 @@ NDefines.NAir.AIR_REGION_SUPERIORITY_PIXEL_SCALE = 0.02			-- air superiority sca
 NDefines.NNavy.NAVAL_RANGE_TO_INGAME_DISTANCE = 0.24			-- Scale the ship stats "naval_range" to the ingame distance
 
 
+
+NDefines.NAI.PLAN_VALUE_TO_EXECUTE = -0.75						-- AI will typically avoid carrying out a plan it below this value (0.0 is considered balanced).
 
 -- Calculating wanted nr of divisions
 NDefines.NAI.WANTED_UNITS_INDUSTRY_FACTOR = 1.00				-- How many units a country wants is partially based on how much military industry that is available
@@ -89,7 +98,8 @@ NDefines.NAI.MIN_MANPOWER_TO_BUILD_UNITS = 0.85					-- Cancel unit production if
 NDefines.NAI.PRODUCTION_EQUIPMENT_SURPLUS_FACTOR = 0.75			-- Base value for how much of currently used equipment the AI will at least strive to have in stock
 
 
-
+--defines to calculate the capitals supply. This will be also used for max supply of other nodes depending on how well they are connected to capital. Using the formula:
+--CapitalSupply = CAPITAL_SUPPLY_BASE + (NumberOfCivilianFactories * CAPITAL_SUPPLY_CIVILIAN_FACTORIES) + (NumberOfMilitaryFactories * CAPITAL_SUPPLY_MILITARY_FACTORIES) + (NumberOfDockyards * CAPITAL_SUPPLY_DOCKYARDS)
 NDefines.NSupply.CAPITAL_SUPPLY_BASE = 1.75 					-- base supply for capital
 NDefines.NSupply.CAPITAL_SUPPLY_CIVILIAN_FACTORIES = 0.3		-- supply from one civilian factory
 NDefines.NSupply.CAPITAL_SUPPLY_MILITARY_FACTORIES = 0.7		-- supply from one military factory
