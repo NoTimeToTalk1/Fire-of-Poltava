@@ -9,8 +9,9 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				stability_factor = -0.05
-				production_factory_efficiency_gain_factor = 0.2 
+				production_speed_industrial_complex_factor = 0.1
+				local_resources_factor = 0.1
+				monthly_population = -0.08
 			}
 			cancel_if_invalid = no
 		}
@@ -20,8 +21,9 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				stability_factor = -0.03
-				production_factory_efficiency_gain_factor = 0.1
+				production_speed_industrial_complex_factor = 0.05
+				local_resources_factor = 0.05
+				monthly_population = -0.03
 			}
 			cancel_if_invalid = no
 		}
@@ -31,6 +33,7 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
+				monthly_population = 0.03
 				stability_factor = 0.03
 			}
 			cancel_if_invalid = no
@@ -41,9 +44,10 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
+				monthly_population = 0.08
 				stability_factor = 0.05
-				political_power_gain = -0.1
-				production_factory_efficiency_gain_factor = -0.1 
+				production_speed_industrial_complex_factor = -0.08
+				political_power_gain = -0.05
 			}
 			cancel_if_invalid = no
 		}
@@ -58,6 +62,8 @@ ideas = {
 			ledger = civilian
 			modifier = {
 				stability_factor = 0.05
+				civilian_intel_to_others = -10.0
+				monthly_population = -0.05
 			}
 			cancel_if_invalid = no
 		}
@@ -68,6 +74,7 @@ ideas = {
 			ledger = civilian
 			modifier = {
 				monthly_population = 0.05
+				research_speed_factor = 0.03
 			}
 			cancel_if_invalid = no
 		}
@@ -77,8 +84,9 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
+				monthly_population = 0.12
 				stability_factor = -0.05
-				monthly_population = 0.1
+				civilian_intel_to_others = 10.0
 			}
 			cancel_if_invalid = no
 		}
@@ -88,8 +96,10 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				stability_factor = -0.1
 				monthly_population = 0.25
+				stability_factor = -0.1
+				civilian_intel_to_others = 15.0
+				political_power_gain = -0.05
 			}
 			cancel_if_invalid = no
 		}
@@ -102,8 +112,9 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				stability_factor = -0.10
-				monthly_population = 0.2
+				monthly_population = 0.15
+				industrial_capacity_factory = -0.08
+				stability_factor = -0.06
 			}
 			cancel_if_invalid = no
 		}
@@ -113,8 +124,8 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				stability_factor = -0.05
-				monthly_population = 0.1
+				monthly_population = 0.08
+				industrial_capacity_factory = -0.03
 			}
 			cancel_if_invalid = no
 		}
@@ -125,8 +136,8 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				political_power_gain = 0.05
-				stability_factor = 0.05
+				industrial_capacity_factory = 0.04
+				stability_factor = 0.04
 			}
 			cancel_if_invalid = no
 		}
@@ -136,8 +147,9 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				stability_factor = 0.07
-				political_power_gain = -0.1
+				industrial_capacity_factory = 0.08
+				monthly_population = -0.05
+				political_power_gain = -0.05
 			}
 			cancel_if_invalid = no
 		}
@@ -147,21 +159,36 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				stability_factor = 0.1
-				political_power_gain = -0.2
+				industrial_capacity_factory = 0.12
+				monthly_population = -0.1
+				stability_factor = -0.05
+				political_power_gain = -0.12
 			}
 			cancel_if_invalid = no
 		}
 	}
 	fop_sexual_minorities = {
 		law = yes
+		fop_sexual_minorities_compulsory_sterilization = {
+			available = { always = no }
+
+			removal_cost = -1
+			ledger = civilian
+			modifier = {
+				stability_factor = -0.06
+				monthly_population = -0.03
+				political_power_gain = -0.05
+			}
+			cancel_if_invalid = no
+		}
 		fop_sexual_minorities_criminalized = {
 			available = { always = no }
 
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				stability_factor = -0.01
+				stability_factor = -0.03
+				drift_defence_factor = 0.05
 			}
 			cancel_if_invalid = no
 		}
@@ -172,17 +199,7 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				stability_factor = -0.03
-			}
-			cancel_if_invalid = no
-		}
-		fop_sexual_minorities_compulsory_sterilization = {
-			available = { always = no }
-
-			removal_cost = -1
-			ledger = civilian
-			modifier = {
-				stability_factor = -0.05
+				stability_factor = -0.01
 			}
 			cancel_if_invalid = no
 		}
@@ -192,7 +209,7 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				stability_factor = 0.01
+				stability_factor = 0.02
 			}
 			cancel_if_invalid = no
 		}
@@ -203,7 +220,7 @@ ideas = {
 			ledger = civilian
 			modifier = {
 				stability_factor = 0.05
-				political_power_gain = -0.1
+				drift_defence_factor = -0.05
 			}
 			cancel_if_invalid = no
 		}
@@ -216,10 +233,10 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				resistance_damage_to_garrison = -0.3
 				political_power_gain = 0.1
-				stability_factor = -0.1
-				conscription_factor = -0.3
+				resistance_growth = 0.15
+				compliance_growth = -0.15
+				non_core_manpower = -0.05
 			}
 			cancel_if_invalid = no
 		}
@@ -230,10 +247,9 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				resistance_damage_to_garrison = -0.15
 				political_power_gain = 0.05
-				stability_factor = -0.03
-				conscription_factor = -0.05
+				resistance_growth = 0.05
+				compliance_growth = -0.05
 			}
 			cancel_if_invalid = no
 		}
@@ -243,9 +259,9 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				resistance_damage_to_garrison = -0.25
-				stability_factor = -0.02
-				conscription_factor = -0.05
+				resistance_growth = -0.05
+				compliance_growth = 0.05
+				non_core_manpower = 0.02
 			}
 			cancel_if_invalid = no
 		}
@@ -255,10 +271,10 @@ ideas = {
 			removal_cost = -1
 			ledger = civilian
 			modifier = {
-				stability_factor = 0.05
 				political_power_gain = -0.1
-			    resistance_damage_to_garrison = 0.25
-				conscription_factor = 0.2
+				resistance_growth = -0.15
+				compliance_growth = 0.15
+				non_core_manpower = 0.05
 			}
 			cancel_if_invalid = no
 		}
